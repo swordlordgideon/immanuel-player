@@ -106,7 +106,7 @@ h1{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.015em;font-s
 #hubL,#hubR,#packSpinL,#packSpinR{transform-box:fill-box;transform-origin:center;will-change:transform}
 .orange-stripe{height:1.15cqw;background:var(--orange);margin-top:1.6cqw}
 
-.transport{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1cqw;margin-top:2.4cqw;padding:0 6.5cqw}
+.transport{display:grid;grid-template-columns:repeat(5,1fr) .55fr;gap:1.1cqw;margin-top:2.4cqw;padding:0 5cqw}
 .tbtn{appearance:none;border:0;cursor:pointer;font-family:"Archivo",sans-serif;font-weight:800;
   font-size:2.5cqw;letter-spacing:.08em;color:var(--cream);padding:2cqw 0 1.7cqw;
   border-radius:1.1cqw 1.1cqw 1.5cqw 1.5cqw;
@@ -571,10 +571,17 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 
 
 /* ---- REC key, lamp, take ---- */
-.tbtn.rec{background-color:#b32318;background-image:var(--grain-pale),var(--dots-cream);background-size:auto,12px 12px;
-  border-color:#6e130c;box-shadow:0 .85cqw 0 #6e130c,.35cqw 1.15cqw 0 rgba(110,19,12,.30)}
-.tbtn.rec:active{box-shadow:0 .15cqw 0 #6e130c}
-.tbtn.rec.latched{box-shadow:0 .15cqw 0 #6e130c,inset 0 .5cqw 1cqw rgba(0,0,0,.35)}
+/* narrow symbol key: red ● on a key from the same family as the rest,
+   so the row keeps the original tape's proportions */
+.tbtn.rec{position:relative;display:flex;align-items:center;justify-content:center;padding-left:0;padding-right:0}
+.tbtn.rec::after{content:"";position:absolute;inset:-4px -9px -4px -3px} /* wider tap target than the key looks */
+.rec-dot{display:block;width:2.7cqw;height:2.7cqw;min-width:15px;min-height:15px;
+  border-radius:48% 52% 51% 49%/52% 48% 52% 48%;
+  background:radial-gradient(circle at 36% 32%,#ff6a55,#e5321f 58%,#b32318);
+  box-shadow:inset 0 -.3cqw .5cqw rgba(110,19,12,.55),0 .25cqw .45cqw rgba(7,51,60,.45)}
+.tbtn.rec:hover .rec-dot{filter:brightness(1.12)}
+.tbtn.rec.latched .rec-dot{animation:recdot 1.1s steps(2,start) infinite}
+@keyframes recdot{50%{opacity:.3}}
 .lamp{width:2.2cqw;height:2.2cqw;min-width:11px;min-height:11px;border-radius:50%;flex:none;
   background:#3a1512;border:.3cqw solid rgba(247,239,219,.4)}
 .lamp.on{background:#e5321f;border-color:#ffb3a3;box-shadow:0 0 10px rgba(229,50,31,.85);
@@ -809,13 +816,227 @@ table.spec td{border:1px solid rgba(12,74,84,.22)}
 .share-btn:active{box-shadow:0 3px 8px rgba(94,64,28,.18)}
 /* no marker rectangles on the tape — handwriting and doodles only */
 .big-btn::after,.donate-btn::after{content:none}
+
+/* main Download / Share — same taped cream paper labels as Share-on:
+   paper scrap, sticky tape on top, handwritten label, doodle, slight
+   angle. No orange/teal slab fills. */
+.big-actions{margin-top:28px}
+.big-btn,.big-btn.download,.big-btn.share{
+  background-color:#fdf6e3;
+  background-image:var(--grain),var(--fiber),
+    linear-gradient(180deg,rgba(255,255,255,.55),transparent 38%,rgba(206,168,110,.16));
+  border:0;border-radius:var(--wobble-sm);filter:none;color:var(--teal-deep);
+  padding:12px 16px 11px;min-height:58px;
+  box-shadow:0 10px 20px rgba(94,64,28,.20),0 2px 5px rgba(94,64,28,.13),
+    inset 0 1px 0 rgba(255,252,240,.85),inset 0 -12px 16px -12px rgba(122,82,30,.30);
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
+.big-btn.download::before,.big-btn.share::before{
+  content:"";position:absolute;inset:auto;top:-9px;left:50%;width:64px;height:18px;
+  z-index:2;pointer-events:none;transform:translateX(-50%) rotate(-3deg);
+  background:repeating-linear-gradient(96deg,rgba(247,239,219,.30) 0 2px,transparent 2px 5px),
+    linear-gradient(rgba(240,178,96,.55),rgba(236,166,84,.48));
+  clip-path:polygon(4% 16%,96% 0,100% 84%,0 100%)}
+.big-btn.share::before{width:56px;transform:translateX(-50%) rotate(2.5deg)}
+.big-btn .peel{display:none}
+.big-btn .doodle{width:32px;height:32px}
+.big-btn.download .tb-label,.big-btn.share .tb-label{color:var(--teal-deep)}
+.big-btn small{white-space:nowrap;opacity:.72}
+.big-btn:hover{filter:none;background-color:#fffaf0;
+  box-shadow:0 16px 26px rgba(94,64,28,.24),0 3px 7px rgba(94,64,28,.14),
+    inset 0 1px 0 rgba(255,252,240,.9),inset 0 -12px 16px -12px rgba(122,82,30,.28)}
+.big-btn:active{filter:none;
+  box-shadow:0 4px 10px rgba(94,64,28,.20),0 1px 3px rgba(94,64,28,.14),
+    inset 0 1px 0 rgba(255,252,240,.85),inset 0 -10px 14px -12px rgba(122,82,30,.30)}
+.big-btn[disabled]{background-color:#fdf6e3}
+.big-btn[disabled] .tb-label{color:#93360a}
+@media(max-width:640px){
+  .big-btn,.big-btn.download,.big-btn.share{padding:11px 10px 10px;min-height:56px}
+  .big-btn .doodle{width:28px;height:28px}
+  .big-btn small{font-size:8.5px;letter-spacing:.1em}
+  .big-btn[disabled]{padding-left:8px;padding-right:8px}
+  .big-btn[disabled] .doodle{width:24px;height:24px}
+}
 /* printed cassette label: soften the printed frame */
 .label{box-shadow:inset 0 0 0 .3cqw rgba(12,74,84,.34),.3cqw .45cqw 1.2cqw rgba(7,51,60,.25)}
 footer{border-top:1.5px dashed rgba(12,74,84,.35)}
-@media(prefers-reduced-motion:reduce){li.playing .eq i{animation:none}.lamp.on{animation:none}.sleeve .art img{transition:none}.plate{transition:none}.big-btn,.share-btn,.donate-btn,.advanced a.dl{transition:none}.big-btn[disabled] .doodle{animation:none}}
+@media(prefers-reduced-motion:reduce){li.playing .eq i{animation:none}.lamp.on{animation:none}.tbtn.rec.latched .rec-dot{animation:none}.sleeve .art img{transition:none}.plate{transition:none}.big-btn,.share-btn,.donate-btn,.advanced a.dl{transition:none}.big-btn[disabled] .doodle{animation:none}}
+
+/* ============================================================
+   REAL STICKY TAPE + HANDWRITTEN MARKER + CASSETTE-LABEL KEYS
+   + SIDE A / SIDE B FLIP. Tape is translucent amber you can see
+   the paper through: glossy sheen band, wrinkle streaks, trapped
+   air bubbles, serrated torn ends, soft edge shadow.
+   ============================================================ */
+:root{
+  --tape:
+    radial-gradient(ellipse 10px 4px at 21% 36%,transparent 52%,rgba(255,255,255,.30) 70%,rgba(158,102,38,.10) 88%,transparent 100%),
+    radial-gradient(ellipse 7px 3px at 63% 64%,transparent 50%,rgba(255,255,255,.26) 70%,rgba(158,102,38,.09) 88%,transparent 100%),
+    radial-gradient(ellipse 5px 2.5px at 84% 30%,transparent 50%,rgba(255,255,255,.24) 72%,rgba(158,102,38,.08) 90%,transparent 100%),
+    radial-gradient(ellipse 4px 2px at 42% 74%,transparent 50%,rgba(255,255,255,.20) 72%,transparent 96%),
+    linear-gradient(101deg,transparent 24%,rgba(255,255,255,.46) 39%,rgba(255,255,255,.12) 50%,transparent 65%),
+    repeating-linear-gradient(93deg,rgba(255,255,255,.13) 0 1px,transparent 1px 9px,rgba(146,96,38,.09) 9px 10px,transparent 10px 18px),
+    linear-gradient(178deg,rgba(255,252,238,.58),rgba(255,241,206,.14) 22%,rgba(242,198,130,.30) 56%,rgba(224,170,98,.38) 86%,rgba(174,114,50,.34));
+  --tape-clip:polygon(0 6%,2.6% 17%,.6% 29%,3% 41%,.6% 53%,2.8% 65%,.6% 77%,2.6% 89%,0 100%,9% 97.5%,22% 100%,38% 97.8%,55% 100%,71% 97.6%,86% 100%,100% 96%,97.4% 84%,99.4% 72%,97% 60%,99.4% 48%,97.2% 36%,99.4% 24%,97.4% 12%,100% 2%,88% 0,72% 2.4%,56% 0,39% 2.2%,23% 0,10% 2.6%);
+}
+.spec-head .block::before,.sleeve::before,.sleeve::after,.plate::before,.plate::after,
+.banner-plate::before,.barcode::before,.lyrics-panel::before,.lyrics-panel::after,
+.tearoff::before,.take::before,.share-btn::before,.flip-bar::before,.dl-status::before{
+  background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.30))}
+.donate-btn::before{background:var(--tape);clip-path:var(--tape-clip)}
+.share-btn::before{width:34px;height:13px;top:-9px}
+
+/* handwritten marker / pencil crayon: wobbled ink, per-word tilt */
+.ink-hand{filter:url(#inkRough)}
+.lyrics-toggle{position:relative;font-size:27px;line-height:1.05;padding:9px 24px 12px;
+  background-color:#fdf6e3;
+  background-image:var(--grain),repeating-linear-gradient(transparent 0 21px,rgba(20,97,110,.16) 21px 22px),
+    linear-gradient(180deg,rgba(255,255,255,.5),transparent 40%,rgba(206,168,110,.14));
+  color:#07333c;-webkit-text-stroke:.35px rgba(7,51,60,.45);
+  text-shadow:.7px .5px 0 rgba(12,74,84,.28),-0.6px .7px 0 rgba(232,90,23,.16)}
+.lyrics-toggle .hw{display:inline-block}
+.lyrics-toggle .hw:nth-child(1){transform:rotate(-2.2deg) translateY(1px)}
+.lyrics-toggle .hw:nth-child(2){transform:rotate(1.4deg) translateY(-1.5px);color:#c94a10}
+.lyrics-toggle .hw:nth-child(3){transform:rotate(-1.1deg) translateY(.5px)}
+.lyrics-toggle .hw:nth-child(4){transform:rotate(1.9deg) translateY(-1px)}
+.lyrics-toggle .hw:nth-child(5){transform:rotate(-2.6deg);color:#c94a10}
+.lyrics-toggle #lyricsToggleTitle{display:inline-block;transform:rotate(-.8deg) translateY(.5px)}
+.lyrics-toggle .caret{display:inline-block;transform:rotate(3deg) translateY(-2px);font-size:19px;color:#c94a10}
+.lyrics-toggle::after{content:"";position:absolute;left:20px;right:20px;bottom:5px;height:6px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='6' viewBox='0 0 72 6'%3E%3Cpath d='M1 3.4 Q 9 .6,18 3.2 T 36 3.4 T 54 3 T 71 3.4' fill='none' stroke='%23e85a17' stroke-width='2.1' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") repeat-x left center/72px 6px}
+
+/* Download / Share: mini cassette labels, not slabs. Cream
+   trapezoid, ruled writing lines, printed corner marks, one
+   saturated accent each, white-outlined sticker doodle, chunky. */
+.big-actions{max-width:560px;gap:16px;margin-top:26px}
+.big-btn,.big-btn.download,.big-btn.share{--accent:#e85a17;
+  clip-path:polygon(5.5% 0,94.5% 0,100% 100%,0 100%);border-radius:0;
+  background-color:#fdf6e3;
+  background-image:linear-gradient(var(--accent),var(--accent)),
+    repeating-linear-gradient(transparent 0 15px,rgba(20,97,110,.17) 15px 16px),
+    var(--grain),linear-gradient(180deg,rgba(255,255,255,.55),transparent 42%,rgba(206,168,110,.15));
+  background-size:100% 7px,100% 100%,auto,100% 100%;
+  background-position:bottom left,0 7px,center,center;background-repeat:no-repeat,repeat,repeat,no-repeat;
+  padding:15px 18px 17px;min-height:68px;
+  filter:drop-shadow(0 4px 0 rgba(94,64,28,.34)) drop-shadow(0 11px 14px rgba(94,64,28,.22));
+  box-shadow:none}
+.big-btn.share{--accent:#14616e}
+.big-btn.download::before,.big-btn.share::before{content:none}
+.big-btn::after{content:"";position:absolute;inset:5px 10px 11px;z-index:0;pointer-events:none;
+  border:1.5px solid rgba(12,74,84,.34);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.lbl-corner{position:absolute;z-index:2;font-family:"IBM Plex Mono",monospace;font-weight:600;
+  font-size:8px;letter-spacing:.16em;color:var(--accent);pointer-events:none}
+.lbl-corner.tl{top:6px;left:15px}
+.lbl-corner.br{bottom:11px;right:13px;color:rgba(12,74,84,.62)}
+.big-btn .tb-label{font-size:29px;line-height:.92;color:#07333c;
+  -webkit-text-stroke:.3px rgba(7,51,60,.4);
+  text-shadow:.6px .5px 0 rgba(12,74,84,.25),-0.5px .6px 0 rgba(232,90,23,.15)}
+.big-btn.download .tb-label{transform:rotate(-1.3deg)}
+.big-btn.share .tb-label{transform:rotate(1.1deg)}
+.big-btn small{margin-top:4px}
+.big-btn .doodle{width:34px;height:34px;
+  filter:drop-shadow(1.6px 0 #fffdf4) drop-shadow(-1.6px 0 #fffdf4)
+         drop-shadow(0 1.6px #fffdf4) drop-shadow(0 -1.6px #fffdf4)
+         drop-shadow(0 3px 2px rgba(94,64,28,.30))}
+.big-btn.download .doodle{color:#e85a17;transform:rotate(-6deg)}
+.big-btn.share .doodle{color:#14616e;transform:rotate(5deg)}
+.big-btn.share .doodle .starfill{fill:rgba(20,97,110,.35);stroke:#14616e}
+.big-btn:hover{filter:drop-shadow(0 6px 0 rgba(94,64,28,.32)) drop-shadow(0 15px 17px rgba(94,64,28,.24))}
+.big-btn:active{filter:drop-shadow(0 1px 0 rgba(94,64,28,.36)) drop-shadow(0 4px 6px rgba(94,64,28,.22))}
+.big-btn.download:active{transform:rotate(-.4deg) translateY(3px)}
+.big-btn.share:active{transform:rotate(.4deg) translateY(3px)}
+@media(max-width:640px){
+  .big-btn,.big-btn.download,.big-btn.share{padding:14px 10px 16px;min-height:64px}
+  .big-btn .tb-label{font-size:25px}
+  .big-btn .doodle{width:29px;height:29px}
+  .lbl-corner.tl{left:11px}.lbl-corner.br{right:9px}
+}
+
+/* individual MP3s: real-tape tabs, blob download buttons */
+.advanced .dl{font-family:"Caveat",cursive;font-weight:700;font-size:19px;letter-spacing:.02em;
+  text-transform:none;color:#7a3c10;border:0;border-radius:0;cursor:pointer;
+  padding:3px 18px 6px;min-height:38px;margin-left:auto;flex:none;
+  background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 2px 2px rgba(94,64,28,.28));box-shadow:none;text-shadow:none;
+  transform:rotate(-.7deg);transition:transform .15s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent}
+.advanced li:nth-child(even) .dl{transform:rotate(.7deg)}
+.advanced .dl:hover{transform:rotate(0) translateY(-2px);
+  filter:drop-shadow(0 4px 3px rgba(94,64,28,.30)) brightness(1.05)}
+.advanced .dl:active{transform:translateY(1px) rotate(.4deg)}
+.advanced .dl[disabled]{opacity:.72;cursor:wait}
+.advanced .dl:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+/* fallback / status note: handwritten paper scrap, taped on */
+.dl-status{position:relative;font-family:"Caveat",cursive;font-weight:600;font-size:21px;
+  line-height:1.25;letter-spacing:.01em;text-transform:none;color:#07333c;
+  background-color:#fdf6e3;background-image:var(--grain),var(--fiber);
+  border-radius:var(--wobble-sm);padding:11px 16px 10px;transform:rotate(-.4deg);
+  box-shadow:0 9px 18px rgba(94,64,28,.19),0 2px 5px rgba(94,64,28,.12),
+    inset 0 1px 0 rgba(255,252,240,.8);min-height:0}
+.dl-status:empty{display:none}
+.dl-status::before{content:"";position:absolute;top:-9px;left:50%;width:66px;height:16px;z-index:2;
+  transform:translateX(-50%) rotate(-2.5deg);pointer-events:none}
+.dl-status b{color:#c94a10}
+.dl-status a{color:#c94a10;font-weight:700;text-decoration:underline wavy rgba(232,90,23,.65) 1.6px;
+  text-underline-offset:4px}
+.dl-status a:hover{color:#93360a}
+
+/* ---- Side A / Side B flip ---- */
+.deck{perspective:1300px}
+.cassette{transform-origin:50% 50%}
+.cassette.flipping{animation:fliptape 1.5s ease-in-out}
+@keyframes fliptape{
+  0%{transform:translateY(0) rotateY(0) rotateX(0)}
+  16%{transform:translateY(-15px) rotateY(-14deg) rotateX(5deg)}
+  48%{transform:translateY(-24px) rotateY(90deg) rotateX(2deg) scale(.965)}
+  80%{transform:translateY(-11px) rotateY(196deg) rotateX(4deg)}
+  100%{transform:translateY(0) rotateY(360deg) rotateX(0)}}
+.cassette.side-b .orange-stripe{background-color:var(--teal-mid)}
+.cassette.side-b #nowPlaying{color:var(--teal)}
+.flip-bar{margin-top:16px;position:relative;display:flex;align-items:center;justify-content:center;
+  gap:14px;flex-wrap:wrap;background-color:#fdf6e3;background-image:var(--grain),var(--fiber);
+  border-radius:var(--wobble-sm);padding:12px 16px 11px;transform:rotate(-.3deg);
+  box-shadow:0 10px 20px rgba(94,64,28,.20),0 2px 5px rgba(94,64,28,.13),
+    inset 0 1px 0 rgba(255,252,240,.85)}
+.flip-bar::before{content:"";position:absolute;top:-10px;left:50%;width:76px;height:18px;z-index:2;
+  transform:translateX(-50%) rotate(2deg);pointer-events:none}
+.flip-msg{font-family:"Caveat",cursive;font-weight:600;font-size:21px;line-height:1.1;color:#07333c}
+.flip-btn{font-family:"Caveat",cursive;font-weight:700;font-size:22px;line-height:1;cursor:pointer;
+  color:#fff8e8;background-color:var(--teal);background-image:var(--grain-pale);border:0;
+  clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);padding:9px 22px 11px;min-height:44px;
+  filter:drop-shadow(0 3px 0 rgba(7,51,60,.55)) drop-shadow(0 8px 10px rgba(94,64,28,.25));
+  transform:rotate(.6deg);transition:transform .14s ease,filter .14s ease;
+  -webkit-tap-highlight-color:transparent}
+.flip-btn:hover{transform:rotate(0) translateY(-2px)}
+.flip-btn:active{transform:translateY(2px) rotate(-.4deg);
+  filter:drop-shadow(0 1px 0 rgba(7,51,60,.55)) drop-shadow(0 3px 5px rgba(94,64,28,.25))}
+.flip-btn[disabled]{opacity:.65;cursor:wait}
+.flip-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+.flip-bar.prompt{background-color:#fff1d2}
+.flip-bar.prompt .flip-msg{color:#93360a;font-size:24px;font-weight:700}
+.flip-bar.prompt .flip-btn{background-color:var(--orange);
+  animation:flipnudge .9s ease-in-out infinite alternate}
+@keyframes flipnudge{from{transform:rotate(-1.2deg) translateY(0)}to{transform:rotate(1.2deg) translateY(-3px)}}
+/* grouped track list */
+.tracks li.side-group{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:13px 8px 7px;border-bottom:2px dashed rgba(232,90,23,.5)}
+.tracks li.side-group .sg-name{font-family:"Caveat",cursive;font-weight:700;font-size:25px;
+  line-height:1;color:#07333c;transform:rotate(-1deg)}
+.tracks li.side-group .sg-meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;white-space:nowrap}
+.tracks li.side-group.side-b{margin-top:10px;border-bottom-color:rgba(20,97,110,.5)}
+.tracks li.side-group.side-b .sg-name{color:var(--teal-mid);transform:rotate(.8deg)}
+@media(prefers-reduced-motion:reduce){
+  .cassette.flipping{animation:none}
+  .flip-bar.prompt .flip-btn{animation:none}
+  .big-btn,.flip-btn,.advanced .dl{transition:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="inkRough" x="-5%" y="-20%" width="110%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency="0.045 0.11" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.1"/>
+</filter></defs></svg>
 <div class="sheet">
 
   <header class="spec-head">
@@ -826,7 +1047,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     </div>
     <div class="plus" aria-hidden="true">+</div>
     <div class="block right">
-      <div class="big">Side A<br>Immanuel</div>
+      <div class="big" id="sideHeadBig">Side A<br>Immanuel</div>
       <div class="rule"></div>
       Play at 1 7/8 IPS<br>Made for two sides
     </div>
@@ -849,9 +1070,9 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 
         <div class="label">
           <div class="label-top">
-            <div class="cat">ICH-001-A</div>
+            <div class="cat" id="catNo">ICH-001-A</div>
             <h1>IMMANUEL — CHANOKH</h1>
-            <div class="c60">C-60<br><span class="plus">+</span></div>
+            <div class="c60">C-60 · <span id="sideMark">A</span><br><span class="plus">+</span></div>
           </div>
           <div class="nowline"><span class="sq"></span><div id="nowPlaying">Side A: Root of Jesse</div></div>
           <div class="meta-line"><span>60 MIN</span><span class="bar"></span><span>STEREO / DOLBY</span></div>
@@ -907,7 +1128,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
           <button class="tbtn" id="btnFf" aria-label="Fast forward — hold or tap, plays fast and squirrely" title="Hold for squirrely fast play, tap to latch">FF</button>
           <button class="tbtn orange" id="btnStop" aria-label="Stop">STOP</button>
           <button class="tbtn" id="btnPause" aria-label="Pause">PAUSE</button>
-          <button class="tbtn rec" id="btnRec" aria-label="Record your voice over the tape" aria-pressed="false" title="Sing over the tape — session only">● REC</button>
+          <button class="tbtn rec" id="btnRec" aria-label="Record your voice over the tape" aria-pressed="false" title="Sing over the tape — session only"><span class="rec-dot" aria-hidden="true"></span></button>
         </div>
 
         <div class="tapepath">
@@ -920,6 +1141,10 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
           <span class="lamp" id="recLamp" aria-hidden="true"></span>
           <div class="state" id="stateLabel">Ready</div>
         </div>
+      </div>
+      <div class="flip-bar" id="flipBar">
+        <span class="flip-msg" id="flipMsg" role="status" aria-live="polite">Side A · tracks 1–4 — flip anytime</span>
+        <button class="flip-btn" id="btnFlip" type="button" aria-label="Flip the tape to Side B">⇋ Flip to Side B</button>
       </div>
       <p class="rec-note" id="recNote" role="status" aria-live="polite" hidden></p>
       <div class="take" id="takePanel" hidden>
@@ -948,7 +1173,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 
 
   <section class="lyrics" aria-label="Lyrics">
-    <button class="lyrics-toggle" id="lyricsToggle" type="button" aria-expanded="true" aria-controls="lyricsPanel">Lyrics — sing along · <span id="lyricsToggleTitle">Root of Jesse</span> ▴</button>
+    <button class="lyrics-toggle" id="lyricsToggle" type="button" aria-expanded="true" aria-controls="lyricsPanel"><span class="ink-hand"><span class="hw">Lyrics</span> <span class="hw">—</span> <span class="hw">sing</span> <span class="hw">along</span> <span class="hw">·</span> <span id="lyricsToggleTitle">Root of Jesse</span></span> <span class="caret" aria-hidden="true">▴</span></button>
     <div class="lyrics-panel" id="lyricsPanel">
       <div class="lyrics-head">
         <h3 id="lyricsTitle">Root of Jesse</h3>
@@ -962,11 +1187,11 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   <section class="tearoff" aria-label="Download and share the album">
     <div class="tearoff-head">
       <span class="sq"></span><h2>Take the tape home</h2>
-      <span class="sub">Side A · 8 songs · 19:37</span>
+      <span class="sub">Sides A + B · 8 songs · 19:37</span>
     </div>
     <div class="big-actions">
-      <button class="big-btn download" id="btnDownloadAlbum" type="button" aria-label="Download album — all 8 songs in one ZIP"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M19.5 3.5 C20.2 9,19.4 14.5,20 20.5"/><path d="M12 14.5 L20 22.5 L28.5 14"/><path d="M5.5 27.5 L34.5 26.5 L34 36.5 L6 37.5 Z"/><circle cx="13.5" cy="32" r="2.7"/><circle cx="26.5" cy="31.8" r="2.7"/><path d="M16.2 32 L23.8 31.9"/></svg><span class="tb-text"><span class="tb-label">Download</span><small>8 songs · one ZIP</small></span><span class="peel" aria-hidden="true"></span></button>
-      <button class="big-btn share" id="btnShare" type="button" aria-label="Share — pass it on"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 C6.5 18,15 8.5,29 9.5"/><path d="M22.5 3.8 L30 9.8 L23 15.5"/><path class="starfill" d="M13 24.5 L14.8 29 L19.5 29.2 L15.8 32 L17 36.5 L13.2 33.8 L9.5 36.3 L10.6 31.8 L7 28.8 L11.7 28.7 Z"/></svg><span class="tb-text"><span class="tb-label">Share</span><small>Pass it on</small></span><span class="peel" aria-hidden="true"></span></button>
+      <button class="big-btn download" id="btnDownloadAlbum" type="button" aria-label="Download album — all 8 songs in one ZIP"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M19.5 3.5 C20.2 9,19.4 14.5,20 20.5"/><path d="M12 14.5 L20 22.5 L28.5 14"/><path d="M5.5 27.5 L34.5 26.5 L34 36.5 L6 37.5 Z"/><circle cx="13.5" cy="32" r="2.7"/><circle cx="26.5" cy="31.8" r="2.7"/><path d="M16.2 32 L23.8 31.9"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE-A</span><span class="tb-text"><span class="tb-label ink-hand">Download</span><small>8 songs · one ZIP</small></span><span class="lbl-corner br" aria-hidden="true">001</span></button>
+      <button class="big-btn share" id="btnShare" type="button" aria-label="Share — pass it on"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 C6.5 18,15 8.5,29 9.5"/><path d="M22.5 3.8 L30 9.8 L23 15.5"/><path class="starfill" d="M13 24.5 L14.8 29 L19.5 29.2 L15.8 32 L17 36.5 L13.2 33.8 L9.5 36.3 L10.6 31.8 L7 28.8 L11.7 28.7 Z"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE-B</span><span class="tb-text"><span class="tb-label ink-hand">Share</span><small>Pass it on</small></span><span class="lbl-corner br" aria-hidden="true">002</span></button>
     </div>
     <div class="share-row" aria-label="Share on">
       <span class="lbl">Share on</span>
@@ -991,20 +1216,20 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   <div class="lower">
     <section aria-label="Track listing">
       <div class="side-head">
-        <span class="sq"></span><h2>Side A — Immanuel</h2>
+        <span class="sq"></span><h2>Immanuel — Sides A + B</h2>
         <div class="skip">
           <button id="btnPrev" aria-label="Previous track">◂◂ Prev</button>
           <button id="btnNext" aria-label="Next track">Next ▸▸</button>
         </div>
       </div>
       <ol class="tracks" id="trackList"></ol>
-      <div class="total">Total side A — 19:37<div class="rule"></div></div>
+      <div class="total">Side A — 13:42 · Side B — 5:55 · Total — 19:37<div class="rule"></div></div>
       <p class="hint">Press <b>PLAY</b> and watch the reels. Hold <b>FF</b> and the tape sings squirrely
       at triple speed, chipmunk pitch and all — let go, or press <b>PLAY</b>, to drop back in.
       Tap <b>FF</b> or <b>REW</b> to latch the wind; <b>REW</b> chatters backwards the way the old decks did.
       <b>PAUSE</b> holds the tape; <b>STOP</b> halts the deck.
-      Every key clunks, snaps and pops the way the real deck did. Press <b>REC</b> to sing over the tape — your take stays in this session only.
-      Tracks run on into each other, side-long, the way a tape should.</p>
+      Every key clunks, snaps and pops the way the real deck did. Press the red <b>●</b> key to sing over the tape — your take stays in this session only.
+      Tracks run on into each other, side-long, the way a tape should. At the end of <b>Side A</b> the deck pops to a stop — <b>flip the tape</b> for Side B, or flip anytime with the button under the deck.</p>
     </section>
 
     <section aria-label="Liner notes">
@@ -1059,7 +1284,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   <footer>
     <span>© Immanuel — Chanokh</span>
     <span>Hand-cut paper / No gloss / Cream stock</span>
-    <span>Side A — Play loud — Rewind always<span class="sq"></span></span>
+    <span>Sides A + B — Play loud — Rewind always<span class="sq"></span></span>
   </footer>
 </div>
 
@@ -1240,6 +1465,29 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       burst(t+0.016*dj,"bandpass",1950,1.7,0.11*gj,0.02);
       thump(t,330,580,0.05*gj,0.04);                       /* spring throw upward */
       ping(t+0.01,1740,0.02,0.045);
+    } else if(kind==="eject"){  /* door springs open, cassette pops up */
+      burst(t,"bandpass",3600,1.4,0.34*gj,0.03);
+      thump(t,260,90,0.26*gj,0.07);
+      burst(t+0.05*dj,"bandpass",1500,1.2,0.20*gj,0.06);  /* shell clears the guides */
+      housing(t+0.05*dj,0.07);
+      ping(t+0.09*dj,1320,0.035,0.09);                    /* door spring */
+      burst(t+0.14*dj,"bandpass",2400,1.8,0.12*gj,0.025); /* cassette settles in hand */
+    } else if(kind==="rattle"){ /* loose reels + shell rattling as it flips */
+      var rt=t;
+      for(var ri=0;ri<9;ri++){
+        burst(rt,"bandpass",1900+Math.random()*1700,2.4,(0.05+Math.random()*0.09)*gj,0.02);
+        if(ri%3===0) thump(rt,300+Math.random()*160,150,0.05*gj,0.04);
+        rt+=0.035+Math.random()*0.055;
+      }
+      housing(t+0.08,0.035);
+    } else if(kind==="insert"){ /* pushed home: deep clunk, guides catch, latch */
+      burst(t,"bandpass",2100,1.1,0.34*gj,0.05);
+      burst(t,"lowpass",420,0.6,0.32*gj,0.09);
+      thump(t,150,50,0.48*gj,0.13);
+      housing(t+0.012,0.065);
+      burst(t+0.07*dj,"bandpass",3200,1.7,0.18*gj,0.03);  /* door latch */
+      thump(t+0.07*dj,230,105,0.11*gj,0.05);
+      ping(t+0.1*dj,1080,0.03,0.07);
     } else {                     /* soft: every other button on the page */
       burst(t,"bandpass",2150,1.2,0.13*gj,0.035);
       burst(t,"lowpass",560,0.6,0.08*gj,0.045);
@@ -1293,6 +1541,13 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   var items=[], plates=[];
   var galleryEl=document.getElementById("gallery");
   TRACKS.forEach(function(t,i){
+    if(i===0 || i===4){
+      var sg=document.createElement("li");
+      sg.className="side-group"+(i===4?" side-b":"");
+      sg.innerHTML='<span class="sg-name">'+(i===0?"Side A":"Side B")+'</span>'+
+        '<span class="sg-meta">'+(i===0?"Tracks 1\u20134 \u00B7 13:42":"Tracks 5\u20138 \u00B7 5:55 \u00B7 flip the tape")+'</span>';
+      listEl.appendChild(sg);
+    }
     var li=document.createElement("li");
     var b=document.createElement("button");
     b.className="track-btn"; b.type="button";
@@ -1303,7 +1558,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       '<span class="name"></span><span class="dots"></span><span class="dur">'+t.d+'</span>';
     b.querySelector(".thumb").src=t.art;
     b.querySelector(".name").textContent=t.n;
-    b.addEventListener("click",function(){ load(i,true); });
+    b.addEventListener("click",function(){ playTrack(i); });
     li.appendChild(b); listEl.appendChild(li); items.push(li);
 
     var plate=document.createElement("button");
@@ -1315,7 +1570,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     var pimg=plate.querySelector("img"); pimg.src=t.art; pimg.alt=t.alt;
     plate.querySelector(".ttl").textContent=t.n;
     plate.addEventListener("click",function(){
-      load(i,true);
+      playTrack(i);
       document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"start"});
     });
     galleryEl.appendChild(plate); plates.push(plate);
@@ -1417,7 +1672,8 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     idx=(i+TRACKS.length)%TRACKS.length;
     hardNormal();
     audio.src=BASE+TRACKS[idx].f;
-    nowPlaying.textContent="Side A: "+TRACKS[idx].n;
+    nowPlaying.textContent="Side "+sideOf(idx)+": "+TRACKS[idx].n;
+    updateSideUI(idx);
     showSleeve(idx);
     if(typeof updateLyrics==="function") updateLyrics(idx);
     tDur.textContent=TRACKS[idx].d; tCur.textContent="0:00";
@@ -1489,6 +1745,8 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   windButton(btns.rew,"rew",startRew);
   document.getElementById("btnNext").addEventListener("click",function(){
     var m=mode;
+    if(idx===3){ flipTo(4,true); return; }
+    if(idx===TRACKS.length-1){ flipTo(0,true); return; }
     load(idx+1,false);
     if(m==="ff") startFF();
     else if(m==="playing"||m==="rew") returnToPlay();
@@ -1497,23 +1755,28 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     var m=mode;
     if(m!=="rew" && audio.currentTime>3){ audio.currentTime=0; return; }
     if(m==="rew"){ loadRewEnd(idx-1); return; }
+    if(idx===4){ flipTo(3,true); return; }
+    if(idx===0){ flipTo(TRACKS.length-1,true); return; }
     load(idx-1,false);
     if(m==="ff") startFF();
     else if(m==="playing") returnToPlay();
   });
 
   audio.addEventListener("ended",function(){
-    if(mode==="ff"){
-      /* keep squirrelling into the next track, like a latched FF key */
-      if(idx<TRACKS.length-1){ load(idx+1,false); startFF(); }
-      else { hardNormal(); setMode("stopped"); stateLabel.textContent="■ End of side"; if(actx) mech("stop"); }
-      return;
-    }
     if(mode==="rew"){
       audio.currentTime=Math.max(0,(audio.duration||2)-2); startRew(); return;
     }
-    if(idx<TRACKS.length-1){ load(idx+1,true); }
-    else { hardNormal(); setMode("stopped"); stateLabel.textContent="■ End of side"; if(actx) mech("stop"); }
+    if(idx===3 || idx===TRACKS.length-1){
+      /* end of the side: auto-stop pop, keys spring up, prompt the flip */
+      if(typeof isRecording!=="undefined" && isRecording) stopRec();
+      hardNormal(); setMode("stopped");
+      stateLabel.textContent="\u25A0 End of Side "+sideOf(idx);
+      if(actx){ mech("stop"); setTimeout(function(){ mech("eject"); },240); }
+      showFlipPrompt(idx===3 ? 4 : 0);
+      return;
+    }
+    if(mode==="ff"){ load(idx+1,false); startFF(); return; }
+    load(idx+1,true);
   });
   audio.addEventListener("loadedmetadata",function(){ tDur.textContent=fmt(audio.duration); });
   audio.addEventListener("error",function(){ if(audio.src && mode!=="ready") stateLabel.textContent="Tape jam — retry"; });
@@ -1654,7 +1917,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   function updateLyrics(i){
     lyricsToggleTitle.textContent=TRACKS[i].n;
     lyricsTitle.textContent=TRACKS[i].n;
-    lyricsMeta.textContent="Side A \u00B7 "+String(i+1).padStart(2,"0")+" \u00B7 "+TRACKS[i].d;
+    lyricsMeta.textContent="Side "+sideOf(i)+" \u00B7 "+String(i+1).padStart(2,"0")+" \u00B7 "+TRACKS[i].d;
     lyricsRef.textContent=SCRIPTURE[i];
     lyricsBody.innerHTML="";
     var section=null;
@@ -1686,11 +1949,12 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     var open=lyricsPanel.hidden;
     lyricsPanel.hidden=!open;
     lyricsToggle.setAttribute("aria-expanded",open?"true":"false");
-    lyricsToggle.lastChild.textContent=open?" ▴":" ▾";
+    lyricsToggle.querySelector(".caret").textContent=open?"\u25B4":"\u25BE";
   });
 
   /* ---------- downloads ---------- */
   var dlStatus=document.getElementById("dlStatus");
+  var LIVE_PLAYER="https://swordlordgideon.github.io/immanuel-player/";
   var dlList=document.getElementById("dlList");
   function fileName(i){ return String(i+1).padStart(2,"0")+" - "+TRACKS[i].n.replace(/'/g,"")+".mp3"; }
   function saveBlob(blob,name){
@@ -1725,23 +1989,25 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   TRACKS.forEach(function(t,i){
     var li=document.createElement("li");
     li.innerHTML='<span class="no">'+String(i+1).padStart(2,"0")+'</span><span class="nm"></span>'+
-      '<span class="dur">'+t.d+'</span><a class="dl" download>⬇ MP3</a>';
+      '<span class="dur">'+t.d+'</span><button type="button" class="dl">\u2B07 MP3</button>';
     li.querySelector(".nm").textContent=t.n;
-    var a=li.querySelector("a.dl");
-    a.href=BASE+t.f; a.setAttribute("download",fileName(i));
+    var a=li.querySelector(".dl");
     a.setAttribute("aria-label","Download "+t.n+" MP3");
-    a.addEventListener("click",function(e){
-      e.preventDefault();
-      dlStatus.innerHTML="Winding <b>"+t.n+"</b> off the tape…";
+    a.addEventListener("click",function(){
+      if(a.disabled) return;
+      a.disabled=true; a.textContent="Winding\u2026";
+      dlStatus.innerHTML="Winding <b>"+t.n+"</b> off the tape\u2026";
       fetchTrack(i)
         .then(function(buf){
           saveBlob(new Blob([buf],{type:"audio/mpeg"}),fileName(i));
-          dlStatus.innerHTML="<b>"+t.n+"</b> is yours. Play loud.";
+          dlStatus.innerHTML="<b>"+t.n+"</b> is yours \u2014 saved straight to your phone. Play loud.";
         })
         .catch(function(){
-          statusWithLink("That wind jammed in this app frame — ",
-            BASE+t.f,"tap to open "+t.n," and save it from there.");
-        });
+          statusWithLink("That wind jammed in this app frame \u2014 ",
+            LIVE_PLAYER,"open the live player",
+            " and tap MP3 there; it saves straight to your phone.");
+        })
+        .then(function(){ a.disabled=false; a.textContent="\u2B07 MP3"; });
     });
     dlList.appendChild(li);
   });
@@ -1801,15 +2067,16 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     })).then(function(files){
       var zip=buildZip(files);
       if(!zip || zip.size<100000) throw new Error("zip too small");
-      saveBlob(zip,"IMMANUEL-CHANOKH-Side-A.zip");
+      saveBlob(zip,"IMMANUEL-CHANOKH.zip");
       dlStatus.innerHTML="<b>Album downloading</b> \u2014 all 8 songs in one ZIP. Rewind always.";
     }).catch(function(){
       /* No pop-ups, no per-song windows. Open the individual list and
          let the listener tap one song at a time. */
       var adv=document.getElementById("advancedDownloads");
       if(adv) adv.open=true;
-      dlStatus.innerHTML="The ZIP could not wind inside this app frame. "+
-        "<b>Advanced downloads</b> are open below \u2014 tap a song to save it one at a time.";
+      statusWithLink("The ZIP could not wind inside this app frame \u2014 ",
+        LIVE_PLAYER,"open the live player",
+        " and download there, or tap a song below to save it one at a time.");
     }).then(function(){
       btnDownloadAlbum.disabled=false;
       label.textContent="Download";
@@ -1852,7 +2119,12 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
      you never took out of the deck. */
   var isRecording=false, recStarting=false;
   var mediaRecorder=null, recStream=null, recChunks=[], recTimer=null, recStartT=0;
+  /* Where on the tape the take was sung: track + position at the moment
+     the recorder actually rolled. Playback seeks back to that section
+     and rolls voice and tape together. */
+  var recTrackIdx=0, recStartPos=0, takeTrackIdx=0, takeStartPos=0;
   var takeUrl=null, takeBlob=null, takeExt="webm";
+  var takeSyncing=false, takeSyncPending=false, takeSyncToken=0, ignoreTakePauseUntil=0;
   var btnRec=document.getElementById("btnRec"),
       recLamp=document.getElementById("recLamp"),
       recNote=document.getElementById("recNote"),
@@ -1869,8 +2141,8 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     btnRec.classList.toggle("latched",on);
     btnRec.setAttribute("aria-pressed",on?"true":"false");
     btnRec.setAttribute("aria-label",on?"Stop recording":"Record your voice over the tape");
+    btnRec.title=on?"Recording \u2014 tap to finish the take":"Sing over the tape \u2014 session only";
     recLamp.classList.toggle("on",on);
-    if(!on) btnRec.textContent="\u25CF REC";
   }
   function stopRecTracks(){
     if(recStream){ recStream.getTracks().forEach(function(tr){ tr.stop(); }); recStream=null; }
@@ -1879,26 +2151,30 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   function finishTake(){
     stopRecTracks();
     setRecUI(false);
-    if(!recChunks.length){ showRecNote("The tape caught nothing that time \u2014 press REC and sing it again."); return; }
+    if(!recChunks.length){ showRecNote("The tape caught nothing that time \u2014 press the red \u25CF key and sing it again."); return; }
     var type=(mediaRecorder && mediaRecorder.mimeType) || "audio/webm";
     takeBlob=new Blob(recChunks,{type:type});
     takeExt=type.indexOf("mp4")>-1?"m4a":type.indexOf("ogg")>-1?"ogg":"webm";
+    takeTrackIdx=recTrackIdx; takeStartPos=recStartPos;
+    takeSyncToken++; takeSyncing=false; takeSyncPending=false;
     if(takeUrl) URL.revokeObjectURL(takeUrl);
     takeUrl=URL.createObjectURL(takeBlob);
     takeAudio.src=takeUrl;
-    takeMeta.textContent="Side A \u00B7 "+TRACKS[idx].n;
+    takeMeta.textContent="Side "+sideOf(takeTrackIdx)+" \u00B7 "+TRACKS[takeTrackIdx].n+" \u00B7 from "+fmt(takeStartPos);
     takePanel.hidden=false;
-    showRecNote("Take ready \u2014 play it back below, or download it before you leave. "+
-      "It lives in this session only; nothing was uploaded.");
+    showRecNote("Take ready \u2014 press play below and your voice rolls over "+
+      TRACKS[takeTrackIdx].n+" from "+fmt(takeStartPos)+", right where you sang it. "+
+      "Download it before you leave; it lives in this session only, nothing was uploaded.");
   }
   function startRec(){
     if(recStarting || isRecording) return;
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia ||
        typeof MediaRecorder==="undefined"){
-      showRecNote("This browser will not hand over a microphone, so REC cannot roll here. "+
+      showRecNote("This browser will not hand over a microphone, so recording cannot roll here. "+
         "Try the player in your regular browser \u2014 the tape still plays either way.");
       return;
     }
+    if(!takeAudio.paused){ ignoreTakePauseUntil=performance.now()+600; takeAudio.pause(); audio.volume=1; }
     recStarting=true;
     showRecNote("Asking for the microphone\u2026");
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}})
@@ -1917,20 +2193,24 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
         mediaRecorder.onstop=finishTake;
         mediaRecorder.onerror=function(){
           stopRecTracks(); setRecUI(false);
-          showRecNote("The recorder jammed mid-take. Press REC to roll again.");
+          showRecNote("The recorder jammed mid-take. Press the red \u25CF key to roll again.");
         };
-        if(mode!=="playing" && mode!=="ff" && mode!=="rew") returnToPlay();
+        /* Normal speed while recording, so the take maps onto the tape 1:1. */
+        if(mode!=="playing") returnToPlay();
+        recTrackIdx=idx; recStartPos=audio.currentTime||0;
         mediaRecorder.start(250);
         recStartT=performance.now();
         setRecUI(true);
-        btnRec.textContent="\u25CF 0:00";
-        recTimer=setInterval(function(){ btnRec.textContent="\u25CF "+recElapsed(); },500);
-        showRecNote("Rolling \u2014 sing over the tape. Tap REC or STOP to finish the take.");
+        recTimer=setInterval(function(){
+          btnRec.title="Recording "+recElapsed()+" \u2014 tap to finish the take";
+        },500);
+        showRecNote("Rolling over "+TRACKS[recTrackIdx].n+" from "+fmt(recStartPos)+
+          " \u2014 sing over the tape. Tap the red \u25CF key or STOP to finish the take.");
       })
       .catch(function(){
         recStarting=false;
         setRecUI(false);
-        showRecNote("The mic stayed shut \u2014 allow microphone access and press REC again. "+
+        showRecNote("The mic stayed shut \u2014 allow microphone access and press the red \u25CF key again. "+
           "Nothing was recorded, and nothing leaves this page either way.");
       });
   }
@@ -1943,14 +2223,190 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     if(!e.detail) mech("wind"); /* keyboard activation */
     if(isRecording) stopRec(); else startRec();
   });
-  btns.stop.addEventListener("click",function(){ stopRec(); });
-  takeAudio.addEventListener("play",function(){
+
+  /* ---------- take playback: voice over its own tape section ---------- */
+  function trackDur(i){
+    var parts=TRACKS[i].d.split(":");
+    return (+parts[0])*60+(+parts[1]||0);
+  }
+  /* Tape position that sits under a given offset into the take,
+     walking across track boundaries if the take was sung over one. */
+  function expectedTapePos(offset){
+    var track=takeTrackIdx, pos=takeStartPos+offset;
+    while(track<TRACKS.length-1 && pos>=trackDur(track)){ pos-=trackDur(track); track++; }
+    return {track:track,pos:pos};
+  }
+  function seekTapeTo(track,pos,cb){
+    var done=false;
+    function finish(){ if(done) return; done=true; cb(); }
+    if(idx!==track) load(track,false); else hardNormal();
+    function doSeek(){
+      var target=pos;
+      if(isFinite(audio.duration) && audio.duration>0)
+        target=Math.min(target,Math.max(0,audio.duration-0.05));
+      try{ audio.currentTime=target; }catch(e){ finish(); return; }
+      if(audio.seeking){
+        audio.addEventListener("seeked",function h(){
+          audio.removeEventListener("seeked",h); finish();
+        });
+        setTimeout(finish,900);
+      } else finish();
+    }
+    if(audio.readyState>=1) doSeek();
+    else{
+      audio.addEventListener("loadedmetadata",function h(){
+        audio.removeEventListener("loadedmetadata",h); doSeek();
+      });
+      setTimeout(function(){ if(audio.readyState<1) finish(); },1500);
+    }
+  }
+  /* Hold the voice, cue the tape to the section it was sung over,
+     then roll both together, tape ducked a little under the voice. */
+  function syncTakePlayback(){
+    if(takeSyncing){ takeSyncPending=true; return; }
+    takeSyncing=true;
+    var token=++takeSyncToken;
+    ignoreTakePauseUntil=performance.now()+600;
+    if(!takeAudio.paused) takeAudio.pause();
+    var offset=takeAudio.currentTime||0;
+    if(takeAudio.ended || (isFinite(takeAudio.duration) && takeAudio.duration>0 &&
+       offset>=takeAudio.duration-0.05)) offset=0;
+    var target=expectedTapePos(offset);
+    seekTapeTo(target.track,target.pos,function(){
+      if(token!==takeSyncToken){
+        takeSyncing=false;
+        if(takeSyncPending){ takeSyncPending=false; syncTakePlayback(); }
+        return;
+      }
+      hardNormal(); audio.volume=0.6; safePlay(); setMode("playing");
+      var p; try{ p=takeAudio.play(); }catch(e){}
+      if(p && p.catch) p.catch(function(){});
+      setTimeout(function(){ if(token===takeSyncToken) takeSyncing=false; },60);
+    });
+  }
+  function pauseTakeForTape(){
+    /* The deck is being driven by hand now; the take steps aside. */
+    if(takeAudio.paused) return;
+    ignoreTakePauseUntil=performance.now()+600;
+    takeAudio.pause();
+    audio.volume=1;
+  }
+  takeAudio.addEventListener("play",syncTakePlayback);
+  takeAudio.addEventListener("seeked",function(){
+    if(!takeAudio.paused) syncTakePlayback();
+  });
+  takeAudio.addEventListener("pause",function(){
+    if(performance.now()<ignoreTakePauseUntil) return; /* our own sync pause */
+    takeSyncToken++;
     if(mode==="playing"||mode==="ff"||mode==="rew"){
       audio.pause(); hardNormal(); setMode("paused");
-    }
+    } else audio.volume=1;
   });
+  takeAudio.addEventListener("ended",function(){
+    takeSyncToken++; takeSyncing=false; takeSyncPending=false;
+    audio.pause(); hardNormal(); setMode("stopped"); /* tape stops with the take */
+  });
+  takeAudio.addEventListener("timeupdate",function(){
+    if(takeAudio.paused || takeSyncing || audio.paused) return;
+    if(mode==="playing" && audio.volume!==0.6) audio.volume=0.6;
+    var target=expectedTapePos(takeAudio.currentTime||0);
+    if(idx!==target.track){
+      /* Well inside another track: the deck was moved by hand. */
+      if(target.pos>3 && target.pos<trackDur(target.track)-3) pauseTakeForTape();
+      return;
+    }
+    var drift=audio.currentTime-target.pos;
+    if(Math.abs(drift)>2.5) pauseTakeForTape();
+    else if(Math.abs(drift)>0.45) audio.currentTime=target.pos;
+  });
+  btns.stop.addEventListener("click",function(){
+    stopRec();
+    takeSyncToken++;
+    pauseTakeForTape();
+  });
+  btns.pause.addEventListener("click",function(){
+    if(!takeAudio.paused && !takeSyncing) takeAudio.pause(); /* pause handler stops the tape too */
+  });
+  [btns.ff,btns.rew].forEach(function(b){
+    b.addEventListener("pointerdown",pauseTakeForTape);
+  });
+  seek.addEventListener("change",pauseTakeForTape);
   document.getElementById("takeDownload").addEventListener("click",function(){
-    if(takeBlob) saveBlob(takeBlob,"IMMANUEL-take-"+TRACKS[idx].n.replace(/[^A-Za-z0-9]+/g,"-")+"."+takeExt);
+    if(takeBlob) saveBlob(takeBlob,"IMMANUEL-take-"+TRACKS[takeTrackIdx].n.replace(/[^A-Za-z0-9]+/g,"-")+"-from-"+fmt(takeStartPos).replace(":","m")+"s."+takeExt);
+  });
+
+
+  /* ---------- Side A (1-4) / Side B (5-8): flip the tape ---------- */
+  var cassetteEl=document.querySelector(".cassette"),
+      flipBar=document.getElementById("flipBar"),
+      flipMsg=document.getElementById("flipMsg"),
+      btnFlip=document.getElementById("btnFlip"),
+      sideHeadBig=document.getElementById("sideHeadBig"),
+      catNo=document.getElementById("catNo"),
+      sideMark=document.getElementById("sideMark");
+  var flipping=false;
+  function sideOf(i){ return i<4 ? "A" : "B"; }
+  function updateSideUI(i){
+    var side=sideOf(i), other=side==="A"?"B":"A";
+    cassetteEl.classList.toggle("side-b",side==="B");
+    cassetteEl.setAttribute("aria-label","IMMANUEL cassette player, Side "+side);
+    sideHeadBig.innerHTML="Side "+side+"<br>Immanuel";
+    catNo.textContent="ICH-001-"+side;
+    sideMark.textContent=side;
+    flipBar.classList.remove("prompt");
+    flipMsg.textContent="Side "+side+(side==="A"?" \u00B7 tracks 1\u20134":" \u00B7 tracks 5\u20138")+" \u2014 flip anytime";
+    btnFlip.textContent="\u21CB Flip to Side "+other;
+    btnFlip.setAttribute("aria-label","Flip the tape to Side "+other);
+  }
+  function showFlipPrompt(targetIdx){
+    var from=sideOf(idx), to=sideOf(targetIdx);
+    flipBar.classList.add("prompt");
+    flipMsg.textContent="\u25A0 End of Side "+from+" \u2014 flip the tape!";
+    btnFlip.textContent="\u21CB FLIP TAPE \u2014 Side "+to;
+    btnFlip.setAttribute("aria-label","Flip the tape to Side "+to+" and play");
+  }
+  function playTrack(i){
+    if(flipping) return;
+    if(sideOf(i)!==sideOf(idx)) flipTo(i,true);
+    else load(i,true);
+  }
+  function flipTo(targetIdx,autoplay){
+    if(flipping) return;
+    if(sideOf(targetIdx)===sideOf(idx)){ load(targetIdx,autoplay); return; }
+    flipping=true;
+    if(typeof isRecording!=="undefined" && isRecording) stopRec();
+    pauseTakeForTape();
+    audio.pause(); hardNormal(); setMode("stopped");
+    flipBar.classList.remove("prompt");
+    flipMsg.textContent="Ejecting\u2026 flipping the tape over\u2026";
+    btnFlip.disabled=true;
+    stateLabel.textContent="Ejecting\u2026";
+    mech("eject");
+    var reduced=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dur=reduced?160:1500;
+    if(!reduced){
+      cassetteEl.classList.remove("flipping");
+      void cassetteEl.offsetWidth; /* restart the animation cleanly */
+      cassetteEl.classList.add("flipping");
+    }
+    setTimeout(function(){ mech("rattle"); },dur*0.30);
+    setTimeout(function(){
+      load(targetIdx,false); /* label swaps to the new side edge-on */
+      stateLabel.textContent="Side "+sideOf(targetIdx)+" \u2014 reinserting\u2026";
+      flipMsg.textContent="Side "+sideOf(targetIdx)+" up \u2014 pushing it home\u2026";
+    },dur*0.48);
+    setTimeout(function(){ mech("insert"); },dur*0.78);
+    setTimeout(function(){
+      cassetteEl.classList.remove("flipping");
+      flipping=false;
+      btnFlip.disabled=false;
+      updateSideUI(targetIdx);
+      if(autoplay){ mech("play"); returnToPlay(); }
+      else setMode("ready");
+    },dur);
+  }
+  btnFlip.addEventListener("click",function(){
+    flipTo(sideOf(idx)==="A" ? 4 : 0, true);
   });
 
   load(0,false);

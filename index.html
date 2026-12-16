@@ -519,7 +519,7 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 .big-btn.download:active{box-shadow:0 1px 0 #93360a}
 .big-btn.share:active{box-shadow:0 1px 0 var(--teal-deep)}
 .big-btn[disabled]{opacity:.65;cursor:wait}
-.big-btn:focus-visible,.share-btn:focus-visible,.donate-btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.big-btn:focus-visible,.share-btn:focus-visible,.bandcamp-btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .share-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative;z-index:1;align-items:center}
 .share-row .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-right:2px}
 .share-btn{font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
@@ -560,14 +560,14 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
   display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .donate p{font-size:13.5px;line-height:1.7;max-width:52ch;flex:1;min-width:min(300px,100%)}
 .donate p b{color:var(--orange-deep)}
-.donate-btn{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center;justify-content:center;line-height:1.35;font-family:"Archivo",sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.06em;
+.bandcamp-btn{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center;justify-content:center;line-height:1.35;font-family:"Archivo",sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.06em;
   text-transform:uppercase;text-decoration:none;color:var(--teal);background-color:var(--cream);
   background-image:var(--grain),var(--dots-orange);background-size:auto,11px 11px;
   border:2.5px solid var(--teal);border-radius:var(--wobble-sm);padding:13px 20px;min-height:50px;
   display:inline-flex;align-items:center;transform:rotate(-.6deg);
   box-shadow:4px 5px 0 rgba(12,74,84,.24);text-shadow:1.5px 1.5px 0 rgba(232,90,23,.28)}
-.donate-btn:hover{background-color:var(--orange);border-color:#93360a;color:var(--cream)}
-.donate-btn:active{transform:translateY(2px) rotate(0);box-shadow:2px 3px 0 rgba(12,74,84,.24)}
+.bandcamp-btn:hover{background-color:var(--orange);border-color:#93360a;color:var(--cream)}
+.bandcamp-btn:active{transform:translateY(2px) rotate(0);box-shadow:2px 3px 0 rgba(12,74,84,.24)}
 
 
 /* ---- REC key, lamp, take ---- */
@@ -711,13 +711,13 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 .share-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
 
 /* donate — same tape, dove doodle, less text */
-.donate-btn{position:relative;display:inline-flex;align-items:center;gap:10px;
+.bandcamp-btn{position:relative;display:inline-flex;align-items:center;gap:10px;
   font-family:"Caveat",cursive;font-weight:700;font-size:25px;letter-spacing:.01em;
   text-transform:none;color:var(--teal-deep);background:none;border:0;border-radius:0;
   padding:9px 22px 8px;min-height:52px;text-shadow:none;transform:rotate(-.8deg);
   filter:drop-shadow(0 3px 3px rgba(7,51,60,.26));
   transition:transform .16s ease,filter .16s ease}
-.donate-btn::before{content:"";position:absolute;inset:0;z-index:0;
+.bandcamp-btn::before{content:"";position:absolute;inset:0;z-index:0;
   clip-path:polygon(1.8% 10%,0 34%,1.4% 56%,0 78%,1.8% 94%,6% 100%,94% 99%,98.2% 90%,100% 68%,98.6% 46%,100% 24%,98.2% 8%,93% 0,7% 1%);
   background:
     linear-gradient(105deg,transparent 28%,rgba(255,255,255,.36) 44%,rgba(255,255,255,.05) 58%,transparent 72%),
@@ -725,20 +725,20 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
     repeating-linear-gradient(115deg,rgba(232,90,23,.16) 0 2px,transparent 2px 7px),
     var(--grain),
     linear-gradient(rgba(243,199,138,.52),rgba(238,186,116,.48))}
-.donate-btn::after{content:"";position:absolute;inset:4px 11px;z-index:0;pointer-events:none;
+.bandcamp-btn::after{content:"";position:absolute;inset:4px 11px;z-index:0;pointer-events:none;
   border:2px solid rgba(12,74,84,.5);border-radius:225px 12px 255px 12px/12px 255px 12px 225px;
   transform:rotate(.25deg)}
-.donate-btn>*{position:relative;z-index:1}
-.donate-btn .doodle{width:36px;height:36px;flex:none;fill:none;stroke:var(--teal);
+.bandcamp-btn>*{position:relative;z-index:1}
+.bandcamp-btn .doodle{width:36px;height:36px;flex:none;fill:none;stroke:var(--teal);
   stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.donate-btn .tb-text{align-items:flex-start}
-.donate-btn small{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:9px;
+.bandcamp-btn .tb-text{align-items:flex-start}
+.bandcamp-btn small{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:9px;
   letter-spacing:.14em;margin-top:2px;opacity:.82;text-transform:uppercase}
-.donate-btn:hover{background:none;color:var(--teal-deep);transform:rotate(-.1deg) translateY(-3px);
+.bandcamp-btn:hover{background:none;color:var(--teal-deep);transform:rotate(-.1deg) translateY(-3px);
   filter:drop-shadow(0 8px 6px rgba(7,51,60,.30))}
-.donate-btn:active{transform:rotate(.4deg) translateY(1px) scale(.99);
+.bandcamp-btn:active{transform:rotate(.4deg) translateY(1px) scale(.99);
   filter:drop-shadow(0 1px 2px rgba(7,51,60,.30))}
-.donate-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:4px}
+.bandcamp-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:4px}
 
 /* individual MP3s — mini tape tabs */
 .advanced a.dl{font-family:"Caveat",cursive;font-weight:700;font-size:18px;letter-spacing:.02em;
@@ -761,7 +761,7 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
   .big-btn{font-size:22px;padding:9px 12px 10px;min-height:56px;gap:7px}
   .big-btn .doodle{width:30px;height:30px}
   .big-btn[disabled] .tb-label{font-size:18px}
-  .donate-btn{font-size:23px}
+  .bandcamp-btn{font-size:23px}
 }
 
 /* ============================================================
@@ -815,7 +815,7 @@ table.spec td{border:1px solid rgba(12,74,84,.22)}
   inset 0 1px 0 rgba(255,252,240,.75)}
 .share-btn:active{box-shadow:0 3px 8px rgba(94,64,28,.18)}
 /* no marker rectangles on the tape — handwriting and doodles only */
-.big-btn::after,.donate-btn::after{content:none}
+.big-btn::after,.bandcamp-btn::after{content:none}
 
 /* main Download / Share — same taped cream paper labels as Share-on:
    paper scrap, sticky tape on top, handwritten label, doodle, slight
@@ -859,7 +859,7 @@ table.spec td{border:1px solid rgba(12,74,84,.22)}
 /* printed cassette label: soften the printed frame */
 .label{box-shadow:inset 0 0 0 .3cqw rgba(12,74,84,.34),.3cqw .45cqw 1.2cqw rgba(7,51,60,.25)}
 footer{border-top:1.5px dashed rgba(12,74,84,.35)}
-@media(prefers-reduced-motion:reduce){li.playing .eq i{animation:none}.lamp.on{animation:none}.tbtn.rec.latched .rec-dot{animation:none}.sleeve .art img{transition:none}.plate{transition:none}.big-btn,.share-btn,.donate-btn,.advanced a.dl{transition:none}.big-btn[disabled] .doodle{animation:none}}
+@media(prefers-reduced-motion:reduce){li.playing .eq i{animation:none}.lamp.on{animation:none}.tbtn.rec.latched .rec-dot{animation:none}.sleeve .art img{transition:none}.plate{transition:none}.big-btn,.share-btn,.bandcamp-btn,.advanced a.dl{transition:none}.big-btn[disabled] .doodle{animation:none}}
 
 /* ============================================================
    REAL STICKY TAPE + HANDWRITTEN MARKER + CASSETTE-LABEL KEYS
@@ -883,7 +883,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 .tearoff::before,.take::before,.share-btn::before,.flip-bar::before,.dl-status::before{
   background:var(--tape);clip-path:var(--tape-clip);
   filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.30))}
-.donate-btn::before{background:var(--tape);clip-path:var(--tape-clip)}
+.bandcamp-btn::before{background:var(--tape);clip-path:var(--tape-clip)}
 .share-btn::before{width:34px;height:13px;top:-9px}
 
 /* handwritten marker / pencil crayon: wobbled ink, per-word tilt */
@@ -1369,7 +1369,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   .tape-spill,.jam-pencil{transition:none}
   .jam-note.nudge{animation:none}}
 
-/* ---- donate: handwritten e-Transfer note, Bandcamp secondary ---- */
+/* ---- donate: handwritten e-Transfer note; older Bandcamp project below, not a donate path ---- */
 .donate{align-items:flex-start}
 .donate-copy{flex:1 1 300px;min-width:min(300px,100%)}
 .donate-copy p{max-width:52ch}
@@ -1409,11 +1409,11 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 .etransfer .note-line b{color:var(--orange-deep)}
 .copy-status{margin-top:8px;min-height:17px;font-size:11.5px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--orange-deep)}
-.bandcamp-alt{margin-top:12px;border-top:2px dashed rgba(12,74,84,.35);padding-top:14px;
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.bandcamp-alt .alt-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-.bandcamp-alt .donate-btn{font-size:21px;min-height:44px;padding:6px 16px 7px}
-.bandcamp-alt .donate-btn .doodle{width:28px;height:28px}
+.older-project{margin-top:20px;border-top:2px dashed rgba(12,74,84,.35);padding-top:16px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.older-project .alt-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.older-project .bandcamp-btn{font-size:21px;min-height:44px;padding:6px 16px 7px}
+.older-project .bandcamp-btn .doodle{width:28px;height:28px}
 @media(max-width:640px){
   .etransfer{max-width:none;width:100%;padding:18px 16px 14px}
   .etransfer h3{font-size:27px}
@@ -1675,19 +1675,19 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
         <p class="donate-fine">Donations are not tax-deductible and no charitable receipt is issued.</p>
       </div>
       <div class="etransfer">
-        <h3><span class="star" aria-hidden="true">✦</span> Easiest way — Interac e-Transfer</h3>
-        <p class="send-label">Send to</p>
+        <h3><span class="star" aria-hidden="true">✦</span> Donate — Interac e-Transfer</h3>
+        <p class="send-label">Send your donation to</p>
         <div class="etransfer-row">
           <span class="etransfer-email" id="etransferEmail">swordlordgideon@gmail.com</span>
-          <button class="copy-email" id="copyEmail" type="button" aria-label="Copy the e-Transfer email address">Copy email</button>
+          <button class="copy-email" id="copyEmail" type="button" aria-label="Donate by Interac e-Transfer — copy swordlordgideon@gmail.com">Donate — copy email</button>
         </div>
         <p class="note-line">Add a little note: <b>“IMMANUEL / SLG donation”</b></p>
         <p class="copy-status" id="copyEmailStatus" role="status" aria-live="polite"></p>
-        <div class="bandcamp-alt">
-          <span class="alt-label">Or via Bandcamp — name your price</span>
-          <a class="donate-btn" id="donateBtn" data-donation-link href="https://swordlordgideon.bandcamp.com" target="_blank" rel="noopener" aria-label="Donate via Bandcamp, name your price"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27 C10 15,20 8.5,30.5 10.5 L36 8 L32.5 14 C34 23.5,27 32.5,16.5 33 C10.5 33.2,6 31,5 27 Z"/><path d="M15.5 27.5 C17 19.5,22.5 15,28 15.8 C26.8 22,21.5 27,15.5 27.5 Z"/><circle cx="29.5" cy="13.5" r="1.1" fill="#0c4a54" stroke="none"/><path d="M33 12.5 C35 14,36.5 14.2,38 13.5"/></svg><span class="tb-text"><span class="tb-label">Bandcamp</span><small>Name your price</small></span></a>
-        </div>
       </div>
+    </div>
+    <div class="older-project">
+      <span class="alt-label">An earlier release lives over here</span>
+      <a class="bandcamp-btn" href="https://swordlordgideon.bandcamp.com" target="_blank" rel="noopener" aria-label="Older project on Bandcamp — listen or download (opens in a new tab)"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27 C10 15,20 8.5,30.5 10.5 L36 8 L32.5 14 C34 23.5,27 32.5,16.5 33 C10.5 33.2,6 31,5 27 Z"/><path d="M15.5 27.5 C17 19.5,22.5 15,28 15.8 C26.8 22,21.5 27,15.5 27.5 Z"/><circle cx="29.5" cy="13.5" r="1.1" fill="#0c4a54" stroke="none"/><path d="M33 12.5 C35 14,36.5 14.2,38 13.5"/></svg><span class="tb-text"><span class="tb-label">Older project on Bandcamp</span><small>Listen / download</small></span></a>
     </div>
   </section>
 

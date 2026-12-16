@@ -1368,6 +1368,59 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 @media(prefers-reduced-motion:reduce){
   .tape-spill,.jam-pencil{transition:none}
   .jam-note.nudge{animation:none}}
+
+/* ---- donate: handwritten e-Transfer note, Bandcamp secondary ---- */
+.donate{align-items:flex-start}
+.donate-copy{flex:1 1 300px;min-width:min(300px,100%)}
+.donate-copy p{max-width:52ch}
+.donate-fine{margin-top:12px;font-size:11.5px;line-height:1.65;letter-spacing:.03em;opacity:.85}
+.etransfer{flex:1 1 330px;max-width:470px;position:relative;transform:rotate(.45deg);
+  background-color:#fdf6e3;
+  background-image:var(--grain),var(--fiber),
+    repeating-linear-gradient(transparent 0 27px,rgba(20,97,110,.15) 27px 28px),
+    radial-gradient(52% 62% at 96% 6%,rgba(232,90,23,.13),transparent 68%);
+  border-radius:var(--wobble-sm);padding:20px 20px 16px;
+  box-shadow:0 14px 28px rgba(94,64,28,.22),0 2px 6px rgba(94,64,28,.13),
+    inset 0 1px 0 rgba(255,252,240,.85),inset 0 -14px 18px -14px rgba(122,82,30,.30)}
+.etransfer::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:21px;z-index:2;
+  transform:translateX(-50%) rotate(2deg);background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.30));pointer-events:none}
+.etransfer h3{font-family:"Caveat",cursive;font-weight:700;font-size:30px;line-height:1.05;
+  color:var(--teal-deep);transform:rotate(-.6deg)}
+.etransfer h3 .star{color:var(--orange-deep);font-size:24px}
+.etransfer .send-label{margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.etransfer-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px}
+.etransfer-email{font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--teal-deep);
+  word-break:break-all;user-select:all;-webkit-user-select:all;
+  background:rgba(232,90,23,.10);padding:7px 10px;border-radius:var(--wobble-sm)}
+.copy-email{appearance:none;cursor:pointer;flex:none;font-family:"Caveat",cursive;font-weight:700;
+  font-size:21px;line-height:1;color:#93360a;border:0;border-radius:0;min-height:44px;
+  padding:8px 18px 10px;transform:rotate(-.8deg);-webkit-tap-highlight-color:transparent;
+  background:repeating-linear-gradient(97deg,rgba(247,239,219,.28) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(115deg,rgba(232,90,23,.18) 0 2px,transparent 2px 7px),
+    linear-gradient(rgba(240,178,96,.55),rgba(236,166,84,.48));
+  clip-path:polygon(3% 12%,0 38%,2.4% 64%,0 88%,4% 100%,96% 98%,100% 82%,97.6% 54%,100% 28%,97% 6%,92% 0,8% 2%);
+  transition:transform .15s ease,filter .15s ease}
+.copy-email:hover{transform:rotate(0) translateY(-2px);filter:brightness(1.04)}
+.copy-email:active{transform:rotate(.5deg) translateY(1px)}
+.copy-email:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+.etransfer .note-line{margin-top:13px;font-family:"Caveat",cursive;font-weight:700;
+  font-size:23px;line-height:1.2;color:var(--teal-deep);transform:rotate(-.4deg)}
+.etransfer .note-line b{color:var(--orange-deep)}
+.copy-status{margin-top:8px;min-height:17px;font-size:11.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--orange-deep)}
+.bandcamp-alt{margin-top:12px;border-top:2px dashed rgba(12,74,84,.35);padding-top:14px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bandcamp-alt .alt-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.bandcamp-alt .donate-btn{font-size:21px;min-height:44px;padding:6px 16px 7px}
+.bandcamp-alt .donate-btn .doodle{width:28px;height:28px}
+@media(max-width:640px){
+  .etransfer{max-width:none;width:100%;padding:18px 16px 14px}
+  .etransfer h3{font-size:27px}
+  .etransfer-email{font-size:13.5px}
+  .etransfer .note-line{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.copy-email{transition:none}}
 </style>
 </head>
 <body>
@@ -1617,9 +1670,24 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     </details>
     <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
     <div class="donate">
-      <p>The music is <b>given freely</b> — download it, share it, sing it. If it blesses you and you would like to help carry the work, donations support <b>Sword Lord Gideon Ministries</b> and the next songs.</p>
-      <!-- DONATION LINK: change this href when a dedicated donation page is ready. Currently Bandcamp name-your-price. -->
-      <a class="donate-btn" id="donateBtn" data-donation-link href="https://swordlordgideon.bandcamp.com" target="_blank" rel="noopener" aria-label="Donate to Sword Lord Gideon Ministries"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27 C10 15,20 8.5,30.5 10.5 L36 8 L32.5 14 C34 23.5,27 32.5,16.5 33 C10.5 33.2,6 31,5 27 Z"/><path d="M15.5 27.5 C17 19.5,22.5 15,28 15.8 C26.8 22,21.5 27,15.5 27.5 Z"/><circle cx="29.5" cy="13.5" r="1.1" fill="#0c4a54" stroke="none"/><path d="M33 12.5 C35 14,36.5 14.2,38 13.5"/></svg><span class="tb-text"><span class="tb-label">Donate</span><small>Sword Lord Gideon Ministries</small></span></a>
+      <div class="donate-copy">
+        <p>The music is <b>given freely</b> — download it, share it, sing it. If it blesses you and you would like to help carry the work, donations support <b>Sword Lord Gideon Ministries</b> and the next songs.</p>
+        <p class="donate-fine">Donations are not tax-deductible and no charitable receipt is issued.</p>
+      </div>
+      <div class="etransfer">
+        <h3><span class="star" aria-hidden="true">✦</span> Easiest way — Interac e-Transfer</h3>
+        <p class="send-label">Send to</p>
+        <div class="etransfer-row">
+          <span class="etransfer-email" id="etransferEmail">swordlordgideon@gmail.com</span>
+          <button class="copy-email" id="copyEmail" type="button" aria-label="Copy the e-Transfer email address">Copy email</button>
+        </div>
+        <p class="note-line">Add a little note: <b>“IMMANUEL / SLG donation”</b></p>
+        <p class="copy-status" id="copyEmailStatus" role="status" aria-live="polite"></p>
+        <div class="bandcamp-alt">
+          <span class="alt-label">Or via Bandcamp — name your price</span>
+          <a class="donate-btn" id="donateBtn" data-donation-link href="https://swordlordgideon.bandcamp.com" target="_blank" rel="noopener" aria-label="Donate via Bandcamp, name your price"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27 C10 15,20 8.5,30.5 10.5 L36 8 L32.5 14 C34 23.5,27 32.5,16.5 33 C10.5 33.2,6 31,5 27 Z"/><path d="M15.5 27.5 C17 19.5,22.5 15,28 15.8 C26.8 22,21.5 27,15.5 27.5 Z"/><circle cx="29.5" cy="13.5" r="1.1" fill="#0c4a54" stroke="none"/><path d="M33 12.5 C35 14,36.5 14.2,38 13.5"/></svg><span class="tb-text"><span class="tb-label">Bandcamp</span><small>Name your price</small></span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2770,6 +2838,35 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
         });
     } else { copyShareLink(); }
   });
+
+  /* ---------- donate: copy the Interac e-Transfer email ---------- */
+  (function(){
+    var btn=document.getElementById("copyEmail");
+    var status=document.getElementById("copyEmailStatus");
+    var emailEl=document.getElementById("etransferEmail");
+    if(!btn||!emailEl) return;
+    var email=emailEl.textContent.trim();
+    var idle=btn.textContent, timer=null;
+    function done(){
+      btn.textContent="Copied ✓";
+      if(status) status.textContent="Email copied — paste it into your e-Transfer.";
+      clearTimeout(timer);
+      timer=setTimeout(function(){ btn.textContent=idle; },2600);
+    }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=email;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ if(status) status.textContent="Copy this address: "+email; }
+      ta.remove();
+    }
+    btn.addEventListener("click",function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  })();
 
 
   /* ---------- REC: sing over the tape, session only ----------

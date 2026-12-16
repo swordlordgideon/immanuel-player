@@ -1029,6 +1029,232 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   .cassette.flipping{animation:none}
   .flip-bar.prompt .flip-btn{animation:none}
   .big-btn,.flip-btn,.advanced .dl{transition:none}}
+
+/* ============================================================
+   SOLID SHELL — the tape is a thick plastic cassette sitting in
+   a recessed well, not a sheet of paper. Bevelled housing with
+   grip ridges, metal screws, a ridged tape-access foot, window
+   depth with glass sheen and fine scratches, hand doodles and
+   gentle wear on the label, and a true 3D flip: front face,
+   back face and four shell edges, light sweeping across the
+   plastic as it turns, shadow lifting in the well. Transport
+   keys carry big cassette symbols with small labels under.
+   ============================================================ */
+.deck{perspective:1500px}
+.cassette{display:flex;flex-direction:column;gap:2.2cqw;transform:none}
+.cassette::after{z-index:30}
+.tape-well{position:relative;flex:none;aspect-ratio:1000/468;margin:0 .3cqw;
+  border-radius:2.6cqw;padding:1.15cqw;
+  background:radial-gradient(120% 130% at 50% 0%,#0a414c 0%,var(--teal-deep) 62%,#04262e 100%);
+  box-shadow:inset 0 1.3cqw 2.6cqw rgba(0,0,0,.58),inset 0 -.45cqw 0 rgba(247,239,219,.10),
+    inset .9cqw 0 1.8cqw rgba(0,0,0,.38),inset -.9cqw 0 1.8cqw rgba(0,0,0,.38),
+    0 .35cqw 0 rgba(247,239,219,.10);
+  perspective:1250px;perspective-origin:50% 36%}
+@media(max-width:560px){.tape-well{aspect-ratio:1000/552}}
+.well-shadow{position:absolute;left:4%;right:4%;bottom:.9cqw;height:10%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(2,20,25,.62),transparent 68%);
+  transform:translateY(38%) scaleX(.96);opacity:.78;pointer-events:none}
+.shell{position:relative;width:100%;height:100%;--thick:2.35cqw;
+  transform-style:preserve-3d;transform:rotateX(1.7deg) rotateY(-1.9deg)}
+.shell.is-flipped{transform:rotateX(1.7deg) rotateY(178.1deg)}
+.shell-face{position:absolute;inset:0;overflow:hidden;
+  border-radius:2.5cqw 2.1cqw 2.7cqw 2.2cqw/2.2cqw 2.6cqw 2.1cqw 2.5cqw;
+  background-color:#105763;
+  background-image:var(--grain-pale),var(--fiber),
+    linear-gradient(165deg,rgba(247,239,219,.22),transparent 34%,transparent 60%,rgba(3,25,30,.36));
+  background-size:auto,auto,100% 100%;
+  border:.38cqw solid var(--teal-deep);
+  box-shadow:inset 0 .55cqw 0 rgba(247,239,219,.30),inset 0 -1.1cqw 1.9cqw rgba(3,25,30,.48),
+    inset .95cqw 0 1.7cqw rgba(3,25,30,.30),inset -.95cqw 0 1.7cqw rgba(247,239,219,.11);
+  padding:1.9cqw 3.1cqw 1.4cqw;display:flex;flex-direction:column;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face-front{transform:translateZ(calc(var(--thick)/2))}
+.face-back{transform:rotateY(180deg) translateZ(calc(var(--thick)/2));background-color:#0d4f5b}
+.shell-edge{position:absolute;pointer-events:none;border-radius:.45cqw;
+  background-color:#0a414c;
+  background-image:var(--grain-pale),
+    repeating-linear-gradient(90deg,rgba(247,239,219,.09) 0 2px,transparent 2px 7px),
+    linear-gradient(180deg,rgba(247,239,219,.20),rgba(3,25,30,.40));
+  border:.3cqw solid rgba(3,25,30,.65)}
+.edge-left,.edge-right{top:1.4%;height:97.2%;width:var(--thick)}
+.edge-right{left:100%;margin-left:calc(var(--thick)/-2);transform:rotateY(90deg);
+  background-image:var(--grain-pale),
+    repeating-linear-gradient(180deg,rgba(247,239,219,.08) 0 2px,transparent 2px 7px),
+    linear-gradient(90deg,rgba(247,239,219,.24),rgba(3,25,30,.46))}
+.edge-left{left:0;margin-left:calc(var(--thick)/-2);transform:rotateY(90deg);
+  background-image:var(--grain-pale),
+    repeating-linear-gradient(180deg,rgba(247,239,219,.06) 0 2px,transparent 2px 7px),
+    linear-gradient(90deg,rgba(3,25,30,.48),rgba(247,239,219,.16))}
+.edge-top,.edge-bottom{left:1.1%;width:97.8%;height:var(--thick)}
+.edge-top{top:0;margin-top:calc(var(--thick)/-2);transform:rotateX(90deg);
+  background-image:var(--grain-pale),linear-gradient(180deg,rgba(247,239,219,.34),rgba(3,25,30,.30))}
+.edge-bottom{top:100%;margin-top:calc(var(--thick)/-2);transform:rotateX(90deg);
+  background-image:repeating-linear-gradient(90deg,rgba(2,20,25,.55) 0 3.4cqw,rgba(247,239,219,.15) 3.4cqw 3.9cqw,transparent 3.9cqw 7.4cqw),
+    linear-gradient(180deg,rgba(3,25,30,.30),rgba(2,20,25,.62))}
+/* grip ridges down both shell margins */
+.grips{position:absolute;top:19%;bottom:19%;width:1.5cqw;z-index:2;pointer-events:none;opacity:.6;
+  border-radius:99px;
+  background:repeating-linear-gradient(180deg,rgba(3,25,30,.55) 0 .5cqw,rgba(247,239,219,.17) .5cqw .82cqw,transparent .82cqw 1.55cqw)}
+.grips.l{left:.85cqw}.grips.r{right:.85cqw}
+/* metal screws, cross slots, real shadow */
+.screw{z-index:6;background:radial-gradient(circle at 34% 30%,#fff8e2,#dccda6 55%,#a68f63);
+  box-shadow:inset 0 0 0 .3cqw rgba(7,51,60,.75),inset 0 -.35cqw .6cqw rgba(122,84,40,.45),
+    .22cqw .34cqw .55cqw rgba(3,25,30,.45)}
+.screw::before,.screw::after{background:rgba(7,51,60,.82);box-shadow:0 .12cqw 0 rgba(255,252,240,.5)}
+.screw.bc{left:50%;bottom:.42cqw;width:2.7cqw;height:2.7cqw;transform:translateX(-50%) rotate(24deg)}
+.screw{width:max(2.7cqw,13px);height:max(2.7cqw,13px)}
+.screw.tl{left:.45cqw;top:.45cqw}.screw.tr{right:.45cqw;top:.45cqw}
+.screw.bl{left:.45cqw;bottom:.45cqw}.screw.br{right:.45cqw;bottom:.45cqw}
+/* label recessed into the shell face */
+.shell-face .label{height:auto;flex:1;min-height:0}
+.face-back .label{transform:rotate(.14deg)}
+.label .cat,.label .meta-line{opacity:.84}
+.label-top .cat{margin-left:2.8cqw}
+.label-top .c60{margin-right:2.8cqw}
+.label h1,.back-title{font-size:4.5cqw}
+.label h1,.back-title{opacity:.96}
+.back-title{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.015em;font-size:4.9cqw;
+  line-height:1;text-align:center;color:var(--teal);border-bottom:.42cqw solid var(--teal);
+  padding-bottom:.7cqw;white-space:nowrap;text-shadow:.22cqw .22cqw 0 rgba(232,90,23,.34)}
+.now-playing{font-size:2.75cqw;font-weight:600;letter-spacing:.06em;color:var(--orange-deep);
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:.16cqw .16cqw 0 rgba(12,74,84,.20)}
+.now-playing.is-b{color:var(--teal)}
+.cassette .orange-stripe{background-color:var(--orange)}
+.cassette.side-b .orange-stripe:not(.stripe-b){background-color:var(--orange)}
+.cassette .orange-stripe.stripe-b{background-color:var(--teal-mid)}
+@media(max-width:560px){.back-title{font-size:15.5px}.now-playing{font-size:12.5px}}
+/* ridged tape-access foot along the shell bottom */
+.shell-foot{flex:none;height:2.7cqw;margin-top:1.25cqw;position:relative;
+  clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);
+  background:repeating-linear-gradient(90deg,rgba(3,25,30,.50) 0 .55cqw,transparent .55cqw 1.5cqw),
+    linear-gradient(180deg,rgba(247,239,219,.15),rgba(3,25,30,.32));
+  box-shadow:inset 0 .35cqw .7cqw rgba(0,0,0,.42),inset 0 -.25cqw 0 rgba(247,239,219,.15)}
+.shell-foot::before,.shell-foot::after{content:"";position:absolute;top:24%;width:12%;height:54%;
+  background:#04262e;border-radius:.4cqw;box-shadow:inset 0 .3cqw .6cqw rgba(0,0,0,.7),0 .15cqw 0 rgba(247,239,219,.16)}
+.shell-foot::before{left:17%}.shell-foot::after{right:17%}
+/* window depth: glass sheen, fine scratches, inset shadow */
+.window-row,.back-window{border-radius:1.6cqw}
+.window-row::before,.back-window::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  border-radius:1.6cqw;
+  background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.20) 34%,rgba(255,255,255,.05) 46%,transparent 60%),
+    repeating-linear-gradient(97deg,transparent 0 46px,rgba(255,255,255,.055) 46px 47px,transparent 47px 91px),
+    repeating-linear-gradient(173deg,transparent 0 63px,rgba(7,51,60,.05) 63px 64px,transparent 64px 118px)}
+.window-row::after,.back-window::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  border-radius:1.6cqw;
+  box-shadow:inset 0 .7cqw 1.4cqw rgba(3,25,30,.40),inset 0 -.5cqw 1cqw rgba(255,252,238,.20),
+    inset .7cqw 0 1.4cqw rgba(3,25,30,.24),inset -.7cqw 0 1.4cqw rgba(3,25,30,.24)}
+.back-window{position:relative;flex:1;margin-top:1.8cqw;overflow:hidden;
+  background:linear-gradient(180deg,#f7efdb 0 56%,#2a7d8c 56% 78%,#07333c 100%);
+  box-shadow:inset 0 0 0 .45cqw var(--teal-deep)}
+.bw-reel{position:absolute;top:50%;width:19%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);
+  background:radial-gradient(circle,#f7efdb 0 13%,#0c4a54 14% 22%,#07333c 23% 60%,#14616e 61% 67%,#07333c 68%);
+  box-shadow:inset 0 0 0 .4cqw #0c4a54,0 .4cqw .9cqw rgba(3,25,30,.35)}
+.bw-reel.l{left:3.5%}.bw-reel.r{right:3.5%}
+.bw-star{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(-7deg);
+  font-size:7.5cqw;line-height:1;color:var(--orange);text-shadow:.25cqw .25cqw 0 rgba(12,74,84,.30)}
+/* hand doodles + gentle wear on the paper label */
+.doodles{position:absolute;inset:0;z-index:5;pointer-events:none}
+.doodles svg{position:absolute;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.doodle-note{position:absolute;font-family:"Caveat",cursive;font-weight:700;color:#c94a10;
+  font-size:2.7cqw;line-height:1;transform:rotate(-5deg);opacity:.92}
+@media(max-width:560px){.doodle-note{font-size:13px}}
+.wear{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(9cqw 6cqw at 0 0,rgba(255,252,240,.48),transparent 70%),
+    radial-gradient(8cqw 5cqw at 100% 4%,rgba(146,110,64,.15),transparent 70%),
+    radial-gradient(10cqw 6cqw at 98% 100%,rgba(255,252,240,.40),transparent 70%),
+    radial-gradient(7cqw 5cqw at 3% 98%,rgba(146,110,64,.13),transparent 70%),
+    radial-gradient(38% 30% at 72% 30%,rgba(206,168,110,.10),transparent 72%)}
+.smudge{position:absolute;right:8%;top:36%;width:9cqw;height:11cqw;border-radius:50%;z-index:4;
+  transform:rotate(18deg);opacity:.15;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at center,transparent 0 3px,rgba(122,84,40,.55) 3px 4px,transparent 4px 7px);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 28%,transparent 72%);
+          mask-image:radial-gradient(ellipse at center,#000 28%,transparent 72%)}
+.face-back .smudge{right:auto;left:7%;top:30%;transform:rotate(-14deg)}
+/* light sweeping across the plastic as the shell turns */
+.shell-light{position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:inherit;opacity:.5;
+  background:linear-gradient(102deg,rgba(3,25,30,.22) 0%,transparent 30%,rgba(255,252,238,.22) 48%,transparent 64%,rgba(3,25,30,.18) 100%);
+  background-size:230% 100%;background-position:78% 0}
+.face-back .shell-light{background-position:22% 0}
+.cassette.flipping .face-front .shell-light,
+.cassette.flipping-back .face-back .shell-light{animation:lightOut 1.5s ease-in-out}
+.cassette.flipping .face-back .shell-light,
+.cassette.flipping-back .face-front .shell-light{animation:lightIn 1.5s ease-in-out}
+@keyframes lightOut{0%{background-position:78% 0;opacity:.5}30%{background-position:6% 0;opacity:1}55%{background-position:-32% 0;opacity:.25}100%{background-position:78% 0;opacity:.5}}
+@keyframes lightIn{0%{background-position:132% 0;opacity:.2}45%{background-position:96% 0;opacity:.6}74%{background-position:32% 0;opacity:1}100%{background-position:22% 0;opacity:.55}}
+/* the flip itself: eject pop, turn over in the hand, push home */
+.cassette.flipping,.cassette.flipping-back{animation:none}
+.cassette.flipping .shell{animation:shellFlip 1.5s cubic-bezier(.34,.08,.24,1);will-change:transform}
+.cassette.flipping-back .shell{animation:shellFlipBack 1.5s cubic-bezier(.34,.08,.24,1);will-change:transform}
+@keyframes shellFlip{
+  0%{transform:translateY(0) translateZ(0) rotateX(1.7deg) rotateY(-1.9deg)}
+  13%{transform:translateY(-3.4cqw) translateZ(30px) rotateX(7deg) rotateY(-17deg)}
+  27%{transform:translateY(-4.8cqw) translateZ(48px) rotateX(4deg) rotateY(38deg)}
+  50%{transform:translateY(-5.4cqw) translateZ(56px) rotateX(0deg) rotateY(90deg)}
+  72%{transform:translateY(-4.6cqw) translateZ(46px) rotateX(3deg) rotateY(140deg)}
+  86%{transform:translateY(-2.2cqw) translateZ(22px) rotateX(5deg) rotateY(169deg)}
+  93%{transform:translateY(.38cqw) translateZ(2px) rotateX(-1.2deg) rotateY(181.5deg)}
+  100%{transform:translateY(0) translateZ(0) rotateX(1.7deg) rotateY(178.1deg)}}
+@keyframes shellFlipBack{
+  0%{transform:translateY(0) translateZ(0) rotateX(1.7deg) rotateY(178.1deg)}
+  13%{transform:translateY(-3.4cqw) translateZ(30px) rotateX(7deg) rotateY(195deg)}
+  27%{transform:translateY(-4.8cqw) translateZ(48px) rotateX(4deg) rotateY(232deg)}
+  50%{transform:translateY(-5.4cqw) translateZ(56px) rotateX(0deg) rotateY(270deg)}
+  72%{transform:translateY(-4.6cqw) translateZ(46px) rotateX(3deg) rotateY(320deg)}
+  86%{transform:translateY(-2.2cqw) translateZ(22px) rotateX(5deg) rotateY(349deg)}
+  93%{transform:translateY(.38cqw) translateZ(2px) rotateX(-1.2deg) rotateY(361.5deg)}
+  100%{transform:translateY(0) translateZ(0) rotateX(1.7deg) rotateY(358.1deg)}}
+.cassette.flipping .well-shadow,.cassette.flipping-back .well-shadow{animation:shadowLift 1.5s ease-in-out}
+@keyframes shadowLift{0%,100%{transform:translateY(38%) scale(.96,1);opacity:.78}
+  18%{transform:translateY(64%) scale(1.02,1.28);opacity:.5}
+  50%{transform:translateY(88%) scale(.7,1.55);opacity:.36}
+  82%{transform:translateY(60%) scale(1,1.22);opacity:.55}
+  93%{transform:translateY(32%) scale(.97,.94);opacity:.84}}
+/* hand-drawn flip sticker on the shell corner */
+.flip-sticker{position:absolute;z-index:12;right:1.3cqw;bottom:5cqw;
+  width:8.4cqw;height:8.4cqw;min-width:47px;min-height:47px;border:0;cursor:pointer;
+  border-radius:47% 53% 52% 48%/53% 47% 52% 48%;transform:rotate(7deg);
+  background:radial-gradient(circle at 34% 28%,#fffdf4,#fdf0d2 58%,#ecd3a0);color:var(--teal-deep);
+  box-shadow:0 .45cqw .9cqw rgba(3,25,30,.40),inset 0 0 0 .32cqw rgba(201,74,16,.65),
+    inset 0 -.6cqw 1cqw rgba(206,168,110,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:"Caveat",cursive;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease}
+.flip-sticker .fs-sym{font-size:3.5cqw;line-height:.9;font-weight:700;color:#c94a10;filter:url(#inkRough)}
+.flip-sticker .fs-txt{font-size:2.05cqw;line-height:.9;font-weight:700}
+.flip-sticker:hover{transform:rotate(2deg) scale(1.06)}
+.flip-sticker:active{transform:rotate(-2deg) scale(.96)}
+.flip-sticker[disabled]{opacity:.6;cursor:wait}
+.flip-sticker:focus-visible{outline:3px dashed var(--orange-deep);outline-offset:3px}
+.face-back .flip-sticker{right:auto;left:1.1cqw;transform:rotate(-7deg)}
+.face-back .flip-sticker:hover{transform:rotate(-2deg) scale(1.06)}
+.face-back .flip-sticker:active{transform:rotate(2deg) scale(.96)}
+@media(max-width:560px){.flip-sticker .fs-sym{font-size:20px}.flip-sticker .fs-txt{font-size:12.5px}}
+/* transport keys: big cassette symbols, small text under */
+.transport{margin-top:0;padding:0 4cqw}
+.tapepath{margin-top:0;margin-left:6.5cqw;margin-right:6.5cqw}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqw;
+  padding:1.45cqw 0 1.25cqw}
+.tsym{font-family:"Archivo",sans-serif;font-size:3.15cqw;line-height:1;font-weight:900;letter-spacing:-.06em}
+.tlabel{font-size:1.38cqw;line-height:1;letter-spacing:.17em;font-weight:800;opacity:.94}
+.tbtn.rec{flex-direction:column;gap:.5cqw}
+.rec-dot{width:2.9cqw;height:2.9cqw}
+@media(max-width:560px){.tsym{font-size:16px}.tlabel{font-size:8px;letter-spacing:.1em}
+  .tbtn{padding:9px 0 8px}.rec-dot{width:16px;height:16px}}
+/* dubbed-take markers on the tape path + steady dub lamp */
+.seekbox{position:relative;flex:1;display:flex;align-items:center;min-width:0}
+.seekbox #seek{width:100%}
+#dubMarks{position:absolute;left:0;right:0;top:50%;height:11px;transform:translateY(-50%);
+  pointer-events:none}
+#dubMarks i{position:absolute;top:0;height:100%;border-radius:99px;opacity:.9;
+  background:repeating-linear-gradient(115deg,#e5321f 0 5px,#ffb3a3 5px 8px,#e5321f 8px 13px);
+  box-shadow:0 0 0 1.5px rgba(110,19,12,.65)}
+.lamp.dub{background:#e5321f;border-color:#ffb3a3;box-shadow:0 0 10px rgba(229,50,31,.8)}
+@media(prefers-reduced-motion:reduce){
+  .cassette.flipping .shell,.cassette.flipping-back .shell,
+  .cassette.flipping .well-shadow,.cassette.flipping-back .well-shadow,
+  .cassette.flipping .shell-light,.cassette.flipping-back .shell-light{animation:none}
+  .flip-sticker{transition:none}}
 </style>
 </head>
 <body>
@@ -1065,20 +1291,34 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     <div class="stage-grid">
     <div class="deck">
       <div class="cassette" role="region" aria-label="IMMANUEL cassette player">
-        <span class="screw tl"></span><span class="screw tr"></span>
-        <span class="screw bl"></span><span class="screw br"></span>
+        <div class="tape-well">
+          <div class="well-shadow" aria-hidden="true"></div>
+          <div class="shell" id="shell">
+            <div class="shell-face face-front" id="faceFront">
+              <span class="screw tl"></span><span class="screw tr"></span>
+              <span class="screw bl"></span><span class="screw br"></span>
+              <span class="screw bc"></span>
+              <span class="grips l" aria-hidden="true"></span><span class="grips r" aria-hidden="true"></span>
 
         <div class="label">
+          <div class="wear" aria-hidden="true"></div>
+          <div class="smudge" aria-hidden="true"></div>
+          <div class="doodles" aria-hidden="true">
+            <svg style="left:1.2%;top:20%;width:4.6cqw;height:4.6cqw" viewBox="0 0 40 40"><path d="M20 3 L23.5 15.5 L36 13 L26 21.5 L31 34 L20 26.5 L9.5 35 L13.5 22 L3.5 15 L16 15.5 Z" stroke="#e85a17" stroke-width="2.6"/></svg>
+            <svg style="right:2.5%;top:23%;width:7cqw;height:4.5cqw" viewBox="0 0 60 38"><path d="M4 6 C20 2,38 8,50 24 M42 22 L51 27 L49 15" stroke="#14616e" stroke-width="2.8"/></svg>
+            <svg style="left:2%;bottom:5%;width:5cqw;height:3.4cqw" viewBox="0 0 50 34"><circle cx="25" cy="17" r="8" stroke="#e85a17" stroke-width="2.6"/><path d="M25 2 L25 7 M25 27 L25 32 M8 17 L13 17 M37 17 L42 17 M13 6 L17 10 M37 6 L33 10" stroke="#e85a17" stroke-width="2.4"/></svg>
+            <span class="doodle-note" style="right:17%;bottom:5.2%">for you ♡</span>
+          </div>
           <div class="label-top">
             <div class="cat" id="catNo">ICH-001-A</div>
             <h1>IMMANUEL — CHANOKH</h1>
             <div class="c60">C-60 · <span id="sideMark">A</span><br><span class="plus">+</span></div>
           </div>
-          <div class="nowline"><span class="sq"></span><div id="nowPlaying">Side A: Root of Jesse</div></div>
+          <div class="nowline"><span class="sq"></span><div class="now-playing" id="nowPlaying">Side A: Root of Jesse</div></div>
           <div class="meta-line"><span>60 MIN</span><span class="bar"></span><span>STEREO / DOLBY</span></div>
 
           <div class="window-row">
-            <svg viewBox="0 0 880 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <svg viewBox="0 0 880 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
                 <clipPath id="winClip"><rect x="258" y="18" width="364" height="214" rx="26"/></clipPath>
                 <clipPath id="reelClipL"><circle cx="150" cy="125" r="112"/></clipPath>
@@ -1121,14 +1361,54 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
           </div>
           <div class="orange-stripe"></div>
         </div>
+              <div class="shell-foot" aria-hidden="true"></div>
+              <div class="shell-light" aria-hidden="true"></div>
+              <button class="flip-sticker" type="button" aria-label="Flip the tape to Side B" title="Flip the tape"><span class="fs-sym" aria-hidden="true">⇋</span><span class="fs-txt" aria-hidden="true">flip</span></button>
+            </div>
+            <div class="shell-face face-back" id="faceBack" aria-hidden="true">
+              <span class="screw tl"></span><span class="screw tr"></span>
+              <span class="screw bl"></span><span class="screw br"></span>
+              <span class="screw bc"></span>
+              <span class="grips l" aria-hidden="true"></span><span class="grips r" aria-hidden="true"></span>
+              <div class="label">
+                <div class="wear" aria-hidden="true"></div>
+                <div class="smudge" aria-hidden="true"></div>
+                <div class="doodles" aria-hidden="true">
+                  <svg style="right:1.4%;top:19%;width:4.6cqw;height:4.6cqw" viewBox="0 0 40 40"><path d="M20 34 C6 24,4 12,11 7.5 C16 4.5,20 8,20 12 C20 8,24 4.5,29 7.5 C36 12,34 24,20 34 Z" stroke="#e85a17" stroke-width="2.6"/></svg>
+                  <svg style="left:2.5%;top:24%;width:7cqw;height:4.5cqw" viewBox="0 0 60 38"><path d="M56 6 C40 2,22 8,10 24 M18 22 L9 27 L11 15" stroke="#14616e" stroke-width="2.8"/></svg>
+                  <span class="doodle-note" style="left:16%;bottom:5.2%;transform:rotate(4deg)">play loud!</span>
+                </div>
+                <div class="label-top">
+                  <div class="cat" id="backCat">ICH-001-B</div>
+                  <div class="back-title">IMMANUEL — CHANOKH</div>
+                  <div class="c60">C-60 · <span id="backSide">B</span><br><span class="plus">+</span></div>
+                </div>
+                <div class="nowline"><span class="sq"></span><div class="now-playing is-b" id="backNow">Side B: Star of the East</div></div>
+                <div class="meta-line"><span>60 MIN</span><span class="bar"></span><span>STEREO / DOLBY</span></div>
+                <div class="back-window" aria-hidden="true">
+                  <span class="bw-reel l"></span><span class="bw-reel r"></span>
+                  <span class="bw-star">✦</span>
+                </div>
+                <div class="orange-stripe stripe-b"></div>
+              </div>
+              <div class="shell-foot" aria-hidden="true"></div>
+              <div class="shell-light" aria-hidden="true"></div>
+              <button class="flip-sticker" type="button" tabindex="-1" aria-label="Flip the tape to Side A" title="Flip the tape"><span class="fs-sym" aria-hidden="true">⇋</span><span class="fs-txt" aria-hidden="true">flip</span></button>
+            </div>
+            <div class="shell-edge edge-left" aria-hidden="true"></div>
+            <div class="shell-edge edge-right" aria-hidden="true"></div>
+            <div class="shell-edge edge-top" aria-hidden="true"></div>
+            <div class="shell-edge edge-bottom" aria-hidden="true"></div>
+          </div>
+        </div>
 
         <div class="transport">
-          <button class="tbtn" id="btnRew" aria-label="Rewind — hold or tap, tape chatters backwards" title="Hold to rewind, tap to latch">REW</button>
-          <button class="tbtn orange" id="btnPlay" aria-label="Play">PLAY <span class="tri">▶</span></button>
-          <button class="tbtn" id="btnFf" aria-label="Fast forward — hold or tap, plays fast and squirrely" title="Hold for squirrely fast play, tap to latch">FF</button>
-          <button class="tbtn orange" id="btnStop" aria-label="Stop">STOP</button>
-          <button class="tbtn" id="btnPause" aria-label="Pause">PAUSE</button>
-          <button class="tbtn rec" id="btnRec" aria-label="Record your voice over the tape" aria-pressed="false" title="Sing over the tape — session only"><span class="rec-dot" aria-hidden="true"></span></button>
+          <button class="tbtn" id="btnRew" aria-label="Rewind — hold or tap, tape chatters backwards" title="Hold to rewind, tap to latch"><span class="tsym" aria-hidden="true">◀◀</span><span class="tlabel">REW</span></button>
+          <button class="tbtn orange" id="btnPlay" aria-label="Play"><span class="tsym" aria-hidden="true">▶</span><span class="tlabel">PLAY</span></button>
+          <button class="tbtn" id="btnFf" aria-label="Fast forward — hold or tap, plays fast and squirrely" title="Hold for squirrely fast play, tap to latch"><span class="tsym" aria-hidden="true">▶▶</span><span class="tlabel">FF</span></button>
+          <button class="tbtn orange" id="btnStop" aria-label="Stop"><span class="tsym" aria-hidden="true">■</span><span class="tlabel">STOP</span></button>
+          <button class="tbtn" id="btnPause" aria-label="Pause"><span class="tsym" aria-hidden="true">❚❚</span><span class="tlabel">PAUSE</span></button>
+          <button class="tbtn rec" id="btnRec" aria-label="Record your voice over the tape" aria-pressed="false" title="Sing over the tape — session only"><span class="rec-dot" aria-hidden="true"></span><span class="tlabel">REC</span></button>
         </div>
 
         <div class="tapepath">
@@ -1136,7 +1416,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
           <div class="clock"><span id="tCur">0:00</span> <span class="dim">/ <span id="tDur">4:20</span></span></div>
           <div class="seekwrap">
             <span class="cap">Tape&nbsp;path</span>
-            <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek within track">
+            <span class="seekbox"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek within track"><span id="dubMarks" aria-hidden="true"></span></span>
           </div>
           <span class="lamp" id="recLamp" aria-hidden="true"></span>
           <div class="state" id="stateLabel">Ready</div>
@@ -1413,6 +1693,35 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       o.connect(g); g.connect(masterGain);
       o.start(at); o.stop(at+dur+0.03);
     }
+    function sweep(at,dur,type,f0,f1,q,gain){ /* noise sliding through a filter:
+                                                 shell scraping along its guides,
+                                                 door swinging, tape pack shifting */
+      var src=ctx.createBufferSource();
+      src.buffer=noiseBuf; src.loop=true;
+      var f=ctx.createBiquadFilter();
+      f.type=type; f.Q.value=q;
+      f.frequency.setValueAtTime(f0*j,at);
+      f.frequency.exponentialRampToValueAtTime(Math.max(60,f1*j),at+dur);
+      var g=ctx.createGain();
+      g.gain.setValueAtTime(0.0001,at);
+      g.gain.linearRampToValueAtTime(gain,at+dur*0.3);
+      g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
+      src.connect(f); f.connect(g); g.connect(masterGain);
+      src.start(at,Math.random()*0.5);
+      src.stop(at+dur+0.03);
+    }
+    function creak(at,f0,f1,gain,dur){ /* plastic shell flexing in the hand */
+      var o=ctx.createOscillator();
+      o.type="triangle";
+      o.frequency.setValueAtTime(f0*j,at);
+      o.frequency.exponentialRampToValueAtTime(Math.max(80,f1*j),at+dur);
+      var g=ctx.createGain();
+      g.gain.setValueAtTime(0.0001,at);
+      g.gain.linearRampToValueAtTime(gain,at+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
+      o.connect(g); g.connect(masterGain);
+      o.start(at); o.stop(at+dur+0.03);
+    }
     var gj=0.9+Math.random()*0.2;      /* touch variation: no two presses alike */
     var dj=0.85+Math.random()*0.3;     /* latch timing variation */
     function ratchet(at,count,gain){   /* reel teeth catching as the key engages */
@@ -1465,29 +1774,60 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       burst(t+0.016*dj,"bandpass",1950,1.7,0.11*gj,0.02);
       thump(t,330,580,0.05*gj,0.04);                       /* spring throw upward */
       ping(t+0.01,1740,0.02,0.045);
-    } else if(kind==="eject"){  /* door springs open, cassette pops up */
-      burst(t,"bandpass",3600,1.4,0.34*gj,0.03);
-      thump(t,260,90,0.26*gj,0.07);
-      burst(t+0.05*dj,"bandpass",1500,1.2,0.20*gj,0.06);  /* shell clears the guides */
-      housing(t+0.05*dj,0.07);
-      ping(t+0.09*dj,1320,0.035,0.09);                    /* door spring */
-      burst(t+0.14*dj,"bandpass",2400,1.8,0.12*gj,0.025); /* cassette settles in hand */
-    } else if(kind==="rattle"){ /* loose reels + shell rattling as it flips */
+    } else if(kind==="eject"){  /* latch lets go, spring throws the door,
+                                    shell pops up out of the well */
+      burst(t,"bandpass",3900,1.5,0.30*gj,0.022);          /* latch release click */
+      burst(t+0.012,"highpass",5400,0.7,0.10*gj,0.018);
+      thump(t+0.012,300,720,0.10*gj,0.055);                /* spring pop, pitch thrown up */
+      ping(t+0.02,1480,0.045,0.11);                        /* door spring ring */
+      ping(t+0.045*dj,2210,0.022,0.07);
+      sweep(t+0.03,0.16,"bandpass",900,2600,1.1,0.10*gj);  /* door swinging open */
+      burst(t+0.075*dj,"bandpass",1650,1.15,0.24*gj,0.055);/* shell clears the guides */
+      burst(t+0.075*dj,"lowpass",480,0.6,0.18*gj,0.07);
+      thump(t+0.075*dj,210,78,0.30*gj,0.09);               /* pop-up clunk */
+      housing(t+0.085*dj,0.085);                           /* hollow shell resonance */
+      sweep(t+0.11*dj,0.13,"bandpass",2400,1100,1.6,0.07*gj); /* shell sliding free */
+      burst(t+0.17*dj,"bandpass",2600,1.9,0.13*gj,0.024);  /* caught against the door */
+      burst(t+0.21*dj,"bandpass",2050,2.1,0.07*gj,0.02);   /* loose reel tick */
+      creak(t+0.16*dj,620,430,0.016,0.09);                 /* plastic flex */
+    } else if(kind==="rattle"){ /* turning over in the hand: loose tape pack
+                                    slaps, reel hubs click, shell creaks */
       var rt=t;
-      for(var ri=0;ri<9;ri++){
-        burst(rt,"bandpass",1900+Math.random()*1700,2.4,(0.05+Math.random()*0.09)*gj,0.02);
-        if(ri%3===0) thump(rt,300+Math.random()*160,150,0.05*gj,0.04);
-        rt+=0.035+Math.random()*0.055;
+      for(var ri=0;ri<13;ri++){
+        burst(rt,"bandpass",1750+Math.random()*1900,2.5,(0.045+Math.random()*0.085)*gj,0.018);
+        if(ri%3===0) thump(rt,280+Math.random()*170,140,0.055*gj,0.04);
+        if(ri%4===1) burst(rt+0.012,"bandpass",3300+Math.random()*700,2.8,0.05*gj,0.012);
+        rt+=0.03+Math.random()*0.05;
       }
-      housing(t+0.08,0.035);
-    } else if(kind==="insert"){ /* pushed home: deep clunk, guides catch, latch */
-      burst(t,"bandpass",2100,1.1,0.34*gj,0.05);
-      burst(t,"lowpass",420,0.6,0.32*gj,0.09);
-      thump(t,150,50,0.48*gj,0.13);
-      housing(t+0.012,0.065);
-      burst(t+0.07*dj,"bandpass",3200,1.7,0.18*gj,0.03);  /* door latch */
-      thump(t+0.07*dj,230,105,0.11*gj,0.05);
-      ping(t+0.1*dj,1080,0.03,0.07);
+      sweep(t+0.05,0.30,"bandpass",700,1900,0.9,0.045*gj); /* tape pack shifting inside */
+      sweep(t+0.34,0.22,"bandpass",1900,820,0.9,0.04*gj);
+      creak(t+0.10,540,760,0.02,0.11);
+      creak(t+0.30,700,470,0.017,0.10);
+      housing(t+0.09,0.04);
+      housing(t+0.38,0.03);
+    } else if(kind==="hand"){   /* shell lands in the palm, fingers close */
+      thump(t,190,64,0.34*gj,0.11);                        /* palm clunk */
+      burst(t,"lowpass",520,0.6,0.22*gj,0.075);
+      housing(t+0.01,0.075);
+      burst(t+0.03*dj,"bandpass",2300,1.8,0.10*gj,0.022);  /* fingertip tap */
+      burst(t+0.075*dj,"bandpass",1950,1.9,0.08*gj,0.02);  /* second finger */
+      burst(t+0.12*dj,"bandpass",2650,2.0,0.055*gj,0.016); /* reel settles */
+      creak(t+0.05*dj,480,660,0.015,0.09);
+    } else if(kind==="insert"){ /* slide down the guides, seat, latch thunk */
+      sweep(t,0.20,"bandpass",2600,950,1.5,0.11*gj);       /* shell sliding in */
+      burst(t+0.05*dj,"bandpass",2150,2.0,0.08*gj,0.02);   /* guide catches, left */
+      burst(t+0.11*dj,"bandpass",1850,2.0,0.07*gj,0.02);   /* guide catches, right */
+      burst(t+0.17*dj,"bandpass",1500,1.3,0.16*gj,0.045);  /* shell seats in the well */
+      thump(t+0.17*dj,175,62,0.30*gj,0.10);
+      housing(t+0.18*dj,0.06);
+      burst(t+0.24*dj,"bandpass",2050,1.1,0.36*gj,0.05);   /* door pushed shut */
+      burst(t+0.24*dj,"lowpass",430,0.6,0.34*gj,0.09);
+      thump(t+0.24*dj,148,49,0.52*gj,0.14);                /* latch thunk, deep */
+      housing(t+0.25*dj,0.07);
+      burst(t+0.305*dj,"bandpass",3350,1.7,0.19*gj,0.028); /* latch catches */
+      thump(t+0.305*dj,235,108,0.11*gj,0.05);
+      ping(t+0.33*dj,1120,0.032,0.08);                     /* spring settles */
+      burst(t+0.37*dj,"bandpass",2400,2.1,0.05*gj,0.016);  /* last loose-reel tick */
     } else {                     /* soft: every other button on the page */
       burst(t,"bandpass",2150,1.2,0.13*gj,0.035);
       burst(t,"lowpass",560,0.6,0.08*gj,0.045);
@@ -1510,7 +1850,8 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   function softTarget(e){
     if(!e.target || !e.target.closest) return null;
     var el=e.target.closest("button,a,summary");
-    return (el && !el.classList.contains("tbtn")) ? el : null;
+    return (el && !el.classList.contains("tbtn") &&
+      !el.classList.contains("flip-sticker") && el.id!=="btnFlip") ? el : null;
   }
   document.addEventListener("pointerdown",function(e){
     if(softTarget(e)) mech("soft");
@@ -1850,6 +2191,11 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       }
     }
 
+    /* Dubbed takes: normal playback cuts to a take (voice over the
+       ducked tape) at the spot it was sung, and back to clean music
+       after — like it was dubbed onto the tape. */
+    if(typeof checkDub==="function") checkDub();
+
     if(deckVisible){
       var p=dur?Math.min(1,Math.max(0,audio.currentTime/dur)):0;
       var rL=104-(104-58)*p, rR=58+(104-58)*p;
@@ -1880,6 +2226,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
           seek.value=Math.round(p*1000);
           seek.style.setProperty("--fill",(p*100)+"%");
         }
+        if(typeof updateDubMarks==="function") updateDubMarks();
       }
     }
     requestAnimationFrame(frame);
@@ -2125,6 +2472,10 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   var recTrackIdx=0, recStartPos=0, takeTrackIdx=0, takeStartPos=0;
   var takeUrl=null, takeBlob=null, takeExt="webm";
   var takeSyncing=false, takeSyncPending=false, takeSyncToken=0, ignoreTakePauseUntil=0;
+  /* Every take this session, dubbed onto the tape at its timestamp.
+     Session only: reload and the tape is clean again. */
+  var takes=[], activeDub=null, dubMarksSig="";
+  var dubMarksEl=document.getElementById("dubMarks");
   var btnRec=document.getElementById("btnRec"),
       recLamp=document.getElementById("recLamp"),
       recNote=document.getElementById("recNote"),
@@ -2157,14 +2508,28 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     takeExt=type.indexOf("mp4")>-1?"m4a":type.indexOf("ogg")>-1?"ogg":"webm";
     takeTrackIdx=recTrackIdx; takeStartPos=recStartPos;
     takeSyncToken++; takeSyncing=false; takeSyncPending=false;
-    if(takeUrl) URL.revokeObjectURL(takeUrl);
     takeUrl=URL.createObjectURL(takeBlob);
     takeAudio.src=takeUrl;
-    takeMeta.textContent="Side "+sideOf(takeTrackIdx)+" \u00B7 "+TRACKS[takeTrackIdx].n+" \u00B7 from "+fmt(takeStartPos);
+    /* Dub it onto the tape: its own player element so normal playback
+       can cut to it in the timeline, independent of the take panel. */
+    var dubAudio=new Audio(takeUrl);
+    dubAudio.preload="auto";
+    var take={url:takeUrl,blob:takeBlob,ext:takeExt,track:takeTrackIdx,
+      start:takeStartPos,dur:Math.max(0.4,(performance.now()-recStartT)/1000),
+      audio:dubAudio};
+    dubAudio.addEventListener("loadedmetadata",function(){
+      if(isFinite(dubAudio.duration)&&dubAudio.duration>0) take.dur=dubAudio.duration;
+      dubMarksSig="";
+    });
+    takes.push(take);
+    dubMarksSig="";
+    takeMeta.textContent="Side "+sideOf(takeTrackIdx)+" \u00B7 "+TRACKS[takeTrackIdx].n+" \u00B7 from "+fmt(takeStartPos)+
+      (takes.length>1?" \u00B7 take "+takes.length+" dubbed in":"");
     takePanel.hidden=false;
-    showRecNote("Take ready \u2014 press play below and your voice rolls over "+
-      TRACKS[takeTrackIdx].n+" from "+fmt(takeStartPos)+", right where you sang it. "+
-      "Download it before you leave; it lives in this session only, nothing was uploaded.");
+    showRecNote("Take dubbed onto the tape \u2014 play "+TRACKS[takeTrackIdx].n+
+      " and your voice cuts in at "+fmt(takeStartPos)+" over the music, then back to clean tape. "+
+      "Or press play below to hear it on its own. Session only, nothing was uploaded \u2014 "+
+      "download it before you leave.");
   }
   function startRec(){
     if(recStarting || isRecording) return;
@@ -2175,6 +2540,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       return;
     }
     if(!takeAudio.paused){ ignoreTakePauseUntil=performance.now()+600; takeAudio.pause(); audio.volume=1; }
+    stopDub(); /* a dubbed take never sings into a new recording */
     recStarting=true;
     showRecNote("Asking for the microphone\u2026");
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}})
@@ -2319,9 +2685,97 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     if(Math.abs(drift)>2.5) pauseTakeForTape();
     else if(Math.abs(drift)>0.45) audio.currentTime=target.pos;
   });
+  /* ---------- overdub in the timeline ----------
+     Each take owns the stretch of tape it was sung over (walking
+     across track boundaries if it was sung over one). During normal
+     playback the deck cuts to the take at that spot — voice over the
+     ducked tape — and cuts back to clean music after. The newest
+     take wins where takes overlap. Suppressed while recording, while
+     the take panel is playing, and in FF/REW. */
+  function takeSegments(take){
+    var segs=[], track=take.track, pos=take.start, left=take.dur, offset=0;
+    while(left>0.01 && track<TRACKS.length){
+      var room=trackDur(track)-pos;
+      if(room<=0){ track++; pos=0; continue; }
+      var len=Math.min(room,left);
+      segs.push({track:track,start:pos,end:pos+len,offset:offset});
+      offset+=len; left-=len; track++; pos=0;
+    }
+    return segs;
+  }
+  function stopDub(){
+    if(!activeDub) return;
+    try{ activeDub.take.audio.pause(); }catch(e){}
+    activeDub=null;
+    recLamp.classList.remove("dub");
+    if(takeAudio.paused) audio.volume=1;
+    if(mode==="playing") stateLabel.textContent="\u25B6 Playing";
+  }
+  function checkDub(){
+    if(!takes.length) return;
+    var eligible=(mode==="playing" && !audio.paused && !isRecording &&
+      takeAudio.paused && !(typeof flipping!=="undefined" && flipping));
+    var hit=null;
+    if(eligible){
+      for(var i=takes.length-1;i>=0 && !hit;i--){
+        var segs=takeSegments(takes[i]);
+        for(var s=0;s<segs.length;s++){
+          if(segs[s].track===idx && audio.currentTime>=segs[s].start &&
+             audio.currentTime<segs[s].end-0.03){
+            hit={take:takes[i],seg:segs[s]}; break;
+          }
+        }
+      }
+    }
+    if(!hit){ stopDub(); return; }
+    var wantOffset=hit.seg.offset+(audio.currentTime-hit.seg.start);
+    if(activeDub && activeDub.take===hit.take){
+      activeDub.seg=hit.seg;
+      if(audio.volume!==0.55) audio.volume=0.55; /* tape ducked under the voice */
+      if(Math.abs(hit.take.audio.currentTime-wantOffset)>0.4){
+        try{ hit.take.audio.currentTime=wantOffset; }catch(e){}
+      }
+      if(hit.take.audio.paused){
+        var p0; try{ p0=hit.take.audio.play(); }catch(e){}
+        if(p0 && p0.catch) p0.catch(function(){});
+      }
+      if(stateLabel.textContent!=="\u25B6 Playing \u00B7 \u25CF your dub")
+        stateLabel.textContent="\u25B6 Playing \u00B7 \u25CF your dub";
+      return;
+    }
+    stopDub();
+    activeDub=hit;
+    audio.volume=0.55;
+    recLamp.classList.add("dub");
+    stateLabel.textContent="\u25B6 Playing \u00B7 \u25CF your dub";
+    try{ hit.take.audio.currentTime=wantOffset; }catch(e){}
+    var p; try{ p=hit.take.audio.play(); }catch(e){}
+    if(p && p.catch) p.catch(function(){});
+  }
+  /* red stripes on the tape path where takes are dubbed in */
+  function updateDubMarks(){
+    if(!dubMarksEl) return;
+    var sig=idx+"|"+takes.length+"|"+takes.map(function(tk){
+      return tk.track+":"+tk.start.toFixed(1)+":"+tk.dur.toFixed(1);
+    }).join(",");
+    if(sig===dubMarksSig) return;
+    dubMarksSig=sig;
+    dubMarksEl.innerHTML="";
+    var dur=trackDur(idx);
+    takes.forEach(function(tk){
+      takeSegments(tk).forEach(function(seg){
+        if(seg.track!==idx) return;
+        var m=document.createElement("i");
+        m.style.left=(seg.start/dur*100)+"%";
+        m.style.width=Math.max(1.2,(seg.end-seg.start)/dur*100)+"%";
+        dubMarksEl.appendChild(m);
+      });
+    });
+  }
   btns.stop.addEventListener("click",function(){
     stopRec();
     takeSyncToken++;
+    stopDub();
     pauseTakeForTape();
   });
   btns.pause.addEventListener("click",function(){
@@ -2338,21 +2792,50 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 
   /* ---------- Side A (1-4) / Side B (5-8): flip the tape ---------- */
   var cassetteEl=document.querySelector(".cassette"),
+      shellEl=document.getElementById("shell"),
+      faceFront=document.getElementById("faceFront"),
+      faceBack=document.getElementById("faceBack"),
+      flipStickers=Array.prototype.slice.call(document.querySelectorAll(".flip-sticker")),
       flipBar=document.getElementById("flipBar"),
       flipMsg=document.getElementById("flipMsg"),
       btnFlip=document.getElementById("btnFlip"),
       sideHeadBig=document.getElementById("sideHeadBig"),
       catNo=document.getElementById("catNo"),
       sideMark=document.getElementById("sideMark");
-  var flipping=false;
+  var flipping=false, shellFlipped=false; /* shellFlipped: back face is up */
   function sideOf(i){ return i<4 ? "A" : "B"; }
+  /* Paint one shell face for a track: catalogue no., side mark,
+     now-playing line, stripe colour. The hidden face always carries
+     the other side, like a real tape. */
+  function setFace(face,i){
+    var side=sideOf(i);
+    var cat=face.querySelector(".cat"), mark=face.querySelector(".c60 span"),
+        now=face.querySelector(".now-playing"), stripe=face.querySelector(".orange-stripe");
+    if(cat) cat.textContent="ICH-001-"+side;
+    if(mark) mark.textContent=side;
+    if(now){ now.textContent="Side "+side+": "+TRACKS[i].n;
+             now.classList.toggle("is-b",side==="B"); }
+    if(stripe) stripe.classList.toggle("stripe-b",side==="B");
+  }
+  function syncFaceVisibility(){
+    faceFront.setAttribute("aria-hidden",shellFlipped?"true":"false");
+    faceBack.setAttribute("aria-hidden",shellFlipped?"false":"true");
+    flipStickers.forEach(function(st){
+      var onBack=faceBack.contains(st);
+      st.tabIndex=(onBack===shellFlipped)?0:-1;
+    });
+  }
   function updateSideUI(i){
     var side=sideOf(i), other=side==="A"?"B":"A";
     cassetteEl.classList.toggle("side-b",side==="B");
     cassetteEl.setAttribute("aria-label","IMMANUEL cassette player, Side "+side);
     sideHeadBig.innerHTML="Side "+side+"<br>Immanuel";
-    catNo.textContent="ICH-001-"+side;
-    sideMark.textContent=side;
+    setFace(shellFlipped?faceBack:faceFront,i);
+    setFace(shellFlipped?faceFront:faceBack,side==="A"?4:0);
+    syncFaceVisibility();
+    flipStickers.forEach(function(st){
+      st.setAttribute("aria-label","Flip the tape to Side "+other);
+    });
     flipBar.classList.remove("prompt");
     flipMsg.textContent="Side "+side+(side==="A"?" \u00B7 tracks 1\u20134":" \u00B7 tracks 5\u20138")+" \u2014 flip anytime";
     btnFlip.textContent="\u21CB Flip to Side "+other;
@@ -2375,31 +2858,41 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     if(sideOf(targetIdx)===sideOf(idx)){ load(targetIdx,autoplay); return; }
     flipping=true;
     if(typeof isRecording!=="undefined" && isRecording) stopRec();
+    if(typeof stopDub==="function") stopDub();
     pauseTakeForTape();
     audio.pause(); hardNormal(); setMode("stopped");
     flipBar.classList.remove("prompt");
     flipMsg.textContent="Ejecting\u2026 flipping the tape over\u2026";
     btnFlip.disabled=true;
+    flipStickers.forEach(function(st){ st.disabled=true; });
     stateLabel.textContent="Ejecting\u2026";
-    mech("eject");
+    /* The incoming face already carries the target side, like a real
+       tape: paint it before the shell turns. */
+    setFace(shellFlipped?faceFront:faceBack,targetIdx);
+    var toBack=!shellFlipped;
+    shellFlipped=toBack;
+    shellEl.classList.toggle("is-flipped",toBack);
+    mech("eject");                                    /* spring pop out of the well */
     var reduced=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var dur=reduced?160:1500;
     if(!reduced){
-      cassetteEl.classList.remove("flipping");
+      cassetteEl.classList.remove("flipping","flipping-back");
       void cassetteEl.offsetWidth; /* restart the animation cleanly */
-      cassetteEl.classList.add("flipping");
+      cassetteEl.classList.add(toBack?"flipping":"flipping-back");
     }
-    setTimeout(function(){ mech("rattle"); },dur*0.30);
+    setTimeout(function(){ mech("rattle"); },dur*0.24); /* loose tape turning over */
+    setTimeout(function(){ mech("hand"); },dur*0.54);   /* shell lands in the palm */
     setTimeout(function(){
-      load(targetIdx,false); /* label swaps to the new side edge-on */
+      load(targetIdx,false); /* new side is facing up now */
       stateLabel.textContent="Side "+sideOf(targetIdx)+" \u2014 reinserting\u2026";
       flipMsg.textContent="Side "+sideOf(targetIdx)+" up \u2014 pushing it home\u2026";
-    },dur*0.48);
-    setTimeout(function(){ mech("insert"); },dur*0.78);
+    },dur*0.60);
+    setTimeout(function(){ mech("insert"); },dur*0.74); /* slide + latch thunk */
     setTimeout(function(){
-      cassetteEl.classList.remove("flipping");
+      cassetteEl.classList.remove("flipping","flipping-back");
       flipping=false;
       btnFlip.disabled=false;
+      flipStickers.forEach(function(st){ st.disabled=false; });
       updateSideUI(targetIdx);
       if(autoplay){ mech("play"); returnToPlay(); }
       else setMode("ready");
@@ -2407,6 +2900,11 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   }
   btnFlip.addEventListener("click",function(){
     flipTo(sideOf(idx)==="A" ? 4 : 0, true);
+  });
+  flipStickers.forEach(function(st){
+    st.addEventListener("click",function(){
+      flipTo(sideOf(idx)==="A" ? 4 : 0, true);
+    });
   });
 
   load(0,false);

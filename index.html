@@ -1147,10 +1147,16 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 .back-window{position:relative;flex:1;margin-top:1.8cqw;overflow:hidden;
   background:linear-gradient(180deg,#f7efdb 0 56%,#2a7d8c 56% 78%,#07333c 100%);
   box-shadow:inset 0 0 0 .45cqw var(--teal-deep)}
-.bw-reel{position:absolute;top:50%;width:19%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);
-  background:radial-gradient(circle,#f7efdb 0 13%,#0c4a54 14% 22%,#07333c 23% 60%,#14616e 61% 67%,#07333c 68%);
+.bw-reel{position:absolute;top:50%;width:19%;aspect-ratio:1;border-radius:50%;
+  transform:translateY(-50%) scale(var(--pack,1));will-change:transform;
+  background:radial-gradient(circle,#07333c 0 58%,#14616e 59% 65%,#07333c 66%);
   box-shadow:inset 0 0 0 .4cqw #0c4a54,0 .4cqw .9cqw rgba(3,25,30,.35)}
 .bw-reel.l{left:3.5%}.bw-reel.r{right:3.5%}
+.bw-hub{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);will-change:transform;
+  background:radial-gradient(circle,#f7efdb 0 16%,transparent 17%),
+    repeating-conic-gradient(#e85a17 0 26deg,#0c4a54 26deg 60deg);
+  box-shadow:inset 0 0 0 .35cqw #07333c,0 0 0 .3cqw rgba(247,239,219,.85)}
 .bw-star{position:absolute;left:50%;top:2%;transform:translateX(-50%) rotate(-7deg);
   font-size:7.5cqw;line-height:1;color:var(--orange);text-shadow:.25cqw .25cqw 0 rgba(12,74,84,.30)}
 /* hand doodles + gentle wear on the paper label */
@@ -1255,6 +1261,113 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   .cassette.flipping .well-shadow,.cassette.flipping-back .well-shadow,
   .cassette.flipping .shell-light,.cassette.flipping-back .shell-light{animation:none}
   .flip-sticker{transition:none}}
+
+/* ============================================================
+   DOWNLOAD ALBUM HERE — the old Mixtape-notes card is now the
+   one clear download path: handwritten heading, one-click ZIP
+   cassette-label button, and a small advanced dropdown with
+   the 8 individual MP3s. Same taped paper, same hand.
+   ============================================================ */
+.spec-head .dl-card{flex:0 1 372px;min-width:0;text-transform:none;scroll-margin-top:18px}
+.spec-head .block.right{flex:0 1 300px;min-width:0}
+.spec-head .plus{flex:none;padding-top:14px}
+.dl-title .hw{display:inline-block}
+.dl-title .hw:nth-child(1){transform:rotate(-1.6deg)}
+.dl-title .hw:nth-child(2){transform:rotate(1.2deg) translateY(-1px);color:#c94a10}
+.dl-title .hw:nth-child(3){transform:rotate(-1deg) translateY(.5px)}
+.dl-title .dl-arrow{display:inline-block;font-family:"Caveat",cursive;font-weight:700;
+  color:#c94a10;transform:rotate(7deg) translateY(2px);font-size:.82em}
+.top-download{width:100%;margin-top:10px;min-height:62px}
+.top-download .tb-label{font-size:27px;white-space:normal}
+.top-download[disabled] .tb-label{font-size:20px}
+.top-advanced{margin-top:10px;border-top:2px dashed rgba(12,74,84,.40);padding-top:4px}
+.top-advanced summary{font-family:"Caveat",cursive;font-weight:700;font-size:21px;
+  letter-spacing:.01em;text-transform:none;color:#07333c;padding:6px 2px;min-height:40px;
+  transform:rotate(-.5deg)}
+.top-advanced summary:hover{color:#93360a}
+.top-advanced summary:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+.top-advanced ul{margin-top:2px}
+.top-advanced li{gap:8px;padding:7px 2px;font-size:11.5px;line-height:1.4}
+.top-advanced .no{width:24px}
+.top-advanced .nm{flex:1;min-width:0}
+.top-advanced .dur{flex:none}
+.top-advanced .dl{font-size:17px;padding:2px 13px 5px;min-height:36px}
+.top-status{margin-top:10px;font-size:19px;padding:9px 13px 8px}
+.dl-meta{margin-top:10px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.82}
+@media(max-width:640px){
+  .spec-head{gap:8px}
+  .spec-head .dl-card{flex:1.18 1 0;padding:12px 11px 11px}
+  .spec-head .block.right{flex:1 1 0;padding:12px 11px 11px}
+  .spec-head .plus{font-size:15px;padding-top:10px}
+  .spec-head .dl-card .big{font-size:clamp(23px,6.8vw,27px);white-space:nowrap}
+  .spec-head .block.right .big{font-size:clamp(22px,6.2vw,26px);white-space:nowrap}
+  .top-download{min-height:58px;padding:13px 7px 15px;gap:5px}
+  .top-download .doodle{width:22px;height:22px}
+  .top-download .tb-label{font-size:16px;white-space:nowrap;letter-spacing:0}
+  .top-download small{font-size:7.5px;letter-spacing:.07em}
+  .top-download .lbl-corner.br{display:none}
+  .top-advanced summary{font-size:18px}
+  .top-advanced li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 6px;font-size:10.5px}
+  .top-advanced .dur{display:none}
+  .top-advanced .dl{grid-column:2;justify-self:end;margin-left:0;font-size:16px;padding:2px 10px 5px}
+  .dl-meta{font-size:9.5px}
+}
+/* lower tear-off: share stays, album ZIP lives up top */
+.big-actions.single{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;max-width:640px}
+.album-pointer{font-family:"Caveat",cursive;font-weight:600;font-size:22px;line-height:1.2;
+  color:#07333c;text-decoration:none;transform:rotate(-1deg);display:inline-block;padding:6px 4px}
+.album-pointer b{color:#c94a10}
+.album-pointer:hover{text-decoration:underline wavy rgba(232,90,23,.65) 1.6px;text-underline-offset:4px}
+.album-pointer:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+@media(max-width:640px){
+  .big-actions.single{grid-template-columns:1fr 1fr;gap:12px}
+  .album-pointer{font-size:20px}
+}
+
+/* ============================================================
+   TAPE JAM easter egg — a loop of brown tape spills out of the
+   window, a handwritten note appears, and a pencil in the reel
+   winds it back in. Simple, rare, once a session.
+   ============================================================ */
+.tape-spill{position:absolute;z-index:40;left:16%;right:16%;top:34%;height:34%;
+  pointer-events:none;opacity:0;transform:translateY(-6px) scale(.92);
+  transform-origin:50% 0;transition:opacity .45s ease,transform .6s ease}
+.tape-spill.on{opacity:1;transform:translateY(0) scale(var(--spill,1))}
+.tape-spill svg{width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 5px 5px rgba(7,51,60,.35))}
+.tape-spill .ribbon{fill:none;stroke:#4a2c17;stroke-width:9;stroke-linecap:round}
+.tape-spill .ribbon.shine{stroke:rgba(247,239,219,.35);stroke-width:2.4}
+.jam-note{margin-top:16px;position:relative;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background-color:#fff1d2;background-image:var(--grain),var(--fiber);
+  border-radius:var(--wobble-sm);padding:13px 18px 12px;transform:rotate(-.5deg);
+  box-shadow:0 10px 20px rgba(94,64,28,.22),0 2px 5px rgba(94,64,28,.13),
+    inset 0 1px 0 rgba(255,252,240,.85)}
+.jam-note[hidden]{display:none}
+.jam-note::before{content:"";position:absolute;top:-10px;left:50%;width:76px;height:18px;z-index:2;
+  transform:translateX(-50%) rotate(-2deg);background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.30));pointer-events:none}
+.jam-msg{font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:1.1;color:#93360a;flex:1;min-width:min(230px,100%)}
+.jam-msg small{display:block;font-size:20px;font-weight:600;color:#07333c;margin-top:2px}
+.jam-fix{position:relative;flex:none;width:92px;height:92px;border:0;cursor:pointer;border-radius:50%;
+  background:radial-gradient(circle,#fdf6e3 0 30%,transparent 31%),
+    repeating-conic-gradient(#0c4a54 0 18deg,#e85a17 18deg 36deg,#f7efdb 36deg 54deg);
+  box-shadow:inset 0 0 0 3px rgba(7,51,60,.55),0 8px 16px rgba(94,64,28,.28);
+  -webkit-tap-highlight-color:transparent;touch-action:none}
+.jam-fix:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:4px}
+.jam-pencil{position:absolute;left:50%;top:50%;width:14px;height:104px;margin:-52px 0 0 -7px;
+  transform:rotate(var(--wind,24deg));transition:transform .35s ease;pointer-events:none;
+  background:linear-gradient(90deg,#c94a10,#f2b25c 45%,#e85a17);
+  clip-path:polygon(50% 0,100% 12%,100% 92%,50% 100%,0 92%,0 12%);
+  filter:drop-shadow(2px 3px 2px rgba(94,64,28,.35))}
+.jam-pencil::after{content:"";position:absolute;left:0;right:0;top:11%;height:7px;background:#07333c;opacity:.75}
+.jam-fix .jam-hub{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;
+  border-radius:50%;background:#fdf6e3;box-shadow:inset 0 0 0 3px rgba(7,51,60,.6);pointer-events:none}
+.jam-note.nudge{animation:jamnudge .32s ease-in-out}
+@keyframes jamnudge{25%{transform:rotate(-1.4deg) translateX(-3px)}75%{transform:rotate(.4deg) translateX(3px)}}
+@media(max-width:560px){.jam-msg{font-size:24px}.jam-fix{width:80px;height:80px}.jam-pencil{height:92px;margin-top:-46px}}
+@media(prefers-reduced-motion:reduce){
+  .tape-spill,.jam-pencil{transition:none}
+  .jam-note.nudge{animation:none}}
 </style>
 </head>
 <body>
@@ -1266,10 +1379,16 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 <div class="sheet">
 
   <header class="spec-head">
-    <div class="block">
-      <div class="big">Mixtape<br>notes</div>
+    <div class="block dl-card" id="downloadAlbum">
+      <div class="big dl-title"><span class="ink-hand"><span class="hw">Download</span><br><span class="hw">album</span> <span class="hw">here</span></span> <span class="dl-arrow" aria-hidden="true">↓</span></div>
       <div class="rule"></div>
-      No. 001-A<br>Format: Tape<br>Scale 1:1
+      <button class="big-btn download top-download" id="btnDownloadAlbum" type="button" aria-label="Download album here — all 8 songs in one ZIP, one click"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M19.5 3.5 C20.2 9,19.4 14.5,20 20.5"/><path d="M12 14.5 L20 22.5 L28.5 14"/><path d="M5.5 27.5 L34.5 26.5 L34 36.5 L6 37.5 Z"/><circle cx="13.5" cy="32" r="2.7"/><circle cx="26.5" cy="31.8" r="2.7"/><path d="M16.2 32 L23.8 31.9"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE A+B</span><span class="tb-text"><span class="tb-label ink-hand">One-click ZIP</span><small>8 songs · 19:37</small></span><span class="lbl-corner br" aria-hidden="true">001</span></button>
+      <details class="advanced top-advanced" id="advancedDownloadsTop">
+        <summary>Advanced — individual songs</summary>
+        <ul id="dlListTop"></ul>
+      </details>
+      <p class="dl-status top-status" id="dlStatusTop" role="status" aria-live="polite"></p>
+      <div class="dl-meta">No. 001 · Format: Tape · Given freely</div>
     </div>
     <div class="plus" aria-hidden="true">+</div>
     <div class="block right">
@@ -1386,7 +1505,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
                 <div class="nowline"><span class="sq"></span><div class="now-playing is-b" id="backNow">Side B: Star of the East</div></div>
                 <div class="meta-line"><span>60 MIN</span><span class="bar"></span><span>STEREO / DOLBY</span></div>
                 <div class="back-window" aria-hidden="true">
-                  <span class="bw-reel l"></span><span class="bw-reel r"></span>
+                  <span class="bw-reel l"><i class="bw-hub"></i></span><span class="bw-reel r"><i class="bw-hub"></i></span>
                   <span class="bw-star">✦</span>
                 </div>
                 <div class="orange-stripe stripe-b"></div>
@@ -1421,10 +1540,21 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
           <span class="lamp" id="recLamp" aria-hidden="true"></span>
           <div class="state" id="stateLabel">Ready</div>
         </div>
+        <div class="tape-spill" id="tapeSpill" aria-hidden="true">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMin meet">
+            <path class="ribbon" d="M70 4 C60 62,118 58,128 104 C137 146,196 150,208 106 C219 64,282 60,296 108 C308 148,362 140,356 82 C352 42,392 30,398 6"/>
+            <path class="ribbon shine" d="M66 8 C58 58,112 56,123 100 C133 138,190 142,202 102 C214 62,276 58,290 104"/>
+            <path class="ribbon" d="M150 2 C170 44,232 40,252 78 C268 108,316 104,330 66"/>
+          </svg>
+        </div>
       </div>
       <div class="flip-bar" id="flipBar">
         <span class="flip-msg" id="flipMsg" role="status" aria-live="polite">Side A · tracks 1–4 — flip anytime</span>
         <button class="flip-btn" id="btnFlip" type="button" aria-label="Flip the tape to Side B">⇋ Flip to Side B</button>
+      </div>
+      <div class="jam-note" id="jamNote" hidden>
+        <p class="jam-msg" role="status" aria-live="polite"><span class="ink-hand">tape jammed! reel it back in</span><small id="jamHint">Pencil in the reel — tap it, or drag it round in a circle.</small></p>
+        <button class="jam-fix" id="jamFix" type="button" aria-label="Reel the tape back in — tap or spin the pencil"><span class="jam-pencil" id="jamPencil" aria-hidden="true"></span><span class="jam-hub" aria-hidden="true"></span></button>
       </div>
       <p class="rec-note" id="recNote" role="status" aria-live="polite" hidden></p>
       <div class="take" id="takePanel" hidden>
@@ -1469,9 +1599,9 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       <span class="sq"></span><h2>Take the tape home</h2>
       <span class="sub">Sides A + B · 8 songs · 19:37</span>
     </div>
-    <div class="big-actions">
-      <button class="big-btn download" id="btnDownloadAlbum" type="button" aria-label="Download album — all 8 songs in one ZIP"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M19.5 3.5 C20.2 9,19.4 14.5,20 20.5"/><path d="M12 14.5 L20 22.5 L28.5 14"/><path d="M5.5 27.5 L34.5 26.5 L34 36.5 L6 37.5 Z"/><circle cx="13.5" cy="32" r="2.7"/><circle cx="26.5" cy="31.8" r="2.7"/><path d="M16.2 32 L23.8 31.9"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE-A</span><span class="tb-text"><span class="tb-label ink-hand">Download</span><small>8 songs · one ZIP</small></span><span class="lbl-corner br" aria-hidden="true">001</span></button>
-      <button class="big-btn share" id="btnShare" type="button" aria-label="Share — pass it on"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 C6.5 18,15 8.5,29 9.5"/><path d="M22.5 3.8 L30 9.8 L23 15.5"/><path class="starfill" d="M13 24.5 L14.8 29 L19.5 29.2 L15.8 32 L17 36.5 L13.2 33.8 L9.5 36.3 L10.6 31.8 L7 28.8 L11.7 28.7 Z"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE-B</span><span class="tb-text"><span class="tb-label ink-hand">Share</span><small>Pass it on</small></span><span class="lbl-corner br" aria-hidden="true">002</span></button>
+    <div class="big-actions single">
+      <button class="big-btn share" id="btnShare" type="button" aria-label="Share — pass it on"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 C6.5 18,15 8.5,29 9.5"/><path d="M22.5 3.8 L30 9.8 L23 15.5"/><path class="starfill" d="M13 24.5 L14.8 29 L19.5 29.2 L15.8 32 L17 36.5 L13.2 33.8 L9.5 36.3 L10.6 31.8 L7 28.8 L11.7 28.7 Z"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE A+B</span><span class="tb-text"><span class="tb-label ink-hand">Share</span><small>Pass it on</small></span><span class="lbl-corner br" aria-hidden="true">002</span></button>
+      <a class="album-pointer" href="#downloadAlbum">Want the whole album? <b>Download album here ↑</b> — one-click ZIP at the top of the tape.</a>
     </div>
     <div class="share-row" aria-label="Share on">
       <span class="lbl">Share on</span>
@@ -1877,6 +2007,8 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   var hubL=document.getElementById("hubL"), hubR=document.getElementById("hubR");
   buildHub(hubL,150,125); buildHub(hubR,730,125);
   var packL=document.getElementById("packL"), packR=document.getElementById("packR");
+  var bwReelL=document.querySelector(".bw-reel.l"), bwReelR=document.querySelector(".bw-reel.r");
+  var bwHubL=bwReelL.querySelector(".bw-hub"), bwHubR=bwReelR.querySelector(".bw-hub");
   var packSpinL=document.getElementById("packSpinL"), packSpinR=document.getElementById("packSpinR");
 
   var items=[], plates=[];
@@ -1963,16 +2095,20 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     targetRate=1; audio.playbackRate=1; setPreservesPitch(true); audio.volume=1;
   }
   function returnToPlay(){
+    if(jamActive){ nudgeJam(); return; }
     targetRate=1; audio.volume=1;
     if(Math.abs(audio.playbackRate-1)<0.03){ audio.playbackRate=1; setPreservesPitch(true); }
     else setPreservesPitch(false); /* keep the pitch bend while spooling down */
     safePlay(); setMode("playing");
+    maybeArmJam();
   }
   function startFF(){
+    if(jamActive){ nudgeJam(); return; }
     rewAcc=0; audio.volume=1; setPreservesPitch(false); targetRate=3;
     safePlay(); setMode("ff");
   }
   function startRew(){
+    if(jamActive){ nudgeJam(); return; }
     rewAcc=0; audio.volume=0.9; setPreservesPitch(false); targetRate=0.5;
     safePlay(); setMode("rew");
   }
@@ -1990,6 +2126,128 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     audio.volume=0.9; setPreservesPitch(false); targetRate=0.5; rewAcc=0;
     setMode("rew");
   }
+
+  /* ---------- tape jam easter egg ----------
+     Very rarely — about 1 in 40 track plays, never in the first
+     minute of listening, at most once per session — the tape slips:
+     pitch wobbles down, reels stall, a loop spills out, and a
+     handwritten note asks you to reel it back in with a pencil.
+     Tap the pencil (or drag it round) and playback spools back up.
+     ?tapejam=now in the address forces it, for showing people. */
+  var jamUsed=false, jamActive=false, jamRolled=false, jamForced=false;
+  var jamTimer=0, jamWinding=0, firstPlayAt=0, spoolingUp=false;
+  var jamNote=document.getElementById("jamNote"),
+      jamHint=document.getElementById("jamHint"),
+      jamFix=document.getElementById("jamFix"),
+      jamPencil=document.getElementById("jamPencil"),
+      tapeSpill=document.getElementById("tapeSpill");
+  function jamReduced(){
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function maybeArmJam(){
+    if(jamUsed || jamActive || jamRolled) return;
+    jamRolled=true;
+    if(!firstPlayAt) firstPlayAt=Date.now();
+    jamForced=/[?&]tapejam=now\b/.test(location.search);
+    if(!jamForced && Math.random()>=1/40) return;
+    var wait=jamForced ? 2500
+      : Math.max(62000-(Date.now()-firstPlayAt), 10000+Math.random()*50000);
+    clearTimeout(jamTimer);
+    jamTimer=setTimeout(function(){ tryJam(0); },wait);
+  }
+  function tryJam(retries){
+    if(jamUsed || jamActive) return;
+    var busy = mode!=="playing" || audio.paused ||
+      (typeof isRecording!=="undefined" && isRecording) ||
+      (typeof activeDub!=="undefined" && activeDub) ||
+      (typeof flipping!=="undefined" && flipping) ||
+      (!jamForced && Date.now()-firstPlayAt<60000) ||
+      (isFinite(audio.duration) && audio.duration-audio.currentTime<12);
+    if(busy){
+      if(retries<12) jamTimer=setTimeout(function(){ tryJam(retries+1); },12000);
+      return;
+    }
+    startJam();
+  }
+  function startJam(){
+    jamUsed=true; jamActive=true; jamWinding=0; spoolingUp=false;
+    setPreservesPitch(false); targetRate=0.36;
+    tapeSpill.style.setProperty("--spill","1");
+    tapeSpill.classList.add("on");
+    jamPencil.style.setProperty("--wind","24deg");
+    jamHint.textContent="Pencil in the reel \u2014 tap it, or drag it round in a circle.";
+    jamNote.hidden=false;
+    stateLabel.textContent="\u26A0 Tape jammed";
+    mech("rattle");
+    setTimeout(function(){
+      if(!jamActive) return;
+      if(typeof stopDub==="function") stopDub();
+      audio.pause(); setMode("paused");
+      stateLabel.textContent="\u26A0 Tape jammed";
+    }, jamReduced()?450:1150);
+  }
+  function hideJam(){
+    jamNote.hidden=true;
+    tapeSpill.classList.remove("on");
+  }
+  function nudgeJam(){
+    jamNote.classList.remove("nudge");
+    void jamNote.offsetWidth;
+    jamNote.classList.add("nudge");
+    jamHint.textContent="Reel it back in first \u2014 pencil in the reel, tap or spin.";
+  }
+  function fixJam(){
+    jamActive=false;
+    hideJam();
+    audio.playbackRate=0.45;          /* pitch spools back up from the stall */
+    spoolingUp=true;
+    mech("play");
+    returnToPlay();
+  }
+  function clearJam(){
+    if(!jamActive) return;
+    jamActive=false; spoolingUp=false;
+    hideJam(); hardNormal();
+  }
+  function windJam(deg){
+    if(!jamActive) return;
+    jamWinding+=deg;
+    jamPencil.style.setProperty("--wind",(24+jamWinding)+"deg");
+    tapeSpill.style.setProperty("--spill",Math.max(0.22,1-jamWinding/480).toFixed(2));
+    if(jamWinding>=360){ fixJam(); return; }
+    jamHint.textContent=jamWinding<180 ? "That\u2019s it \u2014 keep winding\u2026"
+                                       : "Nearly there \u2014 one more turn\u2026";
+  }
+  (function(){
+    var dragAngle=null, dragMoved=0, suppressClickUntil=0;
+    function angleOf(e){
+      var r=jamFix.getBoundingClientRect();
+      return Math.atan2(e.clientY-(r.top+r.height/2), e.clientX-(r.left+r.width/2))*180/Math.PI;
+    }
+    jamFix.addEventListener("pointerdown",function(e){
+      dragAngle=angleOf(e); dragMoved=0;
+      try{ jamFix.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    jamFix.addEventListener("pointermove",function(e){
+      if(dragAngle===null) return;
+      var a=angleOf(e), d=a-dragAngle;
+      if(d>180)d-=360; if(d<-180)d+=360;
+      dragAngle=a; dragMoved+=Math.abs(d);
+      if(d>0) windJam(d);            /* winding clockwise reels tape in */
+    });
+    function endDrag(){
+      if(dragAngle===null) return;
+      dragAngle=null;
+      suppressClickUntil=performance.now()+600;
+      if(dragMoved<14){ mech("release"); windJam(130); }  /* a tap is a turn */
+    }
+    jamFix.addEventListener("pointerup",endDrag);
+    jamFix.addEventListener("pointercancel",endDrag);
+    jamFix.addEventListener("click",function(e){
+      if(performance.now()<suppressClickUntil) return;
+      if(!e.detail){ mech("release"); windJam(130); }    /* keyboard */
+    });
+  })();
 
   function fmt(s){ if(!isFinite(s)||s<0)s=0; s=Math.floor(s);
     return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
@@ -2010,6 +2268,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   }
 
   function load(i, autoplay){
+    jamRolled=false;
     idx=(i+TRACKS.length)%TRACKS.length;
     hardNormal();
     audio.src=BASE+TRACKS[idx].f;
@@ -2019,7 +2278,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     if(typeof updateLyrics==="function") updateLyrics(idx);
     tDur.textContent=TRACKS[idx].d; tCur.textContent="0:00";
     seek.value=0; seek.style.setProperty("--fill","0%");
-    if(autoplay){ safePlay(); setMode("playing"); }
+    if(autoplay){ safePlay(); setMode("playing"); maybeArmJam(); }
     else setMode("ready");
     updatePacks(0);
   }
@@ -2040,6 +2299,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     }
   });
   btns.stop.addEventListener("click",function(){
+    clearJam();
     audio.pause(); hardNormal(); setMode("stopped");
   });
   /* FF / REW the old-deck way: hold the key in and the tape winds
@@ -2085,6 +2345,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   windButton(btns.ff,"ff",startFF);
   windButton(btns.rew,"rew",startRew);
   document.getElementById("btnNext").addEventListener("click",function(){
+    if(jamActive){ nudgeJam(); return; }
     var m=mode;
     if(idx===3){ flipTo(4,true); return; }
     if(idx===TRACKS.length-1){ flipTo(0,true); return; }
@@ -2093,6 +2354,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     else if(m==="playing"||m==="rew") returnToPlay();
   });
   document.getElementById("btnPrev").addEventListener("click",function(){
+    if(jamActive){ nudgeJam(); return; }
     var m=mode;
     if(m!=="rew" && audio.currentTime>3){ audio.currentTime=0; return; }
     if(m==="rew"){ loadRewEnd(idx-1); return; }
@@ -2145,6 +2407,9 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     var rL=104-(104-58)*p, rR=58+(104-58)*p;
     packL.setAttribute("r",rL.toFixed(1));
     packR.setAttribute("r",rR.toFixed(1));
+    /* Side B face: same packs, as a gentle scale on each reel */
+    bwReelL.style.setProperty("--pack",(0.78+0.22*(rL-58)/46).toFixed(3));
+    bwReelR.style.setProperty("--pack",(0.78+0.22*(rR-58)/46).toFixed(3));
     return {rL:rL,rR:rR};
   }
   /* Visual updates only while the deck is on screen; the audio logic
@@ -2161,15 +2426,21 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     var dt=Math.min(0.05,(now-last)/1000); last=now;
     var dur=isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
 
+    /* Tape jam: pitch wobbles as the tape slips, then stalls. */
+    if(jamActive && !audio.paused)
+      targetRate=jamReduced() ? 0.45 : 0.36+0.11*Math.sin(now/150);
+
     /* Spool playbackRate toward its target so pitch bends up into FF
-       and falls back into PLAY instead of jumping. */
+       and falls back into PLAY instead of jumping. Jam and the
+       spool back up after it move slower, like real tape. */
     if(audio.playbackRate!==targetRate){
       var diff=targetRate-audio.playbackRate;
       if(Math.abs(diff)<0.02){
         audio.playbackRate=targetRate;
-        if(targetRate===1) setPreservesPitch(true);
+        if(targetRate===1){ setPreservesPitch(true); spoolingUp=false; }
       } else {
-        audio.playbackRate=audio.playbackRate+diff*Math.min(1,dt*14);
+        var spoolK=(jamActive||spoolingUp) ? dt*2.6 : dt*14;
+        audio.playbackRate=audio.playbackRate+diff*Math.min(1,spoolK);
       }
     }
 
@@ -2200,7 +2471,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       var p=dur?Math.min(1,Math.max(0,audio.currentTime/dur)):0;
       var rL=104-(104-58)*p, rR=58+(104-58)*p;
       var lin=0;
-      if(mode==="playing") lin=150;
+      if(mode==="playing") lin=150*(jamActive?Math.max(0.12,audio.playbackRate):1);
       else if(typeof isRecording!=="undefined" && isRecording) lin=150;
       else if(mode==="ff") lin=150*7;
       else if(mode==="rew") lin=-150*7;
@@ -2211,13 +2482,14 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
         hubR.style.transform="rotate("+angleR.toFixed(2)+"deg)";
         packSpinL.style.transform="rotate("+angleL.toFixed(2)+"deg)";
         packSpinR.style.transform="rotate("+angleR.toFixed(2)+"deg)";
+        bwHubL.style.transform="translate(-50%,-50%) rotate("+angleL.toFixed(2)+"deg)";
+        bwHubR.style.transform="translate(-50%,-50%) rotate("+angleR.toFixed(2)+"deg)";
       }
       /* counter / clock / seek / tape packs: ~12 writes a second is
          plenty, and only when the value actually changed */
       if(now-lastUiWrite>=80){
         lastUiWrite=now;
-        packL.setAttribute("r",rL.toFixed(1));
-        packR.setAttribute("r",rR.toFixed(1));
+        updatePacks(p);
         var c=String(Math.floor(audio.currentTime*4)).padStart(4,"0");
         if(c!==lastCounter){ lastCounter=c; counterEl.textContent=c; }
         if(!seeking){
@@ -2301,20 +2573,32 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 
   /* ---------- downloads ---------- */
   var dlStatus=document.getElementById("dlStatus");
+  var dlStatusTop=document.getElementById("dlStatusTop");
+  /* download feedback shows wherever the tap happened: the top
+     Download-album-here card and the lower tear-off card */
+  function setDlStatus(html){ dlStatus.innerHTML=html; if(dlStatusTop) dlStatusTop.innerHTML=html; }
+  function setDlStatusText(t){ dlStatus.textContent=t; if(dlStatusTop) dlStatusTop.textContent=t; }
   var LIVE_PLAYER="https://swordlordgideon.github.io/immanuel-player/";
   var dlList=document.getElementById("dlList");
+  var dlListTop=document.getElementById("dlListTop");
   function fileName(i){ return String(i+1).padStart(2,"0")+" - "+TRACKS[i].n.replace(/'/g,"")+".mp3"; }
   function saveBlob(blob,name){
-    /* ONE download, from a blob URL. It never opens windows: no pop-ups, ever. */
+    /* Download from a blob URL: anchor in the DOM, download
+       filename set, clicked, then cleaned up. The blob URL stays
+       alive for a minute — revoking too early cancels the save
+       on Android browsers. */
     var url=URL.createObjectURL(blob);
     var a=document.createElement("a");
     a.href=url; a.download=name; a.rel="noopener";
-    document.body.appendChild(a); a.click(); a.remove();
+    a.style.display="none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ a.remove(); },1000);
     setTimeout(function(){ URL.revokeObjectURL(url); },60000);
   }
   function fetchTrack(i,attempt){
     attempt=attempt||0;
-    return fetch(BASE+TRACKS[i].f).then(function(r){
+    return fetch(BASE+TRACKS[i].f,{mode:"cors",credentials:"omit"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
       return r.arrayBuffer();
     }).then(function(buf){
@@ -2327,37 +2611,62 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     });
   }
   function statusWithLink(before,href,linkText,after){
-    dlStatus.textContent=before;
-    var a=document.createElement("a");
-    a.href=href; a.target="_blank"; a.rel="noopener"; a.textContent=linkText;
-    dlStatus.appendChild(a);
-    dlStatus.appendChild(document.createTextNode(after));
-  }
-  TRACKS.forEach(function(t,i){
-    var li=document.createElement("li");
-    li.innerHTML='<span class="no">'+String(i+1).padStart(2,"0")+'</span><span class="nm"></span>'+
-      '<span class="dur">'+t.d+'</span><button type="button" class="dl">\u2B07 MP3</button>';
-    li.querySelector(".nm").textContent=t.n;
-    var a=li.querySelector(".dl");
-    a.setAttribute("aria-label","Download "+t.n+" MP3");
-    a.addEventListener("click",function(){
-      if(a.disabled) return;
-      a.disabled=true; a.textContent="Winding\u2026";
-      dlStatus.innerHTML="Winding <b>"+t.n+"</b> off the tape\u2026";
-      fetchTrack(i)
-        .then(function(buf){
-          saveBlob(new Blob([buf],{type:"audio/mpeg"}),fileName(i));
-          dlStatus.innerHTML="<b>"+t.n+"</b> is yours \u2014 saved straight to your phone. Play loud.";
-        })
-        .catch(function(){
-          statusWithLink("That wind jammed in this app frame \u2014 ",
-            LIVE_PLAYER,"open the live player",
-            " and tap MP3 there; it saves straight to your phone.");
-        })
-        .then(function(){ a.disabled=false; a.textContent="\u2B07 MP3"; });
+    [dlStatus,dlStatusTop].forEach(function(el){
+      if(!el) return;
+      el.innerHTML=before;
+      var a=document.createElement("a");
+      a.href=href; a.target="_blank"; a.rel="noopener"; a.textContent=linkText;
+      el.appendChild(a);
+      el.appendChild(document.createTextNode(after));
     });
-    dlList.appendChild(li);
-  });
+  }
+  /* the same 8 individual MP3s, in the top card's advanced
+     dropdown and again in the lower tear-off card */
+  function buildDlList(list){
+    if(!list) return;
+    TRACKS.forEach(function(t,i){
+      var li=document.createElement("li");
+      li.innerHTML='<span class="no">'+String(i+1).padStart(2,"0")+'</span><span class="nm"></span>'+
+        '<span class="dur">'+t.d+'</span><button type="button" class="dl" data-i="'+i+'">\u2B07 MP3</button>';
+      li.querySelector(".nm").textContent=t.n;
+      var a=li.querySelector(".dl");
+      a.setAttribute("aria-label","Download "+t.n+" MP3");
+      a.addEventListener("click",function(){
+        if(a.disabled) return;
+        var twins=document.querySelectorAll('.dl[data-i="'+i+'"]');
+        function setBtns(text,disabled){
+          twins.forEach(function(b){ b.disabled=disabled; b.textContent=text; });
+        }
+        setBtns("Winding\u2026",true);
+        setDlStatus("Winding <b>"+t.n+"</b> off the tape\u2026");
+        fetchTrack(i)
+          .then(function(buf){
+            saveBlob(new Blob([buf],{type:"audio/mpeg"}),fileName(i));
+            setBtns("Saved \u2713",true);
+            /* Some in-app frames silently swallow blob downloads,
+               so always leave a working door open beside the news. */
+            statusWithLink("<b>"+t.n+"</b> saved \u2713 \u2014 check your downloads. Nothing arrived? ",
+              BASE+t.f,"Open the MP3",
+              " and long-press to save it.");
+            setTimeout(function(){ setBtns("\u2B07 MP3",false); },2600);
+          })
+          .catch(function(){
+            setBtns("Open \u2197",true);
+            /* Fetch failed: open the MP3 itself in a new tab, and
+               leave the same link in the note in case the browser
+               blocked the tab. Long-press there saves the file. */
+            try{ window.open(BASE+t.f,"_blank","noopener"); }catch(e){}
+            statusWithLink("That wind jammed \u2014 ",
+              BASE+t.f,"open "+t.n+" MP3",
+              " in a new tab and long-press to save it.");
+            setTimeout(function(){ setBtns("\u2B07 MP3",false); },2600);
+          });
+      });
+      list.appendChild(li);
+    });
+  }
+  buildDlList(dlListTop);
+  buildDlList(dlList);
 
   /* store-only ZIP writer (MP3s need no recompression) */
   var CRC_TABLE=null;
@@ -2403,8 +2712,9 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     btnDownloadAlbum.disabled=true;
     var label=btnDownloadAlbum.querySelector(".tb-label");
     var done=0;
+    var idleLabel=label.textContent;
     label.textContent="Winding 0 / 8\u2026";
-    dlStatus.textContent="Winding all 8 songs into one ZIP\u2026";
+    setDlStatusText("Winding all 8 songs into one ZIP\u2026");
     Promise.all(TRACKS.map(function(t,i){
       return fetchTrack(i).then(function(buf){
         done++;
@@ -2415,18 +2725,20 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
       var zip=buildZip(files);
       if(!zip || zip.size<100000) throw new Error("zip too small");
       saveBlob(zip,"IMMANUEL-CHANOKH.zip");
-      dlStatus.innerHTML="<b>Album downloading</b> \u2014 all 8 songs in one ZIP. Rewind always.";
+      setDlStatus("<b>Album downloading</b> \u2014 all 8 songs in one ZIP. Rewind always.");
     }).catch(function(){
-      /* No pop-ups, no per-song windows. Open the individual list and
+      /* No pop-ups, no per-song windows. Open the advanced lists and
          let the listener tap one song at a time. */
-      var adv=document.getElementById("advancedDownloads");
-      if(adv) adv.open=true;
+      ["advancedDownloadsTop","advancedDownloads"].forEach(function(id){
+        var adv=document.getElementById(id);
+        if(adv) adv.open=true;
+      });
       statusWithLink("The ZIP could not wind inside this app frame \u2014 ",
         LIVE_PLAYER,"open the live player",
-        " and download there, or tap a song below to save it one at a time.");
+        " and download there, or tap a song in Advanced to save it one at a time.");
     }).then(function(){
       btnDownloadAlbum.disabled=false;
-      label.textContent="Download";
+      label.textContent=idleLabel;
     });
   });
 
@@ -2587,6 +2899,7 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   }
   btnRec.addEventListener("click",function(e){
     if(!e.detail) mech("wind"); /* keyboard activation */
+    if(jamActive && !isRecording){ nudgeJam(); return; }
     if(isRecording) stopRec(); else startRec();
   });
 
@@ -2849,11 +3162,13 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     btnFlip.setAttribute("aria-label","Flip the tape to Side "+to+" and play");
   }
   function playTrack(i){
+    if(jamActive){ nudgeJam(); return; }
     if(flipping) return;
     if(sideOf(i)!==sideOf(idx)) flipTo(i,true);
     else load(i,true);
   }
   function flipTo(targetIdx,autoplay){
+    if(jamActive){ nudgeJam(); return; }
     if(flipping) return;
     if(sideOf(targetIdx)===sideOf(idx)){ load(targetIdx,autoplay); return; }
     flipping=true;

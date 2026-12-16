@@ -112,7 +112,8 @@ h1{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.015em;font-s
   background:linear-gradient(180deg,var(--teal-mid),var(--teal) 55%,var(--teal-deep));
   box-shadow:0 .85cqw 0 var(--teal-deep),inset 0 .35cqw 0 rgba(247,239,219,.22),inset 0 0 0 .3cqw rgba(7,51,60,.6);
   transition:transform .06s ease,box-shadow .06s ease,filter .12s ease;
-  min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tbtn.orange{background:linear-gradient(180deg,#f26a24,var(--orange) 55%,var(--orange-deep));
   box-shadow:0 .85cqw 0 #93360a,inset 0 .35cqw 0 rgba(247,239,219,.3),inset 0 0 0 .3cqw rgba(147,54,10,.55)}
 .tbtn:hover{filter:brightness(1.07)}
@@ -460,7 +461,19 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
   clip-path:polygon(3% 20%,30% 2%,58% 16%,84% 0,98% 18%,100% 82%,76% 98%,48% 84%,20% 100%,2% 84%,0 48%)}
 .lyrics-panel h3{font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;
   text-shadow:2px 2px 0 rgba(232,90,23,.32)}
-.lyrics-panel .soon{margin-top:12px;font-size:15.5px;line-height:1.75;max-width:56ch}
+.lyrics-panel::after{content:"";position:absolute;bottom:-11px;right:52px;width:88px;height:22px;z-index:2;
+  transform:rotate(4deg);background:var(--tape);pointer-events:none;
+  clip-path:polygon(3% 20%,30% 2%,58% 16%,84% 0,98% 18%,100% 82%,76% 98%,48% 84%,20% 100%,2% 84%,0 48%)}
+.lyrics-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lyrics-meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.lyrics-body{margin-top:20px;max-width:72ch}
+.lyric-section{margin-top:24px}
+.lyric-section:first-child{margin-top:0}
+.lyric-section h4{display:flex;align-items:center;gap:12px;font-family:"Archivo",sans-serif;font-weight:800;
+  font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);margin-bottom:9px}
+.lyric-section h4::after{content:"";flex:1;border-top:2px dashed rgba(232,90,23,.45)}
+.lyric-line{font-size:16px;line-height:1.82;padding-left:1.3em;text-indent:-1.3em}
+@media(max-width:560px){.lyrics-panel{padding:20px 18px 18px}.lyric-line{font-size:15px;line-height:1.75}}
 .lyrics-panel .ref{margin-top:14px;display:inline-block;background-color:rgba(20,97,110,.14);
   background-image:var(--dots-teal);background-size:10px 10px;border:2px solid rgba(12,74,84,.55);
   border-radius:var(--wobble-sm);padding:9px 15px;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;
@@ -641,9 +654,9 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
         </div>
 
         <div class="transport">
-          <button class="tbtn" id="btnRew" aria-label="Rewind">REW</button>
+          <button class="tbtn" id="btnRew" aria-label="Rewind — hold or tap, tape chatters backwards" title="Hold to rewind, tap to latch">REW</button>
           <button class="tbtn orange" id="btnPlay" aria-label="Play">PLAY <span class="tri">▶</span></button>
-          <button class="tbtn" id="btnFf" aria-label="Fast forward">FF</button>
+          <button class="tbtn" id="btnFf" aria-label="Fast forward — hold or tap, plays fast and squirrely" title="Hold for squirrely fast play, tap to latch">FF</button>
           <button class="tbtn orange" id="btnStop" aria-label="Stop">STOP</button>
           <button class="tbtn" id="btnPause" aria-label="Pause">PAUSE</button>
         </div>
@@ -675,11 +688,14 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 
 
   <section class="lyrics" aria-label="Lyrics">
-    <button class="lyrics-toggle" id="lyricsToggle" type="button" aria-expanded="false" aria-controls="lyricsPanel">Lyrics — <span id="lyricsToggleTitle">Root of Jesse</span> ▾</button>
-    <div class="lyrics-panel" id="lyricsPanel" hidden>
-      <h3 id="lyricsTitle">Root of Jesse</h3>
-      <p class="soon">Lyrics coming soon — sing along with the Scripture.</p>
-      <span class="ref">Read along · <b id="lyricsRef">Isaiah 11:1, 10</b></span>
+    <button class="lyrics-toggle" id="lyricsToggle" type="button" aria-expanded="true" aria-controls="lyricsPanel">Lyrics — sing along · <span id="lyricsToggleTitle">Root of Jesse</span> ▴</button>
+    <div class="lyrics-panel" id="lyricsPanel">
+      <div class="lyrics-head">
+        <h3 id="lyricsTitle">Root of Jesse</h3>
+        <span class="lyrics-meta" id="lyricsMeta">Side A · 01 · 4:20</span>
+      </div>
+      <span class="ref">Scripture · <b id="lyricsRef">Isaiah 11:1, 10</b></span>
+      <div class="lyrics-body" id="lyricsBody"></div>
     </div>
   </section>
 
@@ -723,8 +739,10 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
       </div>
       <ol class="tracks" id="trackList"></ol>
       <div class="total">Total side A — 19:37<div class="rule"></div></div>
-      <p class="hint">Press <b>PLAY</b> and watch the reels. <b>FF</b> and <b>REW</b> wind the tape at speed —
-      press <b>PLAY</b> to drop back in. <b>PAUSE</b> holds the tape; <b>STOP</b> halts the deck.
+      <p class="hint">Press <b>PLAY</b> and watch the reels. Hold <b>FF</b> and the tape sings squirrely
+      at triple speed, chipmunk pitch and all — let go, or press <b>PLAY</b>, to drop back in.
+      Tap <b>FF</b> or <b>REW</b> to latch the wind; <b>REW</b> chatters backwards the way the old decks did.
+      <b>PAUSE</b> holds the tape; <b>STOP</b> halts the deck.
       Tracks run on into each other, side-long, the way a tape should.</p>
     </section>
 
@@ -907,6 +925,52 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 
   var idx=0, mode="ready";
   var angleL=0, angleR=0, seeking=false;
+  /* Tape wind: FF plays audibly at triple speed with pitch preservation
+     off (the squirrely chipmunk cue sound); REW steps backwards through
+     pitch-dropped snippets, since playbackRate cannot go negative.
+     targetRate is ramped in the frame loop so the tape spools up and
+     down instead of jumping, the way a real deck does. */
+  var targetRate=1, rewAcc=0;
+  function setPreservesPitch(v){
+    try{ audio.preservesPitch=v; }catch(e){}
+    try{ audio.webkitPreservesPitch=v; }catch(e){}
+    try{ audio.mozPreservesPitch=v; }catch(e){}
+  }
+  function safePlay(){
+    var p; try{ p=audio.play(); }catch(e){ return; }
+    if(p && p.catch) p.catch(function(){});
+  }
+  function hardNormal(){
+    targetRate=1; audio.playbackRate=1; setPreservesPitch(true); audio.volume=1;
+  }
+  function returnToPlay(){
+    targetRate=1; audio.volume=1;
+    if(Math.abs(audio.playbackRate-1)<0.03){ audio.playbackRate=1; setPreservesPitch(true); }
+    else setPreservesPitch(false); /* keep the pitch bend while spooling down */
+    safePlay(); setMode("playing");
+  }
+  function startFF(){
+    rewAcc=0; audio.volume=1; setPreservesPitch(false); targetRate=3;
+    safePlay(); setMode("ff");
+  }
+  function startRew(){
+    rewAcc=0; audio.volume=0.9; setPreservesPitch(false); targetRate=0.5;
+    safePlay(); setMode("rew");
+  }
+  /* Rewind into the end of track i and keep chattering backwards. */
+  function loadRewEnd(i){
+    load(i,false);
+    var targetIdx=idx;
+    audio.addEventListener("loadedmetadata",function h(){
+      audio.removeEventListener("loadedmetadata",h);
+      if(mode==="rew" && idx===targetIdx){
+        audio.currentTime=Math.max(0,audio.duration-0.15);
+        startRew();
+      }
+    });
+    audio.volume=0.9; setPreservesPitch(false); targetRate=0.5; rewAcc=0;
+    setMode("rew");
+  }
 
   function fmt(s){ if(!isFinite(s)||s<0)s=0; s=Math.floor(s);
     return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
@@ -918,7 +982,7 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
     btns.ff.classList.toggle("latched", m==="ff");
     btns.rew.classList.toggle("latched", m==="rew");
     stateLabel.textContent = {ready:"Ready",playing:"▶ Playing",paused:"❚❚ Paused",
-      stopped:"■ Stopped",ff:"▶▶ FF wind",rew:"◀◀ Rewinding"}[m];
+      stopped:"■ Stopped",ff:"▶▶ FF ×3",rew:"◀◀ Rewinding"}[m];
     items.forEach(function(li,i){
       li.classList.toggle("playing", i===idx && (m==="playing"||m==="paused"||m==="ff"||m==="rew"));
       li.classList.toggle("paused", i===idx && m!=="playing");
@@ -927,48 +991,101 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 
   function load(i, autoplay){
     idx=(i+TRACKS.length)%TRACKS.length;
+    hardNormal();
     audio.src=BASE+TRACKS[idx].f;
     nowPlaying.textContent="Side A: "+TRACKS[idx].n;
     showSleeve(idx);
     if(typeof updateLyrics==="function") updateLyrics(idx);
     tDur.textContent=TRACKS[idx].d; tCur.textContent="0:00";
     seek.value=0; seek.style.setProperty("--fill","0%");
-    if(autoplay){ audio.play(); setMode("playing"); }
+    if(autoplay){ safePlay(); setMode("playing"); }
     else setMode("ready");
     updatePacks(0);
   }
 
   sleeveBtn.addEventListener("click",function(){
-    if(mode==="playing"){ audio.pause(); setMode("paused"); }
-    else { audio.play(); setMode("playing"); }
+    if(mode==="playing"||mode==="ff"||mode==="rew"){
+      audio.pause(); hardNormal(); setMode("paused");
+    } else returnToPlay();
   });
   btns.play.addEventListener("click",function(){
     if(mode==="playing") return;
-    audio.play(); setMode("playing");
+    returnToPlay(); /* spools pitch and speed back to normal */
   });
   btns.pause.addEventListener("click",function(){
-    if(mode==="paused"){ audio.play(); setMode("playing"); }
-    else if(mode==="playing"||mode==="ff"||mode==="rew"){ audio.pause(); setMode("paused"); }
+    if(mode==="paused") returnToPlay();
+    else if(mode==="playing"||mode==="ff"||mode==="rew"){
+      audio.pause(); hardNormal(); setMode("paused");
+    }
   });
-  btns.stop.addEventListener("click",function(){ audio.pause(); setMode("stopped"); });
-  btns.ff.addEventListener("click",function(){
-    if(mode==="ff"){ audio.play(); setMode("playing"); return; }
-    audio.pause(); setMode("ff");
+  btns.stop.addEventListener("click",function(){
+    audio.pause(); hardNormal(); setMode("stopped");
   });
-  btns.rew.addEventListener("click",function(){
-    if(mode==="rew"){ audio.play(); setMode("playing"); return; }
-    audio.pause(); setMode("rew");
-  });
+  /* FF / REW the old-deck way: hold the key in and the tape winds
+     audibly, let go and it drops back into play; a short tap latches
+     the wind until PLAY (or the same key) is pressed. Keyboard clicks
+     (no pointer) toggle the latch. */
+  var HOLD_MS=380;
+  function windButton(btn, target, startFn){
+    var pressT=0, started=false, suppressUntil=0;
+    btn.addEventListener("pointerdown",function(e){
+      if(e.button!==undefined && e.button>0) return;
+      pressT=performance.now(); started=false;
+      try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+      if(mode!==target){ startFn(); started=true; }
+    });
+    btn.addEventListener("pointerup",function(){
+      if(!pressT) return;
+      var held=performance.now()-pressT; pressT=0;
+      if(started){
+        suppressUntil=performance.now()+700; /* the click that follows is ours */
+        if(held>=HOLD_MS) returnToPlay();
+        /* short tap: stay latched */
+      }
+      started=false;
+    });
+    btn.addEventListener("pointercancel",function(){
+      if(started){
+        suppressUntil=performance.now()+700;
+        if(pressT && performance.now()-pressT>=HOLD_MS) returnToPlay();
+      }
+      pressT=0; started=false;
+    });
+    btn.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+    btn.addEventListener("click",function(){
+      if(performance.now()<suppressUntil) return;
+      if(mode===target) returnToPlay(); else startFn();
+    });
+  }
+  windButton(btns.ff,"ff",startFF);
+  windButton(btns.rew,"rew",startRew);
   document.getElementById("btnNext").addEventListener("click",function(){
-    load(idx+1, mode==="playing"||mode==="ff"||mode==="rew"); });
+    var m=mode;
+    load(idx+1,false);
+    if(m==="ff") startFF();
+    else if(m==="playing"||m==="rew") returnToPlay();
+  });
   document.getElementById("btnPrev").addEventListener("click",function(){
-    if(audio.currentTime>3){ audio.currentTime=0; return; }
-    load(idx-1, mode==="playing"||mode==="ff"||mode==="rew");
+    var m=mode;
+    if(m!=="rew" && audio.currentTime>3){ audio.currentTime=0; return; }
+    if(m==="rew"){ loadRewEnd(idx-1); return; }
+    load(idx-1,false);
+    if(m==="ff") startFF();
+    else if(m==="playing") returnToPlay();
   });
 
   audio.addEventListener("ended",function(){
+    if(mode==="ff"){
+      /* keep squirrelling into the next track, like a latched FF key */
+      if(idx<TRACKS.length-1){ load(idx+1,false); startFF(); }
+      else { hardNormal(); setMode("stopped"); stateLabel.textContent="■ End of side"; }
+      return;
+    }
+    if(mode==="rew"){
+      audio.currentTime=Math.max(0,(audio.duration||2)-2); startRew(); return;
+    }
     if(idx<TRACKS.length-1){ load(idx+1,true); }
-    else { setMode("stopped"); stateLabel.textContent="■ End of side"; }
+    else { hardNormal(); setMode("stopped"); stateLabel.textContent="■ End of side"; }
   });
   audio.addEventListener("loadedmetadata",function(){ tDur.textContent=fmt(audio.duration); });
   audio.addEventListener("error",function(){ if(audio.src && mode!=="ready") stateLabel.textContent="Tape jam — retry"; });
@@ -986,8 +1103,8 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
   document.addEventListener("keydown",function(e){
     if(e.code==="Space" && !/BUTTON|INPUT/.test(document.activeElement.tagName)){
       e.preventDefault();
-      if(mode==="playing"){ audio.pause(); setMode("paused"); }
-      else { audio.play(); setMode("playing"); }
+      if(mode==="playing"){ audio.pause(); hardNormal(); setMode("paused"); }
+      else returnToPlay();
     }
   });
 
@@ -997,27 +1114,38 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
     packR.setAttribute("r",rR.toFixed(1));
     return {rL:rL,rR:rR};
   }
-  var last=performance.now(), WIND=9;
+  var last=performance.now();
   function frame(now){
     var dt=Math.min(0.05,(now-last)/1000); last=now;
     var dur=isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
 
-    if(mode==="ff"||mode==="rew"){
-      var dir=mode==="ff"?1:-1;
-      var t=audio.currentTime+dir*WIND*dt;
-      if(dur && t>=dur){
-        if(idx<TRACKS.length-1){ load(idx+1,false); setMode("ff"); }
-        else { audio.currentTime=dur; setMode("stopped"); }
-      } else if(t<=0){
-        audio.currentTime=0;
-        if(idx>0){
-          load(idx-1,false); setMode("rew");
-          audio.addEventListener("loadedmetadata",function h(){
-            audio.removeEventListener("loadedmetadata",h);
-            if(mode==="rew") audio.currentTime=Math.max(0,audio.duration-0.1);
-          });
-        } else setMode("stopped");
-      } else audio.currentTime=t;
+    /* Spool playbackRate toward its target so pitch bends up into FF
+       and falls back into PLAY instead of jumping. */
+    if(audio.playbackRate!==targetRate){
+      var diff=targetRate-audio.playbackRate;
+      if(Math.abs(diff)<0.02){
+        audio.playbackRate=targetRate;
+        if(targetRate===1) setPreservesPitch(true);
+      } else {
+        audio.playbackRate=audio.playbackRate+diff*Math.min(1,dt*14);
+      }
+    }
+
+    /* FF needs no stepping: the tape is genuinely playing at 3x.
+       REW cannot play backwards, so every beat we jump the playhead
+       back ~2s while a pitch-dropped snippet sounds — net rewind of
+       roughly 9x with that garbled backwards chatter. */
+    if(mode==="rew"){
+      rewAcc+=dt;
+      if(rewAcc>=0.22){
+        rewAcc=0;
+        var t=audio.currentTime-2.0;
+        if(t>0) audio.currentTime=t;
+        else if(idx>0) loadRewEnd(idx-1);
+        else{
+          audio.currentTime=0; audio.pause(); hardNormal(); setMode("stopped");
+        }
+      }
     }
 
     var p=dur?Math.min(1,Math.max(0,audio.currentTime/dur)):0;
@@ -1045,7 +1173,7 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
   }
 
 
-  /* ---------- lyrics (no invented lyrics — Scripture reference only) ---------- */
+  /* ---------- lyrics (verbatim from the Suno song pages, 2026-12-16) ---------- */
   var SCRIPTURE = [
     "Isaiah 11:1, 10",
     "Luke 2:1–5",
@@ -1056,15 +1184,53 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
     "Matthew 2:19–21 · Hosea 11:1",
     "Matthew 2:23 · Luke 2:39–40"
   ];
+  var LYRICS = [
+    "[Verse 1]\nAnd there shall come forth a rod out of the stem of Jesse,\nand a Branch shall grow out of his roots:\nAnd the spirit of the LORD shall rest upon him,\nthe spirit of wisdom and understanding,\nthe spirit of counsel and might,\nthe spirit of knowledge and of the fear of the LORD;\n\n[Chorus]\nAnd shall make him of quick understanding in the fear of the LORD:\nand he shall not judge after the sight of his eyes,\nneither reprove after the hearing of his ears:\nBut with righteousness shall he judge the poor,\nand reprove with equity for the meek of the earth:\n\n[Verse 2]\nAnd he shall smite the earth with the rod of his mouth,\nand with the breath of his lips shall he slay the wicked.\nAnd righteousness shall be the girdle of his loins,\nand faithfulness the girdle of his reins.\n\n[Bridge]\nThe wolf also shall dwell with the lamb,\nand the leopard shall lie down with the kid;\nand the calf and the young lion and the fatling together;\nand a little child shall lead them.\n\n[Chorus]\nAnd shall make him of quick understanding in the fear of the LORD:\nand he shall not judge after the sight of his eyes,\nneither reprove after the hearing of his ears:\nBut with righteousness shall he judge the poor,\nand reprove with equity for the meek of the earth:\n\n[Outro]\nAnd in that day there shall be a root of Jesse,\nwhich shall stand for an ensign of the people;\nto it shall the Gentiles seek:\nand his rest shall be glorious.\nThe branch shall grow,\nthe branch shall grow.",
+    "[Verse 1]\nAnd it came to pass in those days,\nthat there went out a decree from Caesar Augustus,\nthat all the world should be taxed.\n(And this taxing was first made when Cyrenius was governor of Syria.)\nAnd all went to be taxed, every one into his own city.\n\n[Chorus]\nAnd Joseph also went up from Galilee,\nout of the city of Nazareth,\ninto Judaea, unto the city of David, which is called Bethlehem;\n(because he was of the house and lineage of David:)\nTo be taxed with Mary his espoused wife, being great with child.\n\n[Verse 2]\nBut thou, Bethlehem Ephratah,\nthough thou be little among the thousands of Judah,\nyet out of thee shall he come forth unto me\nthat is to be ruler in Israel;\nwhose goings forth have been from of old, from everlasting.\n\n[Bridge]\nTherefore will he give them up,\nuntil the time that she which travaileth hath brought forth:\nthen the remnant of his brethren shall return\nunto the children of Israel.\nAnd he shall stand and feed in the strength of the LORD,\nin the majesty of the name of the LORD his God;\n\n[Chorus]\nAnd Joseph also went up from Galilee,\nout of the city of Nazareth,\ninto Judaea, unto the city of David, which is called Bethlehem;\n(because he was of the house and lineage of David:)\nTo be taxed with Mary his espoused wife, being great with child.\n\n[Outro]\nAnd they shall abide:\nfor now shall he be great unto the ends of the earth.\nAnd this man shall be the peace.\nThe peace, the peace.",
+    "[Verse 1]\nAnd in the sixth month the angel Gabriel was sent from God\nunto a city of Galilee, named Nazareth,\nTo a virgin espoused to a man whose name was Joseph,\nof the house of David; and the virgin's name was Mary.\nAnd the angel came in unto her, and said,\nHail, thou that art highly favoured, the Lord is with thee:\nblessed art thou among women.\n\n[Chorus]\nAnd when she saw him, she was troubled at his saying,\nand cast in her mind what manner of salutation this should be.\nAnd the angel said unto her, Fear not, Mary:\nfor thou hast found favour with God.\nAnd, behold, thou shalt conceive in thy womb,\nand bring forth a son, and shalt call his name JESUS.\n\n[Verse 2]\nHe shall be great, and shall be called the Son of the Highest:\nand the Lord God shall give unto him the throne of his father David:\nAnd he shall reign over the house of Jacob for ever;\nand of his kingdom there shall be no end.\n\n[Bridge]\nThen said Mary unto the angel, How shall this be, seeing I know not a man?\nAnd the angel answered and said unto her, The Holy Ghost shall come upon thee,\nand the power of the Highest shall overshadow thee:\ntherefore also that holy thing which shall be born of thee\nshall be called the Son of God.\n\n[Chorus]\nAnd when she saw him, she was troubled at his saying,\nand cast in her mind what manner of salutation this should be.\nAnd the angel said unto her, Fear not, Mary:\nfor thou hast found favour with God.\nAnd, behold, thou shalt conceive in thy womb,\nand bring forth a son, and shalt call his name JESUS.\n\n[Outro]\nAnd Mary said, Behold the handmaid of the Lord;\nbe it unto me according to thy word.\nAnd the angel departed from her.\nBe it unto me, be it unto me.",
+    "[Verse]\nWe left the hillside in the night\nAnd followed hope by lantern light\nThrough narrow lanes we found the child\nHis mother watched, his father smiled\n[Chorus]\nCarry the wonder down the road\nTell of the mercy heaven showed\nThe stars above our sleeping sheep\nHold memories our hearts will keep\n[Outro]\nBack to the fields we go with praise\nA night remembered all our days",
+    "[Verse]\nAcross the plains we watched the skies\nA distant wonder met our eyes\nWe gathered gifts and left our land\nWith questions only faith could stand\n[Chorus]\nStar above the eastern road\nGuide our hearts beyond the known\nThrough the dust and through the night\nWe seek the king beneath your light\n[Bridge]\nNo court could tell us where to stay\nThe heavens called us on our way",
+    "[Verse]\nBefore the dawn we left the door\nThe roads we knew were ours no more\nA sleeping child against her breast\nWe sought a land where he could rest\n[Chorus]\nThrough the dark and desert sand\nHold us in your faithful hand\nThough our home is far behind\nShelter for this child we find\n[Bridge]\nAcross the border, far from fear\nThe promise travels with us here",
+    "[Verse]\nThe river bends behind us now\nThe land of exile fades from view\nA dream has called us home again\nThe road is opening anew\n[Chorus]\nOut of Egypt, called by name\nThrough the wilderness we came\nEvery step is held in grace\nAs we journey to our place\n[Bridge]\nThe child who fled now leads the way\nToward the promise, toward the day",
+    "[Verse]\nIn the hills of Galilee\nA family made their home\nAmong the humble village houses\nThe promised child would grow\n[Chorus]\nShalom, shalom, Natzeret\nQuiet days beneath the sun\nGrowing strong in grace and wisdom\nHidden years of God's own Son\n[Verse]\nHands at work and hearts in prayer\nOrdinary days of care"
+  ];
   var lyricsToggle=document.getElementById("lyricsToggle"),
       lyricsPanel=document.getElementById("lyricsPanel"),
       lyricsToggleTitle=document.getElementById("lyricsToggleTitle"),
       lyricsTitle=document.getElementById("lyricsTitle"),
-      lyricsRef=document.getElementById("lyricsRef");
+      lyricsMeta=document.getElementById("lyricsMeta"),
+      lyricsRef=document.getElementById("lyricsRef"),
+      lyricsBody=document.getElementById("lyricsBody");
   function updateLyrics(i){
     lyricsToggleTitle.textContent=TRACKS[i].n;
     lyricsTitle.textContent=TRACKS[i].n;
+    lyricsMeta.textContent="Side A \u00B7 "+String(i+1).padStart(2,"0")+" \u00B7 "+TRACKS[i].d;
     lyricsRef.textContent=SCRIPTURE[i];
+    lyricsBody.innerHTML="";
+    var section=null;
+    LYRICS[i].split("\n").forEach(function(raw){
+      var line=raw.trim();
+      if(!line) return;
+      var m=line.match(/^\[(.+)\]$/);
+      if(m){
+        section=document.createElement("div");
+        section.className="lyric-section";
+        var h=document.createElement("h4");
+        h.textContent=m[1];
+        section.appendChild(h);
+        lyricsBody.appendChild(section);
+        return;
+      }
+      if(!section){
+        section=document.createElement("div");
+        section.className="lyric-section";
+        lyricsBody.appendChild(section);
+      }
+      var p=document.createElement("p");
+      p.className="lyric-line";
+      p.textContent=line;
+      section.appendChild(p);
+    });
   }
   lyricsToggle.addEventListener("click",function(){
     var open=lyricsPanel.hidden;

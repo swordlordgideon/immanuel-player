@@ -1109,11 +1109,14 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 .shell-face .label{height:auto;flex:1;min-height:0}
 .face-back .label{transform:rotate(.14deg)}
 .label .cat,.label .meta-line{opacity:.84}
-.label-top .cat{margin-left:2.8cqw}
-.label-top .c60{margin-right:2.8cqw}
-.label h1,.back-title{font-size:4.5cqw}
+.label-top{gap:1.2cqw}
+.label-top .cat{margin-left:1.6cqw}
+.label-top .c60{margin-right:1.6cqw}
+/* sized to stay inside the label even where Windows renders the
+   display face wider — the final H must never cross the edge */
+.label h1,.back-title{font-size:4.05cqw;letter-spacing:0;min-width:0}
 .label h1,.back-title{opacity:.96}
-.back-title{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.015em;font-size:4.9cqw;
+.back-title{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:0;font-size:4.05cqw;
   line-height:1;text-align:center;color:var(--teal);border-bottom:.42cqw solid var(--teal);
   padding-bottom:.7cqw;white-space:nowrap;text-shadow:.22cqw .22cqw 0 rgba(232,90,23,.34)}
 .now-playing{font-size:2.75cqw;font-weight:600;letter-spacing:.06em;color:var(--orange-deep);
@@ -1123,7 +1126,12 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
 .cassette .orange-stripe{background-color:var(--orange)}
 .cassette.side-b .orange-stripe:not(.stripe-b){background-color:var(--orange)}
 .cassette .orange-stripe.stripe-b{background-color:var(--teal-mid)}
-@media(max-width:560px){.back-title{font-size:15.5px}.now-playing{font-size:12.5px}}
+@media(max-width:560px){
+  .label-top{gap:.8cqw}
+  .label-top .cat{margin-left:0;font-size:7px}
+  .label-top .c60{margin-right:0;font-size:7.5px}
+  .label h1,.back-title{font-size:3.55cqw}
+  .now-playing{font-size:12.5px}}
 /* ridged tape-access foot along the shell bottom */
 .shell-foot{flex:none;height:2.7cqw;margin-top:1.25cqw;position:relative;
   clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);
@@ -1559,6 +1567,158 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   .sd-kicker{padding-right:86px;font-size:10px;letter-spacing:.11em}
   .sd-close{top:10px;right:10px;font-size:20px;padding:8px 13px 10px}
 }
+/* ---- little cross, top + bottom: meet Jesus ---- */
+.cross-row{display:flex;align-items:center;justify-content:center;gap:16px;position:relative;z-index:2}
+.cross-row::before,.cross-row::after{content:"";flex:1;max-width:230px;
+  border-top:2px dashed rgba(12,74,84,.38)}
+.cross-row.top{margin:-8px 0 20px}
+.cross-row.bottom{margin:24px 0 2px}
+.cross-btn{appearance:none;cursor:pointer;position:relative;flex:none;
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  font-family:"Caveat",cursive;font-weight:700;font-size:22px;line-height:1;
+  color:var(--teal-deep);padding:9px 19px 10px 15px;transform:rotate(-1deg);
+  background-color:#fdf6e3;background-image:var(--grain),var(--fiber);
+  border:2px solid rgba(12,74,84,.55);border-radius:var(--wobble-sm);
+  box-shadow:0 10px 20px rgba(94,64,28,.20),0 2px 5px rgba(94,64,28,.12),
+    inset 0 1px 0 rgba(255,252,240,.85);
+  transition:transform .15s ease,box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent}
+.cross-btn::before{content:"";position:absolute;top:-9px;left:50%;width:52px;height:15px;z-index:2;
+  transform:translateX(-50%) rotate(-2.5deg);background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.28));pointer-events:none}
+.cross-btn .cross{font-family:"EB Garamond",Georgia,serif;font-weight:600;font-size:23px;
+  line-height:1;color:var(--orange-deep);text-shadow:1.5px 1.5px 0 rgba(12,74,84,.22)}
+.cross-btn:hover{transform:rotate(0) translateY(-2px);
+  box-shadow:0 14px 26px rgba(94,64,28,.24),0 3px 7px rgba(94,64,28,.14),
+    inset 0 1px 0 rgba(255,252,240,.85)}
+.cross-btn:active{transform:rotate(.5deg) translateY(1px)}
+.cross-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cross-btn{transition:none}}
+
+/* ---- meet Jesus pop-up: a quiet invitation on taped paper ---- */
+.faith-dialog{width:min(700px,calc(100vw - 26px))}
+.faith-card{transform:rotate(.3deg)}
+.faith-dialog[open] .faith-card{animation:faith-pop .24s ease-out}
+@keyframes faith-pop{from{opacity:0;transform:rotate(1.2deg) translateY(14px) scale(.985)}
+  to{opacity:1;transform:rotate(.3deg) translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.faith-dialog[open] .faith-card{animation:none}}
+.faith-title{font-family:"Caveat",cursive;font-weight:700;font-size:42px;line-height:1.02;
+  color:var(--teal-deep);margin-top:8px;padding-right:86px;transform:rotate(-.6deg);
+  transform-origin:left center;text-shadow:2px 2px 0 rgba(232,90,23,.28)}
+.faith-title .cross{color:var(--orange-deep);font-family:"EB Garamond",Georgia,serif;
+  font-size:34px;vertical-align:-2px}
+.faith-intro{font-family:"EB Garamond",Georgia,serif;font-size:19.5px;line-height:1.62;
+  color:#0a3741;margin-top:6px;text-wrap:pretty}
+.faith-intro b{color:var(--orange-deep)}
+.faith-step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;margin-top:26px}
+.faith-num{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;color:var(--cream);
+  background-color:var(--orange);background-image:var(--grain-pale),var(--dots-cream);
+  background-size:auto,9px 9px;border:2px solid #93360a;
+  border-radius:48% 52% 51% 49%/52% 48% 52% 48%;transform:rotate(-5deg);
+  box-shadow:2.5px 3.5px 0 rgba(12,74,84,.22);text-shadow:1px 1px 0 rgba(7,51,60,.4)}
+.faith-step:nth-of-type(even) .faith-num{transform:rotate(4deg)}
+.faith-step h4{font-family:"Archivo",sans-serif;font-weight:800;font-size:15.5px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--teal-deep);padding-top:6px;
+  text-shadow:1.5px 1.5px 0 rgba(232,90,23,.30)}
+.faith-step p{font-size:13.5px;line-height:1.72;margin-top:7px;max-width:58ch}
+.faith-step p b{color:var(--orange-deep)}
+.faith-verse{margin-top:11px;padding:13px 17px 11px;transform:rotate(-.3deg);
+  background-color:rgba(20,97,110,.10);
+  background-image:var(--grain),var(--dots-teal);background-size:auto,11px 11px;
+  border:2px solid rgba(12,74,84,.42);border-radius:var(--wobble-sm);
+  box-shadow:3px 4px 0 rgba(12,74,84,.13)}
+.faith-verse blockquote{font-family:"EB Garamond",Georgia,serif;font-size:19px;
+  line-height:1.58;color:#0a3741;text-wrap:pretty}
+.faith-verse cite{display:block;margin-top:7px;font-family:"IBM Plex Mono",monospace;
+  font-style:normal;font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--orange-deep)}
+.faith-prayer-head{margin-top:32px;display:flex;align-items:center;gap:12px}
+.faith-prayer-head h4{font-family:"Caveat",cursive;font-weight:700;font-size:31px;line-height:1;
+  color:var(--teal-deep);transform:rotate(-.7deg)}
+.faith-prayer-head::after{content:"";flex:1;border-top:2px dashed rgba(232,90,23,.5)}
+.faith-prayer-note{font-size:13.5px;line-height:1.72;margin-top:10px;max-width:58ch}
+.faith-prayer{position:relative;margin-top:14px;padding:20px 22px 17px;transform:rotate(-.35deg);
+  background-color:#fdf6e3;
+  background-image:var(--grain),var(--fiber),
+    repeating-linear-gradient(transparent 0 30px,rgba(20,97,110,.14) 30px 31px),
+    radial-gradient(52% 62% at 96% 6%,rgba(232,90,23,.13),transparent 68%);
+  border:2px dashed rgba(12,74,84,.55);border-radius:var(--wobble-sm);
+  box-shadow:0 12px 24px rgba(94,64,28,.20),0 2px 6px rgba(94,64,28,.12)}
+.faith-prayer::before{content:"";position:absolute;top:-11px;left:44px;width:84px;height:20px;z-index:2;
+  transform:rotate(-3deg);background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.30));pointer-events:none}
+.faith-prayer p{font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.62;
+  color:#0a3741;text-wrap:pretty}
+.faith-prayer p+p{margin-top:10px}
+.accept-btn{appearance:none;cursor:pointer;display:block;width:100%;margin-top:22px;
+  font-family:"Caveat",cursive;font-weight:700;font-size:29px;line-height:1.05;
+  color:#93360a;min-height:60px;padding:13px 20px 15px;transform:rotate(-.6deg);
+  border:0;border-radius:0;-webkit-tap-highlight-color:transparent;
+  background:repeating-linear-gradient(97deg,rgba(247,239,219,.28) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(115deg,rgba(232,90,23,.18) 0 2px,transparent 2px 7px),
+    linear-gradient(rgba(240,178,96,.58),rgba(236,166,84,.52));
+  clip-path:polygon(1.2% 12%,0 38%,.9% 64%,0 88%,1.6% 100%,98.4% 98%,100% 82%,99.1% 54%,100% 28%,98.8% 6%,96% 0,4% 2%);
+  filter:drop-shadow(0 5px 6px rgba(94,64,28,.30));
+  transition:transform .15s ease,filter .15s ease}
+.accept-btn .cross{font-family:"EB Garamond",Georgia,serif;font-size:25px;vertical-align:-1px}
+.accept-btn:hover{transform:rotate(0) translateY(-2px);filter:drop-shadow(0 9px 9px rgba(94,64,28,.32)) brightness(1.03)}
+.accept-btn:active{transform:rotate(.4deg) translateY(1px)}
+.accept-btn[disabled]{cursor:default;opacity:.92}
+.accept-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+.faith-no-pressure{margin-top:13px;text-align:center;font-size:12.5px;line-height:1.7;opacity:.88}
+.faith-already{display:block;margin:8px auto 0;appearance:none;background:none;border:0;cursor:pointer;
+  font-family:"Caveat",cursive;font-weight:700;font-size:21px;line-height:1.1;color:var(--teal-mid);
+  text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px;
+  min-height:44px;padding:8px 12px;transform:rotate(-.5deg)}
+.faith-already:hover{color:var(--orange-deep)}
+.faith-already:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.accept-btn{transition:none}}
+.faith-next{margin-top:34px;padding-top:26px;border-top:2.5px dashed rgba(12,74,84,.45)}
+.faith-next[hidden]{display:none}
+.faith-welcome{font-family:"Caveat",cursive;font-weight:700;font-size:38px;line-height:1.05;
+  color:var(--teal-deep);transform:rotate(-.7deg);transform-origin:left center;
+  text-shadow:2px 2px 0 rgba(232,90,23,.28)}
+.faith-welcome .star{color:var(--orange-deep);font-size:27px}
+.faith-welcome:focus{outline:none}
+.faith-next-intro{font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.6;
+  color:#0a3741;margin-top:8px;text-wrap:pretty}
+.faith-names{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.faith-names label{display:block;font-size:11px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--teal-mid);line-height:1.55}
+.faith-names input{display:block;width:100%;margin-top:7px;min-height:50px;
+  font-family:"Caveat",cursive;font-weight:700;font-size:23px;color:var(--teal-deep);
+  background-color:#fdf6e3;background-image:var(--grain),var(--fiber);
+  border:2px solid rgba(12,74,84,.55);border-radius:var(--wobble-sm);
+  padding:8px 14px 10px;box-shadow:inset 0 2px 5px rgba(94,64,28,.14)}
+.faith-names input::placeholder{color:rgba(12,74,84,.42)}
+.faith-names input:focus{outline:2.5px dashed var(--orange-deep);outline-offset:2px}
+.faith-tell{margin-top:12px;font-family:"Caveat",cursive;font-weight:700;font-size:23px;
+  line-height:1.25;color:var(--orange-deep);transform:rotate(-.4deg);transform-origin:left center}
+.faith-share{margin-top:20px}
+.faith-share .lbl{font-family:"Caveat",cursive;font-weight:700;font-size:22px;
+  letter-spacing:0;text-transform:none;opacity:1;color:var(--teal-deep)}
+.faith-share button.share-btn{appearance:none}
+.faith-share-status{margin-top:12px;font-size:12.5px;letter-spacing:.05em;
+  text-transform:uppercase;min-height:18px}
+.faith-share-status b{color:var(--orange-deep)}
+@media(max-width:560px){
+  .faith-dialog{width:calc(100vw - 20px)}
+  .faith-title{font-size:36px;padding-right:64px}
+  .faith-title .cross{font-size:29px}
+  .faith-intro{font-size:18.5px}
+  .faith-step{grid-template-columns:34px minmax(0,1fr);gap:11px}
+  .faith-num{width:31px;height:31px;font-size:15px}
+  .faith-verse{padding:11px 14px 10px}
+  .faith-verse blockquote{font-size:18px}
+  .faith-prayer{padding:17px 16px 14px}
+  .faith-prayer p{font-size:19px}
+  .accept-btn{font-size:26px;min-height:58px}
+  .faith-welcome{font-size:33px}
+  .faith-names{grid-template-columns:1fr}
+  .cross-row{gap:12px}
+  .cross-btn{font-size:21px;padding:9px 16px 10px 13px}
+}
 </style>
 </head>
 <body>
@@ -1568,6 +1728,10 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1"/>
 </filter></defs></svg>
 <div class="sheet">
+
+  <div class="cross-row top">
+    <button class="cross-btn" type="button" data-open-faith aria-haspopup="dialog" aria-controls="faithDialog" aria-label="Meet Jesus — open a quiet invitation to accept Jesus as Lord and Saviour"><span class="cross" aria-hidden="true">✝</span>Meet Jesus</button>
+  </div>
 
   <header class="spec-head">
     <div class="block dl-card" id="downloadAlbum">
@@ -1796,6 +1960,135 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     </div>
   </dialog>
 
+  <dialog class="scripture-dialog faith-dialog" id="faithDialog" aria-labelledby="faithTitle">
+    <div class="sd-card faith-card">
+      <button class="sd-close" id="faithClose" type="button" aria-label="Close — meet Jesus">close ×</button>
+      <p class="sd-kicker"><span class="sq" aria-hidden="true"></span>A quiet invitation · no pressure</p>
+      <h3 class="faith-title" id="faithTitle"><span class="cross" aria-hidden="true">✝</span> Meet Jesus</h3>
+      <div class="sd-body" id="faithBody">
+        <p class="faith-intro">This album tells the story of <b>Immanuel — God with us</b>. The baby in the manger grew up, died on the cross for our sins, and rose again — and He invites you to know Him, not just know about Him. Take your time, read slowly, and close this anytime. Here is the way, in His own words:</p>
+
+        <div class="faith-step">
+          <span class="faith-num" aria-hidden="true">1</span>
+          <div>
+            <h4>God loves you</h4>
+            <p>Before you did anything to earn it, God gave His Son for you. Whoever believes in Him — that can be you, today — has everlasting life.</p>
+            <div class="faith-verse">
+              <blockquote>“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”</blockquote>
+              <cite>John 3:16 · King James Version</cite>
+            </div>
+          </div>
+        </div>
+
+        <div class="faith-step">
+          <span class="faith-num" aria-hidden="true">2</span>
+          <div>
+            <h4>Believe in your heart, say it with your mouth</h4>
+            <p>Jesus is Lord, and God raised Him from the dead. Receiving Him is as close as believing that in your heart and confessing Him out loud.</p>
+            <div class="faith-verse">
+              <blockquote>“That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved. For with the heart man believeth unto righteousness; and with the mouth confession is made unto salvation.”</blockquote>
+              <cite>Romans 10:9–10 · King James Version</cite>
+            </div>
+          </div>
+        </div>
+
+        <div class="faith-step">
+          <span class="faith-num" aria-hidden="true">3</span>
+          <div>
+            <h4>He forgives and cleanses</h4>
+            <p>None of us comes clean — we come honest. Tell Him your sins, turn from them, and He promises to forgive every one and make you clean.</p>
+            <div class="faith-verse">
+              <blockquote>“If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.”</blockquote>
+              <cite>1 John 1:9 · King James Version</cite>
+            </div>
+          </div>
+        </div>
+
+        <div class="faith-step">
+          <span class="faith-num" aria-hidden="true">4</span>
+          <div>
+            <h4>He welcomes you into God’s family</h4>
+            <p>To receive Jesus is to be born into God’s own family — His child, loved and kept, starting now and forever.</p>
+            <div class="faith-verse">
+              <blockquote>“But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:”</blockquote>
+              <cite>John 1:12 · King James Version</cite>
+            </div>
+          </div>
+        </div>
+
+        <div class="faith-prayer-head"><h4>A prayer you can pray</h4></div>
+        <p class="faith-prayer-note">Pray in your own words, or borrow these — out loud if you can. God hears your heart, not magic words; He is listening for <b>you</b>.</p>
+        <div class="faith-prayer">
+          <p>“Lord Jesus, I believe You are God’s Son. You died on the cross for my sins, and God raised You from the dead.</p>
+          <p>I turn away from my sin — please forgive me and make me clean. I receive You now as my Lord and my Saviour.</p>
+          <p>Come into my life, lead me, and teach me to follow You every day. Thank You for loving me. Amen.”</p>
+        </div>
+
+        <button class="accept-btn" id="acceptBtn" type="button" aria-expanded="false" aria-controls="faithNext"><span class="cross" aria-hidden="true">✝</span> I accept Jesus as my Saviour</button>
+        <p class="faith-no-pressure">Prayed it and meant it? Tap the button above — then we’ll walk through your first steps together. Not ready? That’s alright. He’ll still be here, and so will this little cross.</p>
+        <button class="faith-already" id="faithAlready" type="button" aria-expanded="false" aria-controls="faithNext">I already follow Jesus — show me how to pass it on</button>
+
+        <div class="faith-next" id="faithNext" hidden>
+          <h4 class="faith-welcome" id="faithWelcome" tabindex="-1">Welcome to the family <span class="star" aria-hidden="true">✦</span></h4>
+          <p class="faith-next-intro" id="faithNextIntro">Heaven is rejoicing over you. You don’t walk this road alone — here are your first steps:</p>
+
+          <div class="faith-step">
+            <span class="faith-num" aria-hidden="true">1</span>
+            <div>
+              <h4>Talk with Him, and read His words</h4>
+              <p>Thank Jesus out loud. Talk to Him every day, just like a friend who is always near. Start reading the Bible in the <b>Gospel of John</b> or <b>Mark</b> — a little each day — and ask Him to teach you as you read.</p>
+            </div>
+          </div>
+
+          <div class="faith-step">
+            <span class="faith-num" aria-hidden="true">2</span>
+            <div>
+              <h4>Connect with other Christians</h4>
+              <p>Find a <b>local church</b> near you and go this week. Tell the pastor or a Christian friend what happened today, ask about <b>baptism</b>, and let them pray with you and help you grow. You were made for family, not for walking alone.</p>
+              <div class="faith-verse">
+                <blockquote>“Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another: and so much the more, as ye see the day approaching.”</blockquote>
+                <cite>Hebrews 10:25 · King James Version</cite>
+              </div>
+            </div>
+          </div>
+
+          <div class="faith-step">
+            <span class="faith-num" aria-hidden="true">3</span>
+            <div>
+              <h4>Tell two people</h4>
+              <p>Tell <b>one Christian</b> — so they can celebrate with you, pray for you, and walk beside you. And tell <b>one friend who doesn’t know Jesus yet</b> — your story might be the invitation they’ve been waiting for.</p>
+              <div class="faith-verse">
+                <blockquote>“…Go home to thy friends, and tell them how great things the Lord hath done for thee, and hath had compassion on thee.”</blockquote>
+                <cite>Mark 5:19 · King James Version</cite>
+              </div>
+              <div class="faith-names">
+                <label>One Christian I’ll tell
+                  <input id="faithNameChristian" type="text" autocomplete="off" placeholder="their name">
+                </label>
+                <label>One friend who doesn’t know Jesus yet
+                  <input id="faithNameFriend" type="text" autocomplete="off" placeholder="their name">
+                </label>
+              </div>
+              <p class="faith-tell" id="faithTell" aria-live="polite">Who will you share it with? Think of two names — then tell them today.</p>
+            </div>
+          </div>
+
+          <div class="share-row faith-share" aria-label="Share that you have received Jesus">
+            <span class="lbl">Share it:</span>
+            <button class="share-btn" id="faithShareBtn" type="button">Share…</button>
+            <a class="share-btn" id="faithShareWa" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="share-btn" id="faithShareFb" target="_blank" rel="noopener">Facebook</a>
+            <a class="share-btn" id="faithShareX" target="_blank" rel="noopener">X</a>
+            <a class="share-btn" id="faithShareMail">Email</a>
+            <button class="share-btn" id="faithCopyBtn" type="button">Copy message</button>
+          </div>
+          <p class="faith-share-status" id="faithShareStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="sd-foot"><span>King James Version · public domain</span><span><span class="star" aria-hidden="true">✦</span> Immanuel — God with us</span></p>
+    </div>
+  </dialog>
+
   <section class="tearoff" aria-label="Download and share the album">
     <div class="tearoff-head">
       <span class="sq"></span><h2>Take the tape home</h2>
@@ -1926,6 +2219,10 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     <span>Hand-cut paper / No gloss / Cream stock</span>
     <span>Sides A + B — Play loud — Rewind always<span class="sq"></span></span>
   </footer>
+
+  <div class="cross-row bottom">
+    <button class="cross-btn" type="button" data-open-faith aria-haspopup="dialog" aria-controls="faithDialog" aria-label="Meet Jesus — open a quiet invitation to accept Jesus as Lord and Saviour"><span class="cross" aria-hidden="true">✝</span>Meet Jesus</button>
+  </div>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
@@ -3206,6 +3503,102 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
         });
     } else { copyShareLink(); }
   });
+
+  /* ---------- meet Jesus: the little cross, top + bottom ----------
+     A quiet invitation: the gospel in KJV scripture, a prayer to
+     pray, then first steps — connect with other Christians and
+     tell one Christian and one friend who doesn't know Him yet.
+     Nothing is stored or sent; the two names stay on this page. */
+  (function(){
+    var dialog=document.getElementById("faithDialog");
+    if(!dialog) return;
+    var closeBtn=document.getElementById("faithClose"),
+        body=document.getElementById("faithBody"),
+        acceptBtn=document.getElementById("acceptBtn"),
+        alreadyBtn=document.getElementById("faithAlready"),
+        next=document.getElementById("faithNext"),
+        welcome=document.getElementById("faithWelcome"),
+        nextIntro=document.getElementById("faithNextIntro"),
+        nameChristian=document.getElementById("faithNameChristian"),
+        nameFriend=document.getElementById("faithNameFriend"),
+        tell=document.getElementById("faithTell"),
+        shareStatus=document.getElementById("faithShareStatus");
+    var FAITH_TEXT="I have received Jesus as my Lord and Saviour \u271D " +
+      "He loves you too \u2014 come and meet Him. " +
+      "\u201CFor God so loved the world, that he gave his only begotten Son, " +
+      "that whosoever believeth in him should not perish, but have everlasting life.\u201D " +
+      "\u2014 John 3:16. Listen free:";
+    document.getElementById("faithShareWa").href="https://wa.me/?text="+enc(FAITH_TEXT+" "+SHARE_URL);
+    document.getElementById("faithShareFb").href="https://www.facebook.com/sharer/sharer.php?u="+enc(SHARE_URL)+"&quote="+enc(FAITH_TEXT);
+    document.getElementById("faithShareX").href="https://twitter.com/intent/tweet?text="+enc(FAITH_TEXT)+"&url="+enc(SHARE_URL);
+    document.getElementById("faithShareMail").href="mailto:?subject="+enc("I have received Jesus as my Lord and Saviour")+"&body="+enc(FAITH_TEXT+"\n\n"+SHARE_URL);
+    function openFaith(){
+      if(typeof dialog.showModal==="function"){
+        if(!dialog.open) dialog.showModal();
+      }else{
+        dialog.setAttribute("open","");
+      }
+      body.scrollTop=0;
+      closeBtn.focus();
+    }
+    var openers=document.querySelectorAll("[data-open-faith]");
+    for(var i=0;i<openers.length;i++) openers[i].addEventListener("click",openFaith);
+    closeBtn.addEventListener("click",function(){ dialog.close(); });
+    dialog.addEventListener("click",function(e){
+      if(e.target===dialog) dialog.close();
+    });
+    function revealNext(already){
+      if(already){
+        welcome.innerHTML="Pass it on <span class=\"star\" aria-hidden=\"true\">\u2726</span>";
+        nextIntro.textContent="Wonderful \u2014 then you already know the joy of it. " +
+          "Here is how to share that joy with someone else:";
+      }
+      next.hidden=false;
+      acceptBtn.setAttribute("aria-expanded","true");
+      alreadyBtn.setAttribute("aria-expanded","true");
+      welcome.focus({preventScroll:true});
+      if(welcome.scrollIntoView) welcome.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    acceptBtn.addEventListener("click",function(){
+      if(acceptBtn.disabled){ revealNext(false); return; }
+      acceptBtn.disabled=true;
+      acceptBtn.innerHTML="<span class=\"cross\" aria-hidden=\"true\">\u271D</span> Jesus is my Saviour \u2014 amen \u2726";
+      revealNext(false);
+    });
+    alreadyBtn.addEventListener("click",function(){ revealNext(true); });
+    function updateTell(){
+      var c=nameChristian.value.trim(), f=nameFriend.value.trim();
+      if(c&&f) tell.textContent="Tell "+c+" first, so they can pray with you \u2014 then tell "+f+". Today is a good day.";
+      else if(c) tell.textContent="Tell "+c+" \u2014 and think of one friend who doesn\u2019t know Jesus yet.";
+      else if(f) tell.textContent="Tell "+f+" \u2014 and one Christian who can walk beside you.";
+      else tell.textContent="Who will you share it with? Think of two names \u2014 then tell them today.";
+    }
+    nameChristian.addEventListener("input",updateTell);
+    nameFriend.addEventListener("input",updateTell);
+    function copyFaithMessage(){
+      var msg=FAITH_TEXT+" "+SHARE_URL;
+      function done(){ shareStatus.innerHTML="<b>Message copied</b> \u2014 paste it to your two people."; }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(msg).then(done).catch(function(){ shareStatus.textContent=msg; });
+      }else{
+        var ta=document.createElement("textarea"); ta.value=msg;
+        ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }
+        catch(e){ shareStatus.textContent=msg; }
+        ta.remove();
+      }
+    }
+    document.getElementById("faithCopyBtn").addEventListener("click",copyFaithMessage);
+    document.getElementById("faithShareBtn").addEventListener("click",function(){
+      if(navigator.share){
+        navigator.share({title:"I have received Jesus as my Lord and Saviour",text:FAITH_TEXT,url:SHARE_URL})
+          .catch(function(err){
+            if(!err||err.name!=="AbortError") copyFaithMessage();
+          });
+      }else{ copyFaithMessage(); }
+    });
+  })();
 
   /* ---------- donate: copy the Interac e-Transfer email ---------- */
   (function(){

@@ -1819,36 +1819,34 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   .cross-btn{font-size:21px;padding:9px 16px 10px 13px}
 }
 
-/* artwork plates open the full-size image in a new tab */
-a.plate,a.banner-plate{text-decoration:none;cursor:zoom-in}
-.plate.static{cursor:zoom-in}
+/* song plates play on tap; cover / poster / banner open full size */
+a.plate.static,a.banner-plate{text-decoration:none;cursor:zoom-in}
+.gallery .plate{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer}
 a.banner-plate{display:block;transition:transform .15s ease}
 .plate.static:hover{transform:rotate(0) translateY(-3px)}
 a.banner-plate:hover{transform:rotate(0) translateY(-3px)}
 a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .plate .cap .zoom{margin-left:auto;font-weight:600;color:var(--orange-deep);white-space:nowrap}
-/* tiny share / play symbols in the corners of each artwork plate */
+/* tiny share symbol in the corner of each song plate — the plate itself plays */
 .plate-wrap{position:relative;transition:transform .15s ease}
 .gallery .plate-wrap:nth-child(odd){transform:rotate(-.7deg)}
 .gallery .plate-wrap:nth-child(even){transform:rotate(.6deg)}
 .gallery .plate-wrap:hover{transform:rotate(0) translateY(-3px)}
 .gallery .plate,.gallery .plate:hover{transform:none}
-.plate-share,.plate-play{position:absolute;top:14px;z-index:4;width:32px;height:32px;
+.plate-share{position:absolute;top:14px;z-index:4;width:32px;height:32px;
   display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
   color:var(--teal-deep);background:rgba(253,246,227,.92);
   border:2px solid rgba(12,74,84,.55);border-radius:48% 52% 51% 49%/52% 48% 52% 48%;
   box-shadow:2px 3px 0 rgba(12,74,84,.20);-webkit-tap-highlight-color:transparent;
   transition:transform .15s ease,color .15s ease}
 .plate-share{right:14px}
-.plate-play{left:14px;font-size:13px;line-height:1;color:var(--orange-deep)}
 .plate-share svg{width:16px;height:16px;display:block}
 .plate-share .tick{display:none;font-size:16px;font-weight:700;line-height:1;color:#93360a}
 .plate-share.copied svg{display:none}
 .plate-share.copied .tick{display:block}
 .plate-share:hover{transform:rotate(-4deg) scale(1.08);color:#93360a}
-.plate-play:hover{transform:rotate(4deg) scale(1.08);color:#93360a}
-.plate-share:focus-visible,.plate-play:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.plate-wrap,.plate-share,.plate-play,a.banner-plate{transition:none}}
+.plate-share:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.plate-wrap,.plate-share,a.banner-plate{transition:none}}
 
 /* tap-to-play fallback when a scanned song link cannot autoplay */
 .tap-play{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;
@@ -2358,7 +2356,7 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   <section class="art-sec" aria-label="Track artwork gallery">
     <div class="art-head">
       <span class="sq"></span><h2>The Artwork — Eight Plates</h2>
-      <span class="sub">Tap a plate for full-size art · ▶ plays it</span>
+      <span class="sub">Tap a plate to play the song</span>
     </div>
     <div class="gallery" id="gallery"></div>
   </section>
@@ -2771,25 +2769,17 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     b.addEventListener("click",function(){ playTrack(i); });
     li.appendChild(b); listEl.appendChild(li); items.push(li);
 
-    var plate=document.createElement("a");
-    plate.className="plate";
-    plate.href="https://swordlordgideon.github.io/immanuel-player/"+t.art;
-    plate.target="_blank"; plate.rel="noopener";
-    plate.title="Open the full-size artwork";
-    plate.setAttribute("aria-label","Open the full-size artwork for "+t.n+" in a new tab");
+    var plate=document.createElement("button");
+    plate.className="plate"; plate.type="button";
+    plate.title="Play "+t.n;
+    plate.setAttribute("aria-label","Play "+t.n);
     plate.innerHTML=
       '<img alt="" loading="lazy" decoding="async">'+
       '<span class="cap"><span class="no">'+String(i+1).padStart(2,"0")+'</span>'+
       '<span class="ttl"></span><span class="now">\u25B6 On tape</span></span>';
     var pimg=plate.querySelector("img"); pimg.src=t.art; pimg.alt=t.alt;
     plate.querySelector(".ttl").textContent=t.n;
-    var playBtn=document.createElement("button");
-    playBtn.className="plate-play"; playBtn.type="button";
-    playBtn.setAttribute("aria-label","Play "+t.n);
-    playBtn.title="Play this song";
-    playBtn.innerHTML='<span aria-hidden="true">\u25B6</span>';
-    playBtn.addEventListener("click",function(ev){
-      ev.stopPropagation();
+    plate.addEventListener("click",function(){
       playTrack(i);
       document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"start"});
     });
@@ -2804,7 +2794,7 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       ev.stopPropagation();
       shareSong(i,shareBtn);
     });
-    wrap.appendChild(plate); wrap.appendChild(playBtn); wrap.appendChild(shareBtn);
+    wrap.appendChild(plate); wrap.appendChild(shareBtn);
     galleryEl.appendChild(wrap); plates.push(plate);
   });
 

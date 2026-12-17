@@ -1594,6 +1594,15 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 .cross-btn:active{transform:rotate(.5deg) translateY(1px)}
 .cross-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.cross-btn{transition:none}}
+/* shared tally, small and neat under the cross */
+.faith-tally{text-align:center;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--teal-mid);position:relative;z-index:2}
+.faith-tally .cross{color:var(--orange-deep);font-family:"EB Garamond",Georgia,serif;
+  font-size:14px;vertical-align:-1px}
+.faith-tally b{color:var(--orange-deep);font-weight:600}
+.faith-tally.top{margin:-12px 0 16px}
+.faith-tally.bottom{margin-top:9px}
+.faith-tally[hidden]{display:none}
 
 /* ---- meet Jesus pop-up: a quiet invitation on taped paper ---- */
 .faith-dialog{width:min(700px,calc(100vw - 26px))}
@@ -1702,7 +1711,86 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 .faith-share-status{margin-top:12px;font-size:12.5px;letter-spacing:.05em;
   text-transform:uppercase;min-height:18px}
 .faith-share-status b{color:var(--orange-deep)}
+/* ---- listen & pray along: one slim bar, ~64px, fully readable ---- */
+.faith-listen{position:relative;flex:none;margin-top:8px;padding:5px 10px 8px;transform:rotate(-.3deg);
+  background-color:rgba(20,97,110,.10);
+  background-image:var(--grain),var(--dots-teal);background-size:auto,11px 11px;
+  border:2px solid rgba(12,74,84,.48);border-radius:var(--wobble-sm);
+  box-shadow:2px 3px 0 rgba(12,74,84,.14);overflow:hidden}
+.faith-listen::before{content:"";position:absolute;top:-8px;left:30px;width:54px;height:14px;z-index:2;
+  transform:rotate(-3deg);background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.28));pointer-events:none}
+.faith-listen-head{display:flex;align-items:center;gap:7px;flex-wrap:nowrap;min-height:19px}
+.faith-listen .phones{width:18px;height:18px;flex:none;fill:none;stroke:var(--orange-deep);
+  stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-4deg)}
+.faith-listen-title{font-family:"Caveat",cursive;font-weight:700;font-size:19px;line-height:1;
+  color:var(--teal-deep);transform:rotate(-.6deg);white-space:nowrap;flex:none}
+.faith-listen-btns{display:flex;gap:6px;flex-wrap:nowrap;margin-top:4px}
+.listen-btn{appearance:none;cursor:pointer;flex:1 1 0;min-width:0;min-height:32px;padding:4px 6px 5px;
+  font-family:"Caveat",cursive;font-weight:700;font-size:18px;line-height:1;color:var(--teal-deep);
+  background-color:#fdf6e3;background-image:var(--grain),var(--fiber);
+  border:2px solid rgba(12,74,84,.55);border-radius:var(--wobble-sm);
+  box-shadow:2px 3px 0 rgba(12,74,84,.20);white-space:nowrap;
+  transition:transform .14s ease,box-shadow .14s ease,opacity .14s ease;
+  -webkit-tap-highlight-color:transparent}
+.listen-btn .sym{font-family:"IBM Plex Mono",monospace;font-size:11px;vertical-align:2px;margin-right:5px}
+.listen-btn.play{color:#93360a;transform:rotate(-.7deg);
+  background:repeating-linear-gradient(97deg,rgba(247,239,219,.28) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(115deg,rgba(232,90,23,.18) 0 2px,transparent 2px 7px),
+    linear-gradient(rgba(240,178,96,.58),rgba(236,166,84,.52));
+  border-color:rgba(147,54,10,.55)}
+.listen-btn.pause{transform:rotate(.5deg)}
+.listen-btn.stop{transform:rotate(-.4deg)}
+.listen-btn.mute{transform:rotate(.4deg)}
+.listen-btn.mute #faithMuteIcon{font-size:12px;margin-right:4px;vertical-align:1px}
+.listen-btn.mute[aria-pressed="true"]{opacity:.75;background-color:rgba(20,97,110,.18)}
+.listen-btn:hover:not([disabled]){transform:rotate(0) translateY(-2px);
+  box-shadow:4px 6px 0 rgba(12,74,84,.22)}
+.listen-btn:active:not([disabled]){transform:rotate(.4deg) translateY(1px);
+  box-shadow:1px 2px 0 rgba(12,74,84,.20)}
+.listen-btn[disabled]{opacity:.45;cursor:default;box-shadow:2px 3px 0 rgba(12,74,84,.12)}
+.listen-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+.faith-listen-status{margin-left:auto;min-width:0;font-size:11px;line-height:1.3;letter-spacing:.02em;
+  text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faith-listen-status b{color:var(--orange-deep)}
+.faith-listen-bar{position:absolute;left:0;right:0;bottom:0;height:3px;overflow:hidden;
+  background:rgba(12,74,84,.14)}
+.faith-listen-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background-color:var(--orange);background-image:var(--dots-cream);background-size:8px 8px;
+  transition:width .5s ease}
+@media(prefers-reduced-motion:reduce){
+  .listen-btn,.faith-listen-bar i{transition:none}
+}
+/* the part being read right now */
+.faith-intro,.faith-step,.faith-verse,.faith-prayer-head,.faith-prayer-note,.faith-prayer{
+  border-radius:var(--wobble-sm);transition:background-color .35s ease,box-shadow .35s ease}
+.faith-intro.reading-now,.faith-step.reading-now,.faith-prayer-note.reading-now{
+  background-color:rgba(240,178,96,.30);
+  box-shadow:0 0 0 7px rgba(240,178,96,.30)}
+.faith-verse.reading-now{background-color:rgba(240,178,96,.42);
+  box-shadow:3px 4px 0 rgba(12,74,84,.13),0 0 0 3px rgba(232,90,23,.55)}
+.faith-prayer-head.reading-now h4{color:var(--orange-deep)}
+.faith-prayer.reading-now{box-shadow:0 12px 24px rgba(94,64,28,.20),0 0 0 3px rgba(232,90,23,.55)}
+.prayer-line{border-radius:6px;padding:0 3px;margin:0 -3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-color .3s ease,box-shadow .3s ease}
+.prayer-line.reading-now{background-color:rgba(240,178,96,.72);
+  box-shadow:0 0 0 2px rgba(232,90,23,.45)}
+.accept-btn.reading-now{outline:3px dashed var(--orange-deep);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  .faith-intro,.faith-step,.faith-verse,.faith-prayer-head,.faith-prayer-note,
+  .faith-prayer,.prayer-line{transition:none}
+}
 @media(max-width:560px){
+  .faith-listen{padding:5px 8px 8px}
+  .faith-listen-head{gap:5px}
+  .faith-listen .phones{width:16px;height:16px}
+  .faith-listen-title{font-size:17.5px}
+  .faith-listen-status{font-size:10.5px}
+  .faith-listen-btns{gap:5px}
+  .listen-btn{font-size:17px;padding:4px 2px 5px;min-height:32px}
+  .listen-btn .sym{font-size:10px;margin-right:3px}
+  .listen-btn.mute #faithMuteIcon{font-size:11px;margin-right:2px}
   .faith-dialog{width:calc(100vw - 20px)}
   .faith-title{font-size:36px;padding-right:64px}
   .faith-title .cross{font-size:29px}
@@ -1732,6 +1820,7 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   <div class="cross-row top">
     <button class="cross-btn" type="button" data-open-faith aria-haspopup="dialog" aria-controls="faithDialog" aria-label="Meet Jesus — open a quiet invitation to accept Jesus as Lord and Saviour"><span class="cross" aria-hidden="true">✝</span>Meet Jesus</button>
   </div>
+  <p class="faith-tally top" data-faith-tally hidden></p>
 
   <header class="spec-head">
     <div class="block dl-card" id="downloadAlbum">
@@ -1965,6 +2054,20 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
       <button class="sd-close" id="faithClose" type="button" aria-label="Close — meet Jesus">close ×</button>
       <p class="sd-kicker"><span class="sq" aria-hidden="true"></span>A quiet invitation · no pressure</p>
       <h3 class="faith-title" id="faithTitle"><span class="cross" aria-hidden="true">✝</span> Meet Jesus</h3>
+      <div class="faith-listen" id="faithListen">
+        <div class="faith-listen-head">
+          <svg class="phones" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 27 C6 15,12 6.5,20 6.5 C28 6.5,34 15,33 27"/><path d="M6.5 24.5 L11 24 L11.5 33.5 L7 34 Z"/><path d="M33.5 24.5 L29 24 L28.5 33.5 L33 34 Z"/><path class="starfill" d="M20 15.5 L21.3 19 L25 19.2 L22.1 21.5 L23.1 25 L20 23 L16.9 25 L17.9 21.5 L15 19.2 L18.7 19 Z"/></svg>
+          <p class="faith-listen-title">Listen &amp; pray along</p>
+          <p class="faith-listen-status" id="faithListenStatus" role="status" aria-live="polite">repeat after me</p>
+        </div>
+        <div class="faith-listen-btns">
+          <button class="listen-btn play" id="faithPlayBtn" type="button" aria-label="Listen — read the whole invitation and prayer aloud"><span class="sym" aria-hidden="true">▶</span><span id="faithPlayLabel">Listen</span></button>
+          <button class="listen-btn pause" id="faithPauseBtn" type="button" disabled aria-label="Pause the reading"><span class="sym" aria-hidden="true">❚❚</span><span class="lbl" id="faithPauseLabel">Pause</span></button>
+          <button class="listen-btn stop" id="faithStopBtn" type="button" disabled aria-label="Stop the reading"><span class="sym" aria-hidden="true">■</span><span class="lbl">Stop</span></button>
+          <button class="listen-btn mute" id="faithMuteBtn" type="button" aria-pressed="false" aria-label="Mute the reading voice" title="Mute"><span id="faithMuteIcon" aria-hidden="true">🔊</span><span class="lbl" id="faithMuteLabel">Mute</span></button>
+        </div>
+        <div class="faith-listen-bar" aria-hidden="true"><i id="faithListenBar"></i></div>
+      </div>
       <div class="sd-body" id="faithBody">
         <p class="faith-intro">This album tells the story of <b>Immanuel — God with us</b>. The baby in the manger grew up, died on the cross for our sins, and rose again — and He invites you to know Him, not just know about Him. Take your time, read slowly, and close this anytime. Here is the way, in His own words:</p>
 
@@ -2018,10 +2121,10 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 
         <div class="faith-prayer-head"><h4>A prayer you can pray</h4></div>
         <p class="faith-prayer-note">Pray in your own words, or borrow these — out loud if you can. God hears your heart, not magic words; He is listening for <b>you</b>.</p>
-        <div class="faith-prayer">
-          <p>“Lord Jesus, I believe You are God’s Son. You died on the cross for my sins, and God raised You from the dead.</p>
-          <p>I turn away from my sin — please forgive me and make me clean. I receive You now as my Lord and my Saviour.</p>
-          <p>Come into my life, lead me, and teach me to follow You every day. Thank You for loving me. Amen.”</p>
+        <div class="faith-prayer" id="faithPrayer">
+          <p>“<span class="prayer-line">Lord Jesus, I believe You are God’s Son.</span> <span class="prayer-line">You died on the cross for my sins, and God raised You from the dead.</span></p>
+          <p><span class="prayer-line">I turn away from my sin — please forgive me and make me clean.</span> <span class="prayer-line">I receive You now as my Lord and my Saviour.</span></p>
+          <p><span class="prayer-line">Come into my life, lead me, and teach me to follow You every day.</span> <span class="prayer-line">Thank You for loving me.</span> <span class="prayer-line">Amen.”</span></p>
         </div>
 
         <button class="accept-btn" id="acceptBtn" type="button" aria-expanded="false" aria-controls="faithNext"><span class="cross" aria-hidden="true">✝</span> I accept Jesus as my Saviour</button>
@@ -2079,7 +2182,7 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
             <a class="share-btn" id="faithShareWa" target="_blank" rel="noopener">WhatsApp</a>
             <a class="share-btn" id="faithShareFb" target="_blank" rel="noopener">Facebook</a>
             <a class="share-btn" id="faithShareX" target="_blank" rel="noopener">X</a>
-            <a class="share-btn" id="faithShareMail">Email</a>
+            <a class="share-btn" id="faithShareMail" href="mailto:?subject=I%20have%20received%20Jesus%20as%20my%20Lord%20and%20Saviour&amp;body=I%20have%20received%20Jesus%20as%20my%20Lord%20and%20Saviour%20%E2%9C%9D%20He%20loves%20you%20too%20%E2%80%94%20come%20and%20meet%20Him.%20%E2%80%9CFor%20God%20so%20loved%20the%20world%2C%20that%20he%20gave%20his%20only%20begotten%20Son%2C%20that%20whosoever%20believeth%20in%20him%20should%20not%20perish%2C%20but%20have%20everlasting%20life.%E2%80%9D%20%E2%80%94%20John%203%3A16.%20Listen%20free%3A%0A%0Ahttps%3A%2F%2Fswordlordgideon.github.io%2Fimmanuel-player%2F">Email</a>
             <button class="share-btn" id="faithCopyBtn" type="button">Copy message</button>
           </div>
           <p class="faith-share-status" id="faithShareStatus" role="status" aria-live="polite"></p>
@@ -2104,7 +2207,7 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
       <a class="share-btn" id="shareFb" target="_blank" rel="noopener">Facebook</a>
       <a class="share-btn" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
       <a class="share-btn" id="shareTg" target="_blank" rel="noopener">Telegram</a>
-      <a class="share-btn" id="shareMail">Email</a>
+      <a class="share-btn" id="shareMail" href="mailto:?subject=IMMANUEL%20%E2%80%94%20CHANOKH&amp;body=IMMANUEL%20%E2%80%94%20CHANOKH.%20A%20cassette-player%20listening%20room%20for%20the%20Christmas%20story%20in%20song.%20Rooted%20in%20Scripture.%20Made%20for%20the%20road.%0A%0Ahttps%3A%2F%2Fswordlordgideon.github.io%2Fimmanuel-player%2F">Email</a>
     </div>
     <details class="advanced" id="advancedDownloads">
       <summary>Advanced downloads — individual songs</summary>
@@ -2223,6 +2326,7 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   <div class="cross-row bottom">
     <button class="cross-btn" type="button" data-open-faith aria-haspopup="dialog" aria-controls="faithDialog" aria-label="Meet Jesus — open a quiet invitation to accept Jesus as Lord and Saviour"><span class="cross" aria-hidden="true">✝</span>Meet Jesus</button>
   </div>
+  <p class="faith-tally bottom" data-faith-tally hidden></p>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
@@ -3483,7 +3587,37 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   document.getElementById("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+enc(SHARE_URL)+"&quote="+enc(SHARE_TEXT);
   document.getElementById("shareWa").href="https://wa.me/?text="+enc(SHARE_TEXT+" "+SHARE_URL);
   document.getElementById("shareTg").href="https://t.me/share/url?url="+enc(SHARE_URL)+"&text="+enc(SHARE_TEXT);
-  document.getElementById("shareMail").href="mailto:?subject="+enc("IMMANUEL — CHANOKH")+"&body="+enc(SHARE_TEXT+"\n\n"+SHARE_URL);
+  /* Email share: encoded mailto, plus the message copied as a
+     fallback for browsers/iframes where no mail app opens. */
+  function copyTextFallback(text,done,fail){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(); });
+    }else{ legacyCopy(); }
+    function legacyCopy(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ ok=document.execCommand("copy"); }catch(e){}
+      ta.remove();
+      if(ok) done(); else fail();
+    }
+  }
+  function wireEmailShare(el,subject,bodyText,statusEl,onShared){
+    if(!el) return;
+    el.href="mailto:?subject="+enc(subject)+"&body="+enc(bodyText);
+    el.addEventListener("click",function(){
+      copyTextFallback(subject+"\n\n"+bodyText,function(){
+        if(statusEl) statusEl.innerHTML=
+          "<b>Email opening</b> — message also copied, paste it if no mail app opens.";
+        if(onShared) onShared();
+      },function(){
+        if(statusEl) statusEl.textContent=bodyText;
+      });
+    });
+  }
+  wireEmailShare(document.getElementById("shareMail"),
+    "IMMANUEL — CHANOKH",SHARE_TEXT+"\n\n"+SHARE_URL,dlStatus,null);
   function copyShareLink(){
     function done(){ dlStatus.innerHTML="<b>Link copied</b> — pass it on."; }
     if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -3531,7 +3665,327 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     document.getElementById("faithShareWa").href="https://wa.me/?text="+enc(FAITH_TEXT+" "+SHARE_URL);
     document.getElementById("faithShareFb").href="https://www.facebook.com/sharer/sharer.php?u="+enc(SHARE_URL)+"&quote="+enc(FAITH_TEXT);
     document.getElementById("faithShareX").href="https://twitter.com/intent/tweet?text="+enc(FAITH_TEXT)+"&url="+enc(SHARE_URL);
-    document.getElementById("faithShareMail").href="mailto:?subject="+enc("I have received Jesus as my Lord and Saviour")+"&body="+enc(FAITH_TEXT+"\n\n"+SHARE_URL);
+    wireEmailShare(document.getElementById("faithShareMail"),
+      "I have received Jesus as my Lord and Saviour",
+      FAITH_TEXT+"\n\n"+SHARE_URL,shareStatus,
+      function(){ tallyHit("shared"); });
+
+    /* ---------- shared tally by the cross ----------
+       Abacus counters (namespace swordlordgideon.github.io):
+       accepted-jesus / shared-jesus. Shown small under each cross.
+       Each device counts once (localStorage guard); any failure
+       hides the tally silently. */
+    var tallyEls=document.querySelectorAll("[data-faith-tally]");
+    var tallyCounts={accepted:null,shared:null};
+    var tallyMem={};
+    function tallyRender(){
+      if(tallyCounts.accepted===null||tallyCounts.shared===null) return;
+      var a=tallyCounts.accepted, s=tallyCounts.shared;
+      var html="<span class=\"cross\" aria-hidden=\"true\">✝</span> <b>"+a+"</b> "+
+        (a===1?"has":"have")+" accepted Jesus · <b>"+s+"</b> "+
+        (s===1?"has":"have")+" shared Him";
+      for(var i=0;i<tallyEls.length;i++){
+        tallyEls[i].innerHTML=html;
+        tallyEls[i].hidden=false;
+      }
+    }
+    function tallyFetch(action,which){
+      return fetch("https://abacus.jasoncameron.dev/"+action+
+                   "/swordlordgideon.github.io/"+
+                   (which==="accepted"?"accepted-jesus":"shared-jesus"))
+        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(d){
+          if(!d||typeof d.value!=="number") throw new Error("bad value");
+          return d.value;
+        });
+    }
+    function tallyLoad(){
+      if(!window.fetch) return;
+      tallyFetch("get","accepted").then(function(v){
+        tallyCounts.accepted=v; tallyRender();
+      }).catch(function(){});
+      tallyFetch("get","shared").then(function(v){
+        tallyCounts.shared=v; tallyRender();
+      }).catch(function(){});
+    }
+    function tallyHit(which){
+      var guard="immanuel-tally-"+which;
+      try{
+        if(window.localStorage&&localStorage.getItem(guard)) return;
+      }catch(e){}
+      if(tallyMem[which]) return;
+      tallyMem[which]=true;
+      if(!window.fetch) return;
+      tallyFetch("hit",which).then(function(v){
+        tallyCounts[which]=v;
+        try{ if(window.localStorage) localStorage.setItem(guard,"1"); }catch(e){}
+        tallyRender();
+        if(tallyCounts.accepted===null||tallyCounts.shared===null) tallyLoad();
+      }).catch(function(){ tallyMem[which]=false; });
+    }
+    tallyLoad();
+
+    /* ---------- listen & pray along ----------
+       Reads the whole walk-through and the prayer aloud, slowly
+       (rate 0.9), a sentence at a time with breathing pauses.
+       Each prayer line is read, then left lit through a longer
+       pause so you can repeat it after the voice, or read along.
+       The part being read lights up and scrolls into view. */
+    var playBtn=document.getElementById("faithPlayBtn"),
+        playLabel=document.getElementById("faithPlayLabel"),
+        pauseBtn=document.getElementById("faithPauseBtn"),
+        pauseLabel=document.getElementById("faithPauseLabel"),
+        stopBtn=document.getElementById("faithStopBtn"),
+        muteBtn=document.getElementById("faithMuteBtn"),
+        muteIcon=document.getElementById("faithMuteIcon"),
+        muteLabel=document.getElementById("faithMuteLabel"),
+        listenStatus=document.getElementById("faithListenStatus"),
+        listenBar=document.getElementById("faithListenBar");
+    var synth=("speechSynthesis" in window)?window.speechSynthesis:null;
+    var ttsOK=!!(synth&&window.SpeechSynthesisUtterance);
+    var readState="idle"; /* idle | playing | paused */
+    var muted=false, resumeOnUnmute=false;
+    var segments=[], segIdx=0, readGen=0, gapTimer=null,
+        gapEndsAt=0, gapLeft=0, inGap=false, gapAdvance=true, litEl=null;
+    var reducedMotion=window.matchMedia&&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function cleanText(t){
+      return (t||"").replace(/\s+/g," ")
+        .replace(/[“”]/g,"").replace(/[‘’]/g,"'")
+        .replace(/—/g,", ").replace(/–/g," to ")
+        .replace(/\s+([,.!?;:])/g,"$1").trim();
+    }
+    function sentences(t){
+      var parts=cleanText(t).match(/[^.!?]+[.!?]+["']?|\S[^.!?]*$/g);
+      return parts?parts.map(function(s){return s.trim();}).filter(Boolean):[];
+    }
+    function buildSegments(){
+      var segs=[];
+      function add(text,el,pauseAfter,label){
+        if(text) segs.push({text:text,el:el,pause:pauseAfter||750,label:label||""});
+      }
+      function addSentences(text,el,pauseAfter,label){
+        sentences(text).forEach(function(s,i,all){
+          add(s,el,i===all.length-1?(pauseAfter||750):450,label);
+        });
+      }
+      var intro=body.querySelector(".faith-intro");
+      add("Meet Jesus. Listen, and read along with me. When we reach the prayer, I will say each line slowly, then pause, so you can repeat it after me.",
+          intro,900,"Listening…");
+      addSentences(intro.textContent,intro,900,"Listening…");
+      var cites=["John, chapter 3, verse 16.",
+                 "Romans, chapter 10, verses 9 and 10.",
+                 "First John, chapter 1, verse 9.",
+                 "John, chapter 1, verse 12."];
+      var nums=["One","Two","Three","Four"];
+      var steps=body.querySelectorAll(":scope > .faith-step");
+      for(var i=0;i<steps.length;i++){
+        var step=steps[i],
+            head=step.querySelector("h4"),
+            para=step.querySelector("p"),
+            verse=step.querySelector(".faith-verse"),
+            quote=verse?verse.querySelector("blockquote"):null;
+        var label="Listening · step "+(i+1)+" of "+steps.length;
+        add(nums[i]+". "+cleanText(head.textContent)+".",step,650,label);
+        addSentences(para.textContent,step,800,label);
+        if(quote){
+          add(cites[i]||"",verse,550,label);
+          addSentences(quote.textContent,verse,1050,label);
+        }
+      }
+      var pHead=body.querySelector(".faith-prayer-head"),
+          pNote=body.querySelector(".faith-prayer-note"),
+          prayer=document.getElementById("faithPrayer");
+      add("A prayer you can pray.",pHead,700,"Listening · the prayer");
+      addSentences(pNote.textContent,pNote,850,"Listening · the prayer");
+      add("Now, pray with me. I will say each line slowly, then pause. Repeat after me, out loud if you can, or read along in your heart.",
+          prayer,1200,"Pray with me…");
+      var lines=prayer.querySelectorAll(".prayer-line");
+      for(var j=0;j<lines.length;j++){
+        var lineText=cleanText(lines[j].textContent);
+        /* room to say the line back: longer lines, longer pause */
+        var repeatPause=Math.min(4600,Math.max(1900,lineText.length*52));
+        add(lineText,lines[j],repeatPause,
+            "Line "+(j+1)+" of "+lines.length+" · repeat it");
+      }
+      add("Amen. If you prayed that and meant it, tap the button below: I accept Jesus as my Saviour. Then we will walk through your first steps together.",
+          acceptBtn,0,"Amen ✦");
+      return segs;
+    }
+    function pickVoice(){
+      if(!ttsOK) return null;
+      var voices=synth.getVoices()||[];
+      if(!voices.length) return null;
+      var en=voices.filter(function(v){return /^en([-_]|$)/i.test(v.lang||"");});
+      var pool=en.length?en:voices;
+      var liked=["natural","aria","jenny","sonia","samantha","karen","moira",
+                 "fiona","google uk english female","microsoft zira","female"];
+      for(var k=0;k<liked.length;k++){
+        for(var i=0;i<pool.length;i++){
+          if(pool[i].name.toLowerCase().indexOf(liked[k])>-1) return pool[i];
+        }
+      }
+      for(var j=0;j<pool.length;j++){ if(pool[j].default) return pool[j]; }
+      return pool[0];
+    }
+    if(ttsOK&&synth.addEventListener) synth.addEventListener("voiceschanged",pickVoice);
+    function setLit(el){
+      if(litEl) litEl.classList.remove("reading-now");
+      litEl=el||null;
+      if(litEl){
+        litEl.classList.add("reading-now");
+        if(body.contains(litEl)&&litEl.scrollIntoView){
+          litEl.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
+        }
+      }
+    }
+    function setControls(){
+      var active=(readState!=="idle");
+      playBtn.disabled=!ttsOK;
+      playLabel.textContent=!ttsOK?"Listen":
+        (readState==="idle"&&segIdx===0)?"Listen":"Again";
+      pauseBtn.disabled=!active;
+      pauseLabel.textContent=(readState==="paused")?"Resume":"Pause";
+      pauseBtn.setAttribute("aria-label",
+        readState==="paused"?"Resume the reading":"Pause the reading");
+      stopBtn.disabled=!active;
+      listenBar.style.width=segments.length?
+        Math.round(100*Math.min(segIdx,segments.length)/segments.length)+"%":"0%";
+    }
+    function speakSegment(gen){
+      if(gen!==readGen||readState!=="playing") return;
+      if(segIdx>=segments.length){ finishReading(); return; }
+      var seg=segments[segIdx];
+      setLit(seg.el);
+      listenStatus.innerHTML="<b>"+seg.label+"</b>";
+      setControls();
+      var u=new SpeechSynthesisUtterance(seg.text);
+      u.rate=0.9; u.pitch=0.98; u.volume=1;
+      var voice=pickVoice();
+      if(voice){ u.voice=voice; u.lang=voice.lang; }
+      var done=false;
+      function next(){
+        if(done||gen!==readGen||readState!=="playing") return;
+        done=true;
+        inGap=true; gapAdvance=true; gapLeft=seg.pause;
+        scheduleGap(gen);
+      }
+      u.onend=next;
+      u.onerror=function(e){
+        if(e&&(e.error==="interrupted"||e.error==="canceled")) return;
+        next();
+      };
+      synth.speak(u);
+    }
+    function scheduleGap(gen){
+      clearTimeout(gapTimer);
+      gapEndsAt=Date.now()+gapLeft;
+      gapTimer=setTimeout(function(){
+        if(gen!==readGen||readState!=="playing") return;
+        inGap=false; if(gapAdvance) segIdx++;
+        speakSegment(gen);
+      },gapLeft);
+    }
+    function setMuted(m){
+      muted=m;
+      muteBtn.setAttribute("aria-pressed",m?"true":"false");
+      muteBtn.setAttribute("aria-label",m?"Unmute the reading voice":"Mute the reading voice");
+      muteBtn.title=m?"Unmute":"Mute";
+      muteIcon.textContent=m?"🔇":"🔊";
+      muteLabel.textContent=m?"Unmute":"Mute";
+    }
+    function startReading(){
+      if(!ttsOK) return;
+      if(muted) setMuted(false);
+      resumeOnUnmute=false;
+      readGen++; clearTimeout(gapTimer); inGap=false;
+      try{ synth.cancel(); }catch(e){}
+      /* quiet the tape while the invitation is read */
+      var tape=document.getElementById("audio"),
+          tapePause=document.getElementById("btnPause");
+      if(tape&&!tape.paused&&tapePause) tapePause.click();
+      segments=buildSegments(); segIdx=0; readState="playing";
+      setControls();
+      /* a breath after cancel() so the first words are not swallowed */
+      inGap=true; gapAdvance=false; gapLeft=90;
+      scheduleGap(readGen);
+    }
+    function holdReading(){
+      readState="paused";
+      if(inGap){
+        gapLeft=Math.max(0,gapEndsAt-Date.now());
+        clearTimeout(gapTimer);
+      }else{
+        try{ synth.pause(); }catch(e){}
+      }
+    }
+    function resumeReading(){
+      readState="playing";
+      if(inGap){ scheduleGap(readGen); }
+      else{ try{ synth.resume(); }catch(e){} }
+      var seg=segments[segIdx];
+      if(seg) listenStatus.innerHTML="<b>"+seg.label+"</b>";
+    }
+    function pauseReading(){
+      if(readState==="playing"){
+        resumeOnUnmute=false;
+        holdReading();
+        listenStatus.innerHTML="<b>Paused</b> — tap Resume";
+      }else if(readState==="paused"){
+        if(muted) setMuted(false);
+        resumeOnUnmute=false;
+        resumeReading();
+      }
+      setControls();
+    }
+    /* mute pauses the voice; unmuting picks it back up where it left off */
+    function toggleMute(){
+      if(!muted){
+        setMuted(true);
+        if(readState==="playing"){
+          resumeOnUnmute=true;
+          holdReading();
+          listenStatus.innerHTML="<b>Muted 🔇</b> — tap 🔊";
+          setControls();
+        }
+      }else{
+        setMuted(false);
+        if(resumeOnUnmute&&readState==="paused"){
+          resumeOnUnmute=false;
+          resumeReading();
+          setControls();
+        }
+      }
+    }
+    function stopReading(finished){
+      readGen++; clearTimeout(gapTimer); inGap=false; resumeOnUnmute=false;
+      if(ttsOK){ try{ synth.cancel(); }catch(e){} }
+      readState="idle"; setLit(null);
+      if(!finished){
+        segIdx=0;
+        listenStatus.innerHTML="Stopped — tap <b>Listen</b>";
+      }
+      setControls();
+    }
+    function finishReading(){
+      segIdx=segments.length;
+      stopReading(true);
+      segIdx=segments.length;
+      listenStatus.innerHTML="<b>Amen ✦</b> — tap below";
+      setControls();
+    }
+    if(!ttsOK){
+      playBtn.disabled=true; pauseBtn.disabled=true; stopBtn.disabled=true; muteBtn.disabled=true;
+      listenStatus.innerHTML="Listening isn't available here — please read along below.";
+      listenStatus.style.whiteSpace="normal";
+    }else{
+      playBtn.addEventListener("click",startReading);
+      pauseBtn.addEventListener("click",pauseReading);
+      stopBtn.addEventListener("click",function(){ stopReading(false); });
+      muteBtn.addEventListener("click",toggleMute);
+      setControls();
+    }
     function openFaith(){
       if(typeof dialog.showModal==="function"){
         if(!dialog.open) dialog.showModal();
@@ -3547,6 +4001,10 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     dialog.addEventListener("click",function(e){
       if(e.target===dialog) dialog.close();
     });
+    /* closing the invitation (button, backdrop, or Esc) stops the voice */
+    dialog.addEventListener("close",function(){
+      if(readState!=="idle") stopReading(false);
+    });
     function revealNext(already){
       if(already){
         welcome.innerHTML="Pass it on <span class=\"star\" aria-hidden=\"true\">\u2726</span>";
@@ -3561,6 +4019,7 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     }
     acceptBtn.addEventListener("click",function(){
       if(acceptBtn.disabled){ revealNext(false); return; }
+      tallyHit("accepted");
       acceptBtn.disabled=true;
       acceptBtn.innerHTML="<span class=\"cross\" aria-hidden=\"true\">\u271D</span> Jesus is my Saviour \u2014 amen \u2726";
       revealNext(false);
@@ -3577,7 +4036,10 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     nameFriend.addEventListener("input",updateTell);
     function copyFaithMessage(){
       var msg=FAITH_TEXT+" "+SHARE_URL;
-      function done(){ shareStatus.innerHTML="<b>Message copied</b> \u2014 paste it to your two people."; }
+      function done(){
+        shareStatus.innerHTML="<b>Message copied</b> \u2014 paste it to your two people.";
+        tallyHit("shared");
+      }
       if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(msg).then(done).catch(function(){ shareStatus.textContent=msg; });
       }else{
@@ -3593,10 +4055,17 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     document.getElementById("faithShareBtn").addEventListener("click",function(){
       if(navigator.share){
         navigator.share({title:"I have received Jesus as my Lord and Saviour",text:FAITH_TEXT,url:SHARE_URL})
+          .then(function(){ tallyHit("shared"); })
           .catch(function(err){
             if(!err||err.name!=="AbortError") copyFaithMessage();
           });
       }else{ copyFaithMessage(); }
+    });
+    /* the out-bound share links count once, when tapped */
+    ["faithShareWa","faithShareFb","faithShareX"].forEach(function(id){
+      document.getElementById(id).addEventListener("click",function(){
+        tallyHit("shared");
+      });
     });
   })();
 

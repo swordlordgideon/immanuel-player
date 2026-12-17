@@ -1816,44 +1816,25 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   .cross-btn{font-size:21px;padding:9px 16px 10px 13px}
 }
 
-/* ---- per-song "play this song" QR on each artwork plate ---- */
-.song-plate{cursor:default;padding-bottom:10px}
-.plate-play{display:block;width:100%;padding:0;background:none;border:0;cursor:pointer;
-  font:inherit;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
-.plate-play:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.song-qr{display:flex;gap:11px;align-items:flex-start;margin-top:3px;padding:11px 2px 2px;
-  border-top:2px dashed rgba(12,74,84,.38)}
-.qr-btn{flex:none;width:86px;height:86px;padding:5px;background:#fff;cursor:pointer;
-  border:2.5px solid var(--teal);transform:rotate(-1.2deg);
-  box-shadow:3px 4px 0 rgba(12,74,84,.22);-webkit-tap-highlight-color:transparent;
-  transition:transform .15s ease}
-.qr-btn:hover{transform:rotate(0) translateY(-2px)}
-.qr-btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.qr-btn img{width:100%;height:100%;display:block;clip-path:none;aspect-ratio:auto;background:#fff}
-.song-qr-copy{min-width:0;padding-top:1px}
-.song-qr-copy strong{display:block;font-family:"Caveat",cursive;font-weight:700;
-  font-size:22px;line-height:1.02;color:#93360a;transform:rotate(-.6deg);transform-origin:left center}
-.song-qr-copy .qr-desc{display:block;margin-top:3px;font-size:11px;line-height:1.45;
-  letter-spacing:.04em;text-transform:uppercase;opacity:.88}
-.song-qr-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.song-chip{appearance:none;cursor:pointer;min-height:36px;padding:5px 10px 6px;
-  font-family:"Caveat",cursive;font-weight:700;font-size:17px;line-height:1;
-  color:var(--teal-deep);background:#fdf6e3;border:2px solid rgba(12,74,84,.55);
-  border-radius:var(--wobble-sm);box-shadow:2px 3px 0 rgba(12,74,84,.16);
-  -webkit-tap-highlight-color:transparent;transition:transform .15s ease}
-.song-chip:hover{transform:rotate(-.6deg) translateY(-1.5px);color:#93360a}
-.song-chip:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(12,74,84,.16)}
-.song-chip:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
-.song-qr-status{display:block;margin-top:6px;font-size:11px;font-weight:600;
-  letter-spacing:.04em;color:var(--orange-deep)}
-.song-qr-status:empty{display:none}
-@media(max-width:640px){
-  .song-qr{flex-direction:column;gap:8px}
-  .qr-btn{width:78px;height:78px}
-  .song-qr-copy strong{font-size:20px}
-  .song-chip{font-size:16px;padding:5px 8px 6px}
-}
-@media(prefers-reduced-motion:reduce){.qr-btn,.song-chip{transition:none}}
+/* tiny share symbol in the corner of each artwork plate */
+.plate-wrap{position:relative;transition:transform .15s ease}
+.gallery .plate-wrap:nth-child(odd){transform:rotate(-.7deg)}
+.gallery .plate-wrap:nth-child(even){transform:rotate(.6deg)}
+.gallery .plate-wrap:hover{transform:rotate(0) translateY(-3px)}
+.gallery .plate,.gallery .plate:hover{transform:none}
+.plate-share{position:absolute;top:14px;right:14px;z-index:4;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
+  color:var(--teal-deep);background:rgba(253,246,227,.92);
+  border:2px solid rgba(12,74,84,.55);border-radius:48% 52% 51% 49%/52% 48% 52% 48%;
+  box-shadow:2px 3px 0 rgba(12,74,84,.20);-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease,color .15s ease}
+.plate-share svg{width:16px;height:16px;display:block}
+.plate-share .tick{display:none;font-size:16px;font-weight:700;line-height:1;color:#93360a}
+.plate-share.copied svg{display:none}
+.plate-share.copied .tick{display:block}
+.plate-share:hover{transform:rotate(-4deg) scale(1.08);color:#93360a}
+.plate-share:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.plate-wrap,.plate-share{transition:none}}
 
 /* tap-to-play fallback when a scanned song link cannot autoplay */
 .tap-play{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;
@@ -1873,33 +1854,6 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 .tap-play-btn:hover{transform:rotate(0) translateY(-2px)}
 .tap-play-btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
-/* big per-song QR dialog */
-.qr-dialog{width:min(580px,calc(100vw - 26px))}
-.qr-card{text-align:center;align-items:center;background-color:#fdf6e3;opacity:1;
-  overflow-y:auto;overscroll-behavior:contain}
-.qr-card .sd-kicker{padding:0 62px;justify-content:center}
-.qr-card .sd-title{padding:0 44px;font-size:32px}
-.qr-stage{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:18px}
-.qr-art{width:132px;height:132px;object-fit:cover;display:block;transform:rotate(-1.6deg);
-  box-shadow:5px 7px 0 rgba(12,74,84,.20);background:var(--teal-deep)}
-.qr-big{width:min(248px,68vw);height:auto;display:block;background:#fff;padding:10px;
-  border:3px solid var(--teal);box-shadow:5px 7px 0 rgba(12,74,84,.22);transform:rotate(.7deg)}
-.qr-url{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.03em;
-  color:var(--teal-deep);word-break:break-all}
-.qr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.qr-actions .song-chip{text-decoration:none;display:inline-flex;align-items:center}
-.qr-share-row{justify-content:center;margin-top:14px}
-.qr-status{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--orange-deep)}
-.qr-status:empty{display:none}
-@media(max-width:560px){
-  .qr-dialog{width:calc(100vw - 20px)}
-  .qr-card .sd-title{font-size:27px}
-  .qr-art{width:72px;height:72px}
-  .qr-big{width:min(202px,58vw)}
-  .qr-stage{gap:12px;margin-top:12px}
-  .qr-card .sd-kicker{padding:0 54px}
-  .qr-card .sd-title{padding:0 36px}
-}
 </style>
 </head>
 <body>
@@ -2336,9 +2290,9 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
         <h3><span class="star" aria-hidden="true">✦</span> For churches — print &amp; share</h3>
         <p><b>Free for churches</b> — download, print at home or at church, and pin it up.
         The poster carries a <b>QR code</b>: anyone can scan it and listen to the album free.
-        Every song plate below carries its own <b>“Play this song” QR code</b> too — pick a
-        favourite piece of song art, tap its code to print or share it, and scanning it opens
-        the tape cued straight to that song,
+        The full print pack also carries a <b>“Play this song” QR code</b> for each piece of
+        song art — print a favourite, and scanning its code opens the tape cued straight to
+        that song,
         this holiday season or beyond. Share it with your congregation, your choir,
         your neighbours — the music is given freely.</p>
         <div class="church-actions">
@@ -2387,39 +2341,10 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   <section class="art-sec" aria-label="Track artwork gallery">
     <div class="art-head">
       <span class="sq"></span><h2>The Artwork — Eight Plates</h2>
-      <span class="sub">Tap a plate to play it · scan its QR to play that song</span>
+      <span class="sub">Tap a plate to play it</span>
     </div>
     <div class="gallery" id="gallery"></div>
   </section>
-
-  <dialog class="scripture-dialog qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
-    <div class="sd-card qr-card">
-      <button class="sd-close" id="qrClose" type="button" aria-label="Close QR code">close ×</button>
-      <p class="sd-kicker"><span class="sq" aria-hidden="true"></span>Play this song · scan the code</p>
-      <h3 class="sd-title" id="qrTitle">Root of Jesse</h3>
-      <p class="sd-track" id="qrSub">IMMANUEL — CHANOKH · Side A · Track 01</p>
-      <div class="qr-stage">
-        <img class="qr-art" id="qrArt" alt="">
-        <img class="qr-big" id="qrBig" alt="QR code — scan to play this song">
-      </div>
-      <p class="qr-url" id="qrUrl"></p>
-      <div class="qr-actions">
-        <button class="song-chip" id="qrPlayBtn" type="button">▶ Play now</button>
-        <button class="song-chip" id="qrCopyBtn" type="button">Copy song link</button>
-        <button class="song-chip" id="qrShareBtn" type="button">Share song…</button>
-        <a class="song-chip" id="qrDownload" download>⬇ Download QR</a>
-      </div>
-      <div class="share-row qr-share-row" aria-label="Share this song on">
-        <span class="lbl">Share song on</span>
-        <a class="share-btn" id="qrShareX" target="_blank" rel="noopener">X</a>
-        <a class="share-btn" id="qrShareFb" target="_blank" rel="noopener">Facebook</a>
-        <a class="share-btn" id="qrShareWa" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="share-btn" id="qrShareTg" target="_blank" rel="noopener">Telegram</a>
-        <a class="share-btn" id="qrShareMail">Email</a>
-      </div>
-      <p class="qr-status" id="qrStatus" role="status" aria-live="polite"></p>
-    </div>
-  </dialog>
 
   <section class="art-sec" aria-label="Cover, poster and banner artwork">
     <div class="art-head">
@@ -2491,45 +2416,33 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
      alt:"Nazareth artwork — a hillside village in cutout paper, a workshop glowing at dusk"}
   ];
 
-  /* Per-song deep links: ?track=1..8 (or ?track=<slug>). Each song plate
-     carries a "Play this song" QR encoding its deep link, so scanning the
-     code for a favourite piece of song art opens the tape cued to that
-     song. Links always use the canonical public address. */
+  /* Per-song deep links (?track=1..8) stay supported for the printed
+     "Play this song" QR codes in the church print pack — see the
+     deep-link handling at the end of this script. On the site itself
+     each artwork plate carries only a tiny share symbol for its link. */
   var SITE_URL="https://swordlordgideon.github.io/immanuel-player/";
-  function trackUrl(i){ return SITE_URL+"?track="+(i+1); }
-  function trackQr(i){
-    return "assets/qr-track-"+String(i+1).padStart(2,"0")+"-"+TRACKS[i].slug+".png";
-  }
-  function trackShareText(i){
-    return "\u25B6 "+TRACKS[i].n+" \u2014 IMMANUEL by CHANOKH. "+
-      "Scan, tap, and this song plays. Rooted in Scripture. Made for the road.";
-  }
-  function copyPlainText(text,done,fail){
-    function legacy(){
-      var ta=document.createElement("textarea"); ta.value=text;
-      ta.style.position="fixed"; ta.style.opacity="0";
-      document.body.appendChild(ta); ta.select();
-      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
-      ta.remove(); if(ok) done(); else fail();
-    }
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(legacy);
-    } else legacy();
-  }
-  function shareTrack(i,statusEl){
-    var url=trackUrl(i);
+  function shareSong(i,btn){
+    var url=SITE_URL+"?track="+(i+1);
     function copied(){
-      if(statusEl) statusEl.textContent="Song link copied \u2014 pass it on.";
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label","Link copied for "+TRACKS[i].n);
+      setTimeout(function(){
+        btn.classList.remove("copied");
+        btn.setAttribute("aria-label","Share "+TRACKS[i].n);
+      },1600);
+    }
+    function copy(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(copied).catch(function(){});
+      }
     }
     if(navigator.share){
       navigator.share({title:TRACKS[i].n+" \u2014 IMMANUEL \u00B7 CHANOKH",
-        text:trackShareText(i),url:url}).catch(function(err){
-          if(!err||err.name!=="AbortError")
-            copyPlainText(url,copied,function(){ if(statusEl) statusEl.textContent=url; });
+        text:"\u25B6 "+TRACKS[i].n+" \u2014 IMMANUEL by CHANOKH. Rooted in Scripture. Made for the road.",
+        url:url}).catch(function(err){
+          if(!err||err.name!=="AbortError") copy();
         });
-    } else {
-      copyPlainText(url,copied,function(){ if(statusEl) statusEl.textContent=url; });
-    }
+    } else copy();
   }
 
   var audio = document.getElementById("audio");
@@ -2835,109 +2748,34 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     b.addEventListener("click",function(){ playTrack(i); });
     li.appendChild(b); listEl.appendChild(li); items.push(li);
 
-    var plate=document.createElement("div");
-    plate.className="plate song-plate";
+    var plate=document.createElement("button");
+    plate.className="plate";
+    plate.type="button";
+    plate.setAttribute("aria-label","Play "+t.n);
     plate.innerHTML=
-      '<button class="plate-play" type="button">'+
-        '<img alt="" loading="lazy" decoding="async">'+
-        '<span class="cap"><span class="no">'+String(i+1).padStart(2,"0")+'</span>'+
-        '<span class="ttl"></span><span class="now">\u25B6 On tape</span></span>'+
-      '</button>'+
-      '<div class="song-qr">'+
-        '<button class="qr-btn" type="button" aria-haspopup="dialog" aria-controls="qrDialog">'+
-          '<img loading="lazy" decoding="async">'+
-        '</button>'+
-        '<div class="song-qr-copy">'+
-          '<strong>\u25B6 Play this song</strong>'+
-          '<span class="qr-desc">Scan the code \u2014 opens straight to this track. Tap it for a big, printable QR.</span>'+
-          '<div class="song-qr-actions">'+
-            '<button class="song-chip copy-song" type="button">Copy song link</button>'+
-            '<button class="song-chip share-song" type="button">Share song</button>'+
-          '</div>'+
-          '<span class="song-qr-status" role="status" aria-live="polite"></span>'+
-        '</div>'+
-      '</div>';
-    var playBtn=plate.querySelector(".plate-play");
-    playBtn.setAttribute("aria-label","Play "+t.n);
-    var pimg=playBtn.querySelector("img"); pimg.src=t.art; pimg.alt=t.alt;
+      '<img alt="" loading="lazy" decoding="async">'+
+      '<span class="cap"><span class="no">'+String(i+1).padStart(2,"0")+'</span>'+
+      '<span class="ttl"></span><span class="now">\u25B6 On tape</span></span>';
+    var pimg=plate.querySelector("img"); pimg.src=t.art; pimg.alt=t.alt;
     plate.querySelector(".ttl").textContent=t.n;
-    playBtn.addEventListener("click",function(){
+    plate.addEventListener("click",function(){
       playTrack(i);
       document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"start"});
     });
-    var qrBtn=plate.querySelector(".qr-btn");
-    qrBtn.setAttribute("aria-label",
-      "Show the big QR code that plays "+t.n+" when scanned");
-    var qrImg=qrBtn.querySelector("img");
-    qrImg.src=trackQr(i);
-    qrImg.alt="QR code \u2014 scan to play "+t.n;
-    qrBtn.addEventListener("click",function(){ openQr(i); });
-    var qrStatus=plate.querySelector(".song-qr-status");
-    plate.querySelector(".copy-song").addEventListener("click",function(){
-      copyPlainText(trackUrl(i),function(){
-        qrStatus.textContent="Song link copied \u2014 ?track="+(i+1);
-      },function(){ qrStatus.textContent=trackUrl(i); });
+    var wrap=document.createElement("div");
+    wrap.className="plate-wrap";
+    var shareBtn=document.createElement("button");
+    shareBtn.className="plate-share"; shareBtn.type="button";
+    shareBtn.setAttribute("aria-label","Share "+t.n);
+    shareBtn.title="Share this song";
+    shareBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="18.5" r="2.6" fill="currentColor" stroke="none"/><path d="M8.3 10.8 L15.2 6.7 M8.3 13.2 L15.2 17.3"/></svg><span class="tick" aria-hidden="true">\u2713</span>';
+    shareBtn.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      shareSong(i,shareBtn);
     });
-    plate.querySelector(".share-song").addEventListener("click",function(){
-      shareTrack(i,qrStatus);
-    });
-    galleryEl.appendChild(plate); plates.push(plate);
+    wrap.appendChild(plate); wrap.appendChild(shareBtn);
+    galleryEl.appendChild(wrap); plates.push(plate);
   });
-
-  /* ---------- big per-song QR dialog ---------- */
-  var qrDialog=document.getElementById("qrDialog"), qrIdx=0;
-  function openQr(i){
-    qrIdx=i;
-    var t=TRACKS[i], url=trackUrl(i), text=trackShareText(i), e=encodeURIComponent;
-    document.getElementById("qrTitle").textContent=t.n;
-    document.getElementById("qrSub").textContent=
-      "IMMANUEL \u2014 CHANOKH \u00B7 Side "+(i<4?"A":"B")+
-      " \u00B7 Track "+String(i+1).padStart(2,"0")+" \u00B7 "+t.d;
-    var art=document.getElementById("qrArt"); art.src=t.art; art.alt=t.alt;
-    var big=document.getElementById("qrBig");
-    big.src=trackQr(i); big.alt="QR code \u2014 scan to play "+t.n;
-    document.getElementById("qrUrl").textContent=url;
-    document.getElementById("qrStatus").textContent="";
-    var dl=document.getElementById("qrDownload");
-    dl.href=trackQr(i);
-    dl.setAttribute("download","IMMANUEL-play-"+t.slug+"-QR.png");
-    dl.setAttribute("aria-label","Download the QR code that plays "+t.n);
-    document.getElementById("qrShareX").href=
-      "https://twitter.com/intent/tweet?text="+e(text)+"&url="+e(url);
-    document.getElementById("qrShareFb").href=
-      "https://www.facebook.com/sharer/sharer.php?u="+e(url)+"&quote="+e(text);
-    document.getElementById("qrShareWa").href="https://wa.me/?text="+e(text+" "+url);
-    document.getElementById("qrShareTg").href=
-      "https://t.me/share/url?url="+e(url)+"&text="+e(text);
-    document.getElementById("qrShareMail").href=
-      "mailto:?subject="+e("\u25B6 "+t.n+" \u2014 IMMANUEL \u00B7 CHANOKH")+
-      "&body="+e(text+"\n\n"+url);
-    if(qrDialog && typeof qrDialog.showModal==="function"){
-      if(!qrDialog.open) qrDialog.showModal();
-    } else if(qrDialog){ qrDialog.setAttribute("open",""); }
-  }
-  if(qrDialog){
-    document.getElementById("qrClose").addEventListener("click",function(){
-      qrDialog.close();
-    });
-    qrDialog.addEventListener("click",function(ev){
-      if(ev.target===qrDialog) qrDialog.close();
-    });
-    document.getElementById("qrPlayBtn").addEventListener("click",function(){
-      qrDialog.close();
-      playTrack(qrIdx);
-      document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"start"});
-    });
-    document.getElementById("qrCopyBtn").addEventListener("click",function(){
-      var st=document.getElementById("qrStatus");
-      copyPlainText(trackUrl(qrIdx),function(){
-        st.textContent="Song link copied \u2014 ?track="+(qrIdx+1);
-      },function(){ st.textContent=trackUrl(qrIdx); });
-    });
-    document.getElementById("qrShareBtn").addEventListener("click",function(){
-      shareTrack(qrIdx,document.getElementById("qrStatus"));
-    });
-  }
 
   var sleeveBtn=document.getElementById("sleeveBtn");
   var sleeveImgs=[document.getElementById("sleeveImgA"),document.getElementById("sleeveImgB")];

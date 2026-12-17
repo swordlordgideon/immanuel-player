@@ -2130,6 +2130,7 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
           <button class="listen-btn mute" id="faithMuteBtn" type="button" aria-pressed="false" aria-label="Mute the reading voice" title="Mute"><span id="faithMuteIcon" aria-hidden="true">🔊</span><span class="lbl" id="faithMuteLabel">Mute</span></button>
         </div>
         <div class="faith-listen-bar" aria-hidden="true"><i id="faithListenBar"></i></div>
+        <audio id="faithAudio" preload="none"></audio>
       </div>
       <div class="sd-body" id="faithBody">
         <p class="faith-intro">This album tells the story of <b>Immanuel — God with us</b>. The baby in the manger grew up, died on the cross for our sins, and rose again — and He invites you to know Him, not just know about Him. Take your time, read slowly, and close this anytime. Here is the way, in His own words:</p>
@@ -3878,11 +3879,12 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     tallyLoad();
 
     /* ---------- listen & pray along ----------
-       Reads the whole walk-through and the prayer aloud, slowly
-       (rate 0.9), a sentence at a time with breathing pauses.
-       Each prayer line is read, then left lit through a longer
-       pause so you can repeat it after the voice, or read along.
-       The part being read lights up and scrolls into view. */
+       Recorded professional voices, Sword's picks: voice 2 (deep,
+       resonant man) reads the invitation, steps and closing;
+       voice 4 (reassuring woman) reads each prayer line, which
+       stays lit through a pause so you can repeat it after her,
+       or read along. The part being read lights up and scrolls
+       into view. Pauses/durations from meet-jesus-timings.json. */
     var playBtn=document.getElementById("faithPlayBtn"),
         playLabel=document.getElementById("faithPlayLabel"),
         pauseBtn=document.getElementById("faithPauseBtn"),
@@ -3892,143 +3894,118 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
         muteIcon=document.getElementById("faithMuteIcon"),
         muteLabel=document.getElementById("faithMuteLabel"),
         listenStatus=document.getElementById("faithListenStatus"),
-        listenBar=document.getElementById("faithListenBar");
-    var synth=("speechSynthesis" in window)?window.speechSynthesis:null;
-    var ttsOK=!!(synth&&window.SpeechSynthesisUtterance);
+        listenBar=document.getElementById("faithListenBar"),
+        faithAudio=document.getElementById("faithAudio");
     var readState="idle"; /* idle | playing | paused */
     var muted=false, resumeOnUnmute=false;
     var segments=[], segIdx=0, readGen=0, gapTimer=null,
-        gapEndsAt=0, gapLeft=0, inGap=false, gapAdvance=true, litEl=null;
+        gapEndsAt=0, gapLeft=0, inGap=false, gapAdvance=true,
+        litEl=null, preloadAudio=null;
     var reducedMotion=window.matchMedia&&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function cleanText(t){
-      return (t||"").replace(/\s+/g," ")
-        .replace(/[“”]/g,"").replace(/[‘’]/g,"'")
-        .replace(/—/g,", ").replace(/–/g," to ")
-        .replace(/\s+([,.!?;:])/g,"$1").trim();
-    }
-    function sentences(t){
-      var parts=cleanText(t).match(/[^.!?]+[.!?]+["']?|\S[^.!?]*$/g);
-      return parts?parts.map(function(s){return s.trim();}).filter(Boolean):[];
-    }
     function buildSegments(){
-      var segs=[];
-      function add(text,el,pauseAfter,label){
-        if(text) segs.push({text:text,el:el,pause:pauseAfter||750,label:label||""});
-      }
-      function addSentences(text,el,pauseAfter,label){
-        sentences(text).forEach(function(s,i,all){
-          add(s,el,i===all.length-1?(pauseAfter||750):450,label);
-        });
-      }
       var intro=body.querySelector(".faith-intro");
-      add("Meet Jesus. Listen, and read along with me. When we reach the prayer, I will say each line slowly, then pause, so you can repeat it after me.",
-          intro,900,"Listening…");
-      addSentences(intro.textContent,intro,900,"Listening…");
-      var cites=["John, chapter 3, verse 16.",
-                 "Romans, chapter 10, verses 9 and 10.",
-                 "First John, chapter 1, verse 9.",
-                 "John, chapter 1, verse 12."];
-      var nums=["One","Two","Three","Four"];
       var steps=body.querySelectorAll(":scope > .faith-step");
-      for(var i=0;i<steps.length;i++){
-        var step=steps[i],
-            head=step.querySelector("h4"),
-            para=step.querySelector("p"),
-            verse=step.querySelector(".faith-verse"),
-            quote=verse?verse.querySelector("blockquote"):null;
-        var label="Listening · step "+(i+1)+" of "+steps.length;
-        add(nums[i]+". "+cleanText(head.textContent)+".",step,650,label);
-        addSentences(para.textContent,step,800,label);
-        if(quote){
-          add(cites[i]||"",verse,550,label);
-          addSentences(quote.textContent,verse,1050,label);
-        }
-      }
       var pHead=body.querySelector(".faith-prayer-head"),
           pNote=body.querySelector(".faith-prayer-note"),
           prayer=document.getElementById("faithPrayer");
-      add("A prayer you can pray.",pHead,700,"Listening · the prayer");
-      addSentences(pNote.textContent,pNote,850,"Listening · the prayer");
-      add("Now, pray with me. I will say each line slowly, then pause. Repeat after me, out loud if you can, or read along in your heart.",
-          prayer,1200,"Pray with me…");
       var lines=prayer.querySelectorAll(".prayer-line");
-      for(var j=0;j<lines.length;j++){
-        var lineText=cleanText(lines[j].textContent);
-        /* room to say the line back: longer lines, longer pause */
-        var repeatPause=Math.min(4600,Math.max(1900,lineText.length*52));
-        add(lineText,lines[j],repeatPause,
-            "Line "+(j+1)+" of "+lines.length+" · repeat it");
+      function seg(file,el,pause,dur,label){
+        return {src:"assets/"+file,el:el,pause:pause,dur:dur,label:label};
       }
-      add("Amen. If you prayed that and meant it, tap the button below: I accept Jesus as my Saviour. Then we will walk through your first steps together.",
-          acceptBtn,0,"Amen ✦");
-      return segs;
-    }
-    function pickVoice(){
-      if(!ttsOK) return null;
-      var voices=synth.getVoices()||[];
-      if(!voices.length) return null;
-      var en=voices.filter(function(v){return /^en([-_]|$)/i.test(v.lang||"");});
-      var pool=en.length?en:voices;
-      var liked=["natural","aria","jenny","sonia","samantha","karen","moira",
-                 "fiona","google uk english female","microsoft zira","female"];
-      for(var k=0;k<liked.length;k++){
-        for(var i=0;i<pool.length;i++){
-          if(pool[i].name.toLowerCase().indexOf(liked[k])>-1) return pool[i];
-        }
+      function prayerSeg(i,pause,dur){
+        return seg("meet-jesus-07-prayer-line-"+(i+1)+".mp3",lines[i],
+          pause,dur,"Line "+(i+1)+" of "+lines.length+" · repeat it");
       }
-      for(var j=0;j<pool.length;j++){ if(pool[j].default) return pool[j]; }
-      return pool[0];
+      /* voice 2 sections, voice 4 prayer lines; pauses + durations
+         exactly as in meet-jesus-timings.json */
+      return [
+        seg("meet-jesus-01-intro.mp3",intro,900,35.749,"Listening…"),
+        seg("meet-jesus-02-step-1.mp3",steps[0],1050,26.879,"Listening · step 1 of 4"),
+        seg("meet-jesus-03-step-2.mp3",steps[1],1050,38.705,"Listening · step 2 of 4"),
+        seg("meet-jesus-04-step-3.mp3",steps[2],1050,25.358,"Listening · step 3 of 4"),
+        seg("meet-jesus-05-step-4.mp3",steps[3],1050,25.966,"Listening · step 4 of 4"),
+        seg("meet-jesus-06-prayer-intro.mp3",[pHead,pNote,prayer],1200,24.358,"Listening · the prayer"),
+        /* room to say each line back: pause ≈ line length to repeat */
+        prayerSeg(0,2080,4.807),
+        prayerSeg(1,3536,5.796),
+        prayerSeg(2,3224,6.454),
+        prayerSeg(3,2288,4.666),
+        prayerSeg(4,3380,6.172),
+        prayerSeg(5,1900,2.549),
+        prayerSeg(6,1900,1.09),
+        seg("meet-jesus-08-closing.mp3",acceptBtn,0,11.488,"Amen ✦")
+      ];
     }
-    if(ttsOK&&synth.addEventListener) synth.addEventListener("voiceschanged",pickVoice);
     function setLit(el){
-      if(litEl) litEl.classList.remove("reading-now");
+      var els=litEl?(Array.isArray(litEl)?litEl:[litEl]):[];
+      for(var i=0;i<els.length;i++)
+        if(els[i]) els[i].classList.remove("reading-now");
       litEl=el||null;
-      if(litEl){
-        litEl.classList.add("reading-now");
-        if(body.contains(litEl)&&litEl.scrollIntoView){
-          litEl.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
-        }
+      els=litEl?(Array.isArray(litEl)?litEl:[litEl]):[];
+      var first=null;
+      for(var j=0;j<els.length;j++){
+        if(!els[j]) continue;
+        els[j].classList.add("reading-now");
+        if(!first) first=els[j];
+      }
+      if(first&&body.contains(first)&&first.scrollIntoView){
+        first.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
       }
     }
     function setControls(){
       var active=(readState!=="idle");
-      playBtn.disabled=!ttsOK;
-      playLabel.textContent=!ttsOK?"Listen":
+      playBtn.disabled=false;
+      playLabel.textContent=
         (readState==="idle"&&segIdx===0)?"Listen":"Again";
       pauseBtn.disabled=!active;
       pauseLabel.textContent=(readState==="paused")?"Resume":"Pause";
       pauseBtn.setAttribute("aria-label",
         readState==="paused"?"Resume the reading":"Pause the reading");
       stopBtn.disabled=!active;
-      listenBar.style.width=segments.length?
-        Math.round(100*Math.min(segIdx,segments.length)/segments.length)+"%":"0%";
+      var frac=0;
+      if(segments.length){
+        var total=0, done=0, k;
+        for(k=0;k<segments.length;k++)
+          total+=segments[k].dur+segments[k].pause/1000;
+        for(k=0;k<Math.min(segIdx,segments.length);k++)
+          done+=segments[k].dur+segments[k].pause/1000;
+        if(readState!=="idle"&&segIdx<segments.length){
+          if(inGap){
+            done+=segments[segIdx].dur+
+              Math.max(0,segments[segIdx].pause-gapLeft)/1000;
+          }else if(faithAudio.duration&&isFinite(faithAudio.duration)){
+            done+=Math.min(segments[segIdx].dur,faithAudio.currentTime);
+          }
+        }
+        frac=total?Math.min(1,done/total):0;
+      }
+      listenBar.style.width=Math.round(100*frac)+"%";
     }
-    function speakSegment(gen){
+    function segmentDone(gen){
+      if(gen!==readGen||readState!=="playing"||inGap) return;
+      var seg=segments[segIdx];
+      inGap=true; gapAdvance=true; gapLeft=seg?seg.pause:0;
+      scheduleGap(gen);
+    }
+    function playSegment(gen){
       if(gen!==readGen||readState!=="playing") return;
       if(segIdx>=segments.length){ finishReading(); return; }
       var seg=segments[segIdx];
       setLit(seg.el);
       listenStatus.innerHTML="<b>"+seg.label+"</b>";
+      faithAudio.src=seg.src;
       setControls();
-      var u=new SpeechSynthesisUtterance(seg.text);
-      u.rate=0.9; u.pitch=0.98; u.volume=1;
-      var voice=pickVoice();
-      if(voice){ u.voice=voice; u.lang=voice.lang; }
-      var done=false;
-      function next(){
-        if(done||gen!==readGen||readState!=="playing") return;
-        done=true;
-        inGap=true; gapAdvance=true; gapLeft=seg.pause;
-        scheduleGap(gen);
+      /* warm up the next voice so paragraphs flow without a wait */
+      if(segIdx+1<segments.length){
+        preloadAudio=new Audio(segments[segIdx+1].src);
+        preloadAudio.preload="auto";
       }
-      u.onend=next;
-      u.onerror=function(e){
-        if(e&&(e.error==="interrupted"||e.error==="canceled")) return;
-        next();
-      };
-      synth.speak(u);
+      var p=faithAudio.play();
+      if(p&&p.catch) p.catch(function(){
+        if(gen===readGen&&readState==="playing") segmentDone(gen);
+      });
     }
     function scheduleGap(gen){
       clearTimeout(gapTimer);
@@ -4036,7 +4013,7 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       gapTimer=setTimeout(function(){
         if(gen!==readGen||readState!=="playing") return;
         inGap=false; if(gapAdvance) segIdx++;
-        speakSegment(gen);
+        playSegment(gen);
       },gapLeft);
     }
     function setMuted(m){
@@ -4048,20 +4025,16 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       muteLabel.textContent=m?"Unmute":"Mute";
     }
     function startReading(){
-      if(!ttsOK) return;
       if(muted) setMuted(false);
       resumeOnUnmute=false;
       readGen++; clearTimeout(gapTimer); inGap=false;
-      try{ synth.cancel(); }catch(e){}
+      faithAudio.pause();
       /* quiet the tape while the invitation is read */
       var tape=document.getElementById("audio"),
           tapePause=document.getElementById("btnPause");
       if(tape&&!tape.paused&&tapePause) tapePause.click();
       segments=buildSegments(); segIdx=0; readState="playing";
-      setControls();
-      /* a breath after cancel() so the first words are not swallowed */
-      inGap=true; gapAdvance=false; gapLeft=90;
-      scheduleGap(readGen);
+      playSegment(readGen);
     }
     function holdReading(){
       readState="paused";
@@ -4069,13 +4042,18 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
         gapLeft=Math.max(0,gapEndsAt-Date.now());
         clearTimeout(gapTimer);
       }else{
-        try{ synth.pause(); }catch(e){}
+        faithAudio.pause();
       }
     }
     function resumeReading(){
       readState="playing";
       if(inGap){ scheduleGap(readGen); }
-      else{ try{ synth.resume(); }catch(e){} }
+      else{
+        var gen=readGen, p=faithAudio.play();
+        if(p&&p.catch) p.catch(function(){
+          if(gen===readGen&&readState==="playing") segmentDone(gen);
+        });
+      }
       var seg=segments[segIdx];
       if(seg) listenStatus.innerHTML="<b>"+seg.label+"</b>";
     }
@@ -4112,8 +4090,11 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     }
     function stopReading(finished){
       readGen++; clearTimeout(gapTimer); inGap=false; resumeOnUnmute=false;
-      if(ttsOK){ try{ synth.cancel(); }catch(e){} }
-      readState="idle"; setLit(null);
+      readState="idle";
+      faithAudio.pause();
+      faithAudio.removeAttribute("src");
+      faithAudio.load();
+      setLit(null);
       if(!finished){
         segIdx=0;
         listenStatus.innerHTML="Stopped — tap <b>Listen</b>";
@@ -4127,17 +4108,22 @@ a.banner-plate:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       listenStatus.innerHTML="<b>Amen ✦</b> — tap below";
       setControls();
     }
-    if(!ttsOK){
-      playBtn.disabled=true; pauseBtn.disabled=true; stopBtn.disabled=true; muteBtn.disabled=true;
-      listenStatus.innerHTML="Listening isn't available here — please read along below.";
-      listenStatus.style.whiteSpace="normal";
-    }else{
-      playBtn.addEventListener("click",startReading);
-      pauseBtn.addEventListener("click",pauseReading);
-      stopBtn.addEventListener("click",function(){ stopReading(false); });
-      muteBtn.addEventListener("click",toggleMute);
-      setControls();
-    }
+    faithAudio.addEventListener("ended",function(){
+      if(readState==="playing"&&!inGap) segmentDone(readGen);
+    });
+    faithAudio.addEventListener("error",function(){
+      if(readState!=="playing"||inGap||!faithAudio.getAttribute("src")) return;
+      listenStatus.innerHTML="That part couldn't play — continuing…";
+      segmentDone(readGen);
+    });
+    faithAudio.addEventListener("timeupdate",function(){
+      if(readState!=="idle") setControls();
+    });
+    playBtn.addEventListener("click",startReading);
+    pauseBtn.addEventListener("click",pauseReading);
+    stopBtn.addEventListener("click",function(){ stopReading(false); });
+    muteBtn.addEventListener("click",toggleMute);
+    setControls();
     function openFaith(){
       if(typeof dialog.showModal==="function"){
         if(!dialog.open) dialog.showModal();

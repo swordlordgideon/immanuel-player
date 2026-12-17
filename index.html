@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="IMMANUEL — CHANOKH">
 <meta property="og:locale" content="en_CA">
 <meta property="og:title" content="IMMANUEL — CHANOKH · Cassette Player">
-<meta property="og:description" content="Eight songs telling the Christmas story, on a hand-cut-paper cassette player: Side A + Side B, lyrics, artwork, and a free download. Rooted in Scripture. Made for the road.">
+<meta property="og:description" content="🎄 Merry Christmas, everyone!&#10;&#10;I made you a gift — IMMANUEL, a little Christmas mixtape of eight Scripture songs. Press play on the cassette, flip it to Side B, sing along with the lyrics, tap the Scripture to read it, and download the whole album free — it's yours.&#10;&#10;Ministry products are always free. Freely you have received, freely give.&#10;&#10;If it blesses you, share it with one friend who needs some hope this Christmas. ✝&#10;&#10;Rooted in Scripture. Made for the road.&#10;— Sword Lord Gideon / CHANOKH">
 <meta property="og:url" content="https://swordlordgideon.github.io/immanuel-player/">
 <meta property="og:image" content="https://swordlordgideon.github.io/immanuel-player/assets/og-cover.jpg">
 <meta property="og:image:secure_url" content="https://swordlordgideon.github.io/immanuel-player/assets/og-cover.jpg">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="IMMANUEL album cover by CHANOKH — hand-cut paper shepherd, sheep and village beneath an orange star on deep teal">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IMMANUEL — CHANOKH · Cassette Player">
-<meta name="twitter:description" content="Eight songs telling the Christmas story, on a hand-cut-paper cassette player: Side A + Side B, lyrics, artwork, and a free download. Rooted in Scripture. Made for the road.">
+<meta name="twitter:description" content="🎄 Merry Christmas, everyone!&#10;&#10;I made you a gift — IMMANUEL, a little Christmas mixtape of eight Scripture songs. Press play on the cassette, flip it to Side B, sing along with the lyrics, tap the Scripture to read it, and download the whole album free — it's yours.&#10;&#10;Ministry products are always free. Freely you have received, freely give.&#10;&#10;If it blesses you, share it with one friend who needs some hope this Christmas. ✝&#10;&#10;Rooted in Scripture. Made for the road.&#10;— Sword Lord Gideon / CHANOKH">
 <meta name="twitter:image" content="https://swordlordgideon.github.io/immanuel-player/assets/og-cover.jpg">
 <meta name="twitter:image:alt" content="IMMANUEL album cover by CHANOKH — hand-cut paper shepherd, sheep and village beneath an orange star on deep teal">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -564,6 +564,9 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 .advanced a.dl:hover{background-color:var(--orange);border-color:#93360a}
 .dl-status{margin-top:14px;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;min-height:18px;position:relative;z-index:1}
 .dl-status b{color:var(--orange-deep)}
+.share-status{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;position:relative;z-index:1}
+.share-status:not(:empty){margin-top:12px}
+.share-status b{color:var(--orange-deep)}
 .donate{margin-top:20px;border-top:2px dashed rgba(12,74,84,.45);padding-top:18px;position:relative;z-index:1;
   display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .donate p{font-size:13.5px;line-height:1.7;max-width:52ch;flex:1;min-width:min(300px,100%)}
@@ -2255,11 +2258,12 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
     <div class="share-row" aria-label="Share on">
       <span class="lbl">Share on</span>
       <a class="share-btn" id="shareX" target="_blank" rel="noopener">X</a>
-      <a class="share-btn" id="shareFb" target="_blank" rel="noopener">Facebook</a>
+      <a class="share-btn" id="shareFb" target="_blank" rel="noopener" aria-label="Share on Facebook — the Merry Christmas caption copies too, paste it into your post if Facebook leaves the box empty">Facebook</a>
       <a class="share-btn" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
       <a class="share-btn" id="shareTg" target="_blank" rel="noopener">Telegram</a>
       <a class="share-btn" id="shareMail" href="mailto:?subject=IMMANUEL%20%E2%80%94%20CHANOKH&amp;body=IMMANUEL%20%E2%80%94%20CHANOKH.%20A%20cassette-player%20listening%20room%20for%20the%20Christmas%20story%20in%20song.%20Rooted%20in%20Scripture.%20Made%20for%20the%20road.%0A%0Ahttps%3A%2F%2Fswordlordgideon.github.io%2Fimmanuel-player%2F">Email</a>
     </div>
+    <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     <details class="advanced" id="advancedDownloads">
       <summary>Advanced downloads — individual songs</summary>
       <ul id="dlList"></ul>
@@ -3679,9 +3683,30 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
   /* ---------- share (canonical public URL, works wherever this page is hosted) ---------- */
   var SHARE_URL="https://swordlordgideon.github.io/immanuel-player/";
   var SHARE_TEXT="IMMANUEL — CHANOKH. A cassette-player listening room for the Christmas story in song. Rooted in Scripture. Made for the road.";
+  /* The full Merry Christmas write-up: sent as Facebook's quote and
+     copied to the clipboard on click, since Facebook often drops
+     the quote and leaves the post box empty. Same text as the
+     og:description in the head. */
+  var SHARE_CAPTION=[
+    "🎄 Merry Christmas, everyone!",
+    "I made you a gift — IMMANUEL, a little Christmas mixtape of eight Scripture songs. Press play on the cassette, flip it to Side B, sing along with the lyrics, tap the Scripture to read it, and download the whole album free — it's yours.",
+    "Ministry products are always free. Freely you have received, freely give.",
+    "If it blesses you, share it with one friend who needs some hope this Christmas. ✝",
+    "Rooted in Scripture. Made for the road.\n— Sword Lord Gideon / CHANOKH"
+  ].join("\n\n");
   var enc=encodeURIComponent;
   document.getElementById("shareX").href="https://twitter.com/intent/tweet?text="+enc(SHARE_TEXT)+"&url="+enc(SHARE_URL);
-  document.getElementById("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+enc(SHARE_URL)+"&quote="+enc(SHARE_TEXT);
+  var shareFb=document.getElementById("shareFb");
+  shareFb.href="https://www.facebook.com/sharer/sharer.php?u="+enc(SHARE_URL)+"&quote="+enc(SHARE_CAPTION);
+  shareFb.addEventListener("click",function(){
+    var shareStatus=document.getElementById("shareStatus");
+    copyTextFallback(SHARE_CAPTION,function(){
+      if(shareStatus) shareStatus.innerHTML=
+        "<b>Caption copied</b> — if Facebook leaves the post box empty, paste it in (Ctrl/Cmd+V) and the Merry Christmas write-up rides along.";
+    },function(){
+      if(shareStatus) shareStatus.textContent=SHARE_CAPTION;
+    });
+  });
   document.getElementById("shareWa").href="https://wa.me/?text="+enc(SHARE_TEXT+" "+SHARE_URL);
   document.getElementById("shareTg").href="https://t.me/share/url?url="+enc(SHARE_URL)+"&text="+enc(SHARE_TEXT);
   /* Email share: encoded mailto, plus the message copied as a

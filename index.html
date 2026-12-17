@@ -1421,6 +1421,50 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
   .etransfer .note-line{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.copy-email{transition:none}}
+
+/* ---- for churches: print & share paper note ---- */
+.church-note{margin-top:22px;border-top:2px dashed rgba(12,74,84,.35);padding-top:20px;
+  position:relative;z-index:1}
+.church-paper{position:relative;transform:rotate(-.4deg);max-width:640px;
+  background-color:#fdf6e3;
+  background-image:var(--grain),var(--fiber),
+    repeating-linear-gradient(transparent 0 27px,rgba(20,97,110,.15) 27px 28px),
+    radial-gradient(52% 62% at 96% 6%,rgba(232,90,23,.13),transparent 68%);
+  border-radius:var(--wobble-sm);padding:20px 20px 16px;
+  box-shadow:0 14px 28px rgba(94,64,28,.22),0 2px 6px rgba(94,64,28,.13),
+    inset 0 1px 0 rgba(255,252,240,.85),inset 0 -14px 18px -14px rgba(122,82,30,.30)}
+.church-paper::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:21px;z-index:2;
+  transform:translateX(-50%) rotate(-2deg);background:var(--tape);clip-path:var(--tape-clip);
+  filter:drop-shadow(0 1.5px 1.5px rgba(94,64,28,.30));pointer-events:none}
+.church-paper h3{font-family:"Caveat",cursive;font-weight:700;font-size:30px;line-height:1.05;
+  color:var(--teal-deep);transform:rotate(-.5deg)}
+.church-paper h3 .star{color:var(--orange-deep);font-size:24px}
+.church-paper p{margin-top:10px;font-size:13.5px;line-height:1.7;max-width:56ch}
+.church-paper p b{color:var(--orange-deep)}
+.church-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.church-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-family:"Caveat",cursive;font-weight:700;font-size:21px;line-height:1;color:#93360a;
+  min-height:44px;padding:8px 18px 10px;transform:rotate(-.8deg);-webkit-tap-highlight-color:transparent;
+  background:repeating-linear-gradient(97deg,rgba(247,239,219,.28) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(115deg,rgba(232,90,23,.18) 0 2px,transparent 2px 7px),
+    linear-gradient(rgba(240,178,96,.55),rgba(236,166,84,.48));
+  clip-path:polygon(3% 12%,0 38%,2.4% 64%,0 88%,4% 100%,96% 98%,100% 82%,97.6% 54%,100% 28%,97% 6%,92% 0,8% 2%);
+  transition:transform .15s ease,filter .15s ease}
+.church-btn.alt{color:var(--teal-deep);transform:rotate(.7deg);
+  background:repeating-linear-gradient(97deg,rgba(247,239,219,.26) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(115deg,rgba(12,74,84,.13) 0 2px,transparent 2px 7px),
+    linear-gradient(rgba(86,160,170,.30),rgba(64,138,150,.26))}
+.church-btn small{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:9px;
+  letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.church-btn:hover{transform:rotate(0) translateY(-2px);filter:brightness(1.04)}
+.church-btn:active{transform:rotate(.5deg) translateY(1px)}
+.church-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+@media(max-width:640px){
+  .church-paper{padding:18px 16px 14px}
+  .church-paper h3{font-size:27px}
+  .church-btn{font-size:19px;padding:8px 14px 10px}
+}
+@media(prefers-reduced-motion:reduce){.church-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -1688,6 +1732,19 @@ footer{border-top:1.5px dashed rgba(12,74,84,.35)}
     <div class="older-project">
       <span class="alt-label">An earlier release lives over here</span>
       <a class="bandcamp-btn" href="https://swordlordgideon.bandcamp.com" target="_blank" rel="noopener" aria-label="Older project on Bandcamp — listen or download (opens in a new tab)"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27 C10 15,20 8.5,30.5 10.5 L36 8 L32.5 14 C34 23.5,27 32.5,16.5 33 C10.5 33.2,6 31,5 27 Z"/><path d="M15.5 27.5 C17 19.5,22.5 15,28 15.8 C26.8 22,21.5 27,15.5 27.5 Z"/><circle cx="29.5" cy="13.5" r="1.1" fill="#0c4a54" stroke="none"/><path d="M33 12.5 C35 14,36.5 14.2,38 13.5"/></svg><span class="tb-text"><span class="tb-label">Older project on Bandcamp</span><small>Listen / download</small></span></a>
+    </div>
+    <div class="church-note">
+      <div class="church-paper">
+        <h3><span class="star" aria-hidden="true">✦</span> For churches — print &amp; share</h3>
+        <p><b>Free for churches</b> — download, print at home or at church, and pin it up.
+        The poster carries a <b>QR code</b>: anyone can scan it and listen to the album free,
+        this holiday season or beyond. Share it with your congregation, your choir,
+        your neighbours — the music is given freely.</p>
+        <div class="church-actions">
+          <a class="church-btn" href="https://swordlordgideon.github.io/immanuel-player/IMMANUEL-Church-Poster-QR-Letter.pdf" target="_blank" rel="noopener" aria-label="Download the church QR poster PDF, Letter size (opens in a new tab)">QR poster — print it <small>PDF · Letter</small></a>
+          <a class="church-btn alt" href="https://swordlordgideon.github.io/immanuel-player/IMMANUEL-Print-at-Home-Poster-Pack.zip" aria-label="Download the full print-at-home poster pack, ZIP file">Full print pack <small>ZIP · all artwork</small></a>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -5662,7 +5662,7 @@ function enforce(){
   e.style.setProperty('color','#F6EEDD','important');});
  /* honest season ZIP label */
  var z=document.getElementById('btnDownloadPodcastSeason');
- if(z&&!/Episodes 1/.test(z.textContent))z.innerHTML='⬇ Episodes 1–3 free ZIP';
+ if(z&&!/Episodes 1/.test(z.textContent))z.innerHTML='⬇ Episodes 1–3 free ZIP · ~19 MB';
  document.querySelectorAll('h2,h3,p,b,span').forEach(function(e){
   if(e.textContent.trim()==='Take the whole season home')e.textContent='Take the season so far home';
   if(/All 7 podcast episodes/.test(e.textContent)&&e.textContent.length<80)e.textContent='Episodes 1–3 now · Ep4 Dec 24 · Ep7 Jan 13';

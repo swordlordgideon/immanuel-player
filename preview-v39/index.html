@@ -7785,4 +7785,38 @@ body.scroll-mode .share-row .brand-ic svg{width:16px!important;height:16px!impor
 body.scroll-mode .share-row .share-btn:active{transform:translateY(1px)}
 @media(max-width:380px){body.scroll-mode .share-row{grid-template-columns:1fr!important}}
 </style>
+<style id="v39-donate-freely-dec21">
+/* Gideon Dec21: donation redesign, freely given/share; generated options
+   donation-options-v3-freely.webp A parchment/B teal/C ink. Interim B (his
+   earlier teal choice) applied Side B only; button was off-screen on mobile. */
+body.scroll-mode .donate{box-sizing:border-box!important;max-width:100%!important;width:100%!important;overflow:hidden!important;padding:20px 16px!important;text-align:center!important;border-radius:16px!important}
+body.scroll-mode .donate-copy,body.scroll-mode .donate .etransfer{box-sizing:border-box!important;max-width:100%!important;width:100%!important;margin:0 auto!important}
+body.scroll-mode .donate-copy p{font:400 16px/1.55 Georgia,serif!important;margin:0 0 10px!important}
+body.scroll-mode .donate-copy .donate-head{display:block;font:700 28px/1.15 Georgia,serif!important;margin:0 0 10px!important}
+body.scroll-mode .donate .etransfer{padding:16px 12px!important;margin-top:14px!important;border-radius:14px!important}
+body.scroll-mode .donate .etransfer-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;max-width:100%!important}
+body.scroll-mode .donate .etransfer-email{display:block!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-all!important;text-align:center!important;padding:8px!important;box-sizing:border-box!important}
+body.scroll-mode .donate .copy-email{display:block!important;width:100%!important;max-width:100%!important;min-height:52px!important;margin:0!important;padding:12px 14px!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;font:700 16px/1.25 Georgia,serif!important;border-radius:12px!important;cursor:pointer}
+body.scroll-mode .donate .note-line,body.scroll-mode .donate .send-label,body.scroll-mode .donate .copy-status{max-width:100%!important;overflow-wrap:anywhere!important}
+/* Posters Side B: centred, uncropped, fit phone; actions full-width */
+body.scroll-mode .plates3{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:16px!important;max-width:100%!important;overflow:hidden!important}
+body.scroll-mode .plates3 .plate,body.scroll-mode .banner-plate{width:min(340px,92vw)!important;max-width:92vw!important;margin:0 auto!important;box-sizing:border-box!important;overflow:hidden!important}
+body.scroll-mode .plates3 .plate img,body.scroll-mode .banner-plate img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important}
+body.scroll-mode .church-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;max-width:100%!important}
+body.scroll-mode .church-actions .church-btn,body.scroll-mode .church-actions .v39-marketing-btn{display:flex!important;width:100%!important;max-width:100%!important;min-height:50px!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;box-sizing:border-box!important;margin:0!important}
+/* Accept/share counter numbers smaller again */
+body.scroll-mode .v39-counter-c{gap:7px!important}
+body.scroll-mode .v39-counter-c .win{width:56px!important;padding:7px 3px 6px!important}
+body.scroll-mode .v39-counter-c .num{font-size:30px!important}
+body.scroll-mode .v39-counter-c .lab{font-size:10px!important;margin-top:5px!important}
+</style>
+<script id="v39-donate-freely-dec21-js">(function(){
+function run(){if(!document.body.classList.contains('scroll-mode'))return;
+var c=document.querySelector('.donate-copy');
+if(c&&!c.dataset.freely){c.dataset.freely=1;c.innerHTML='<span class="donate-head">Freely given. Freely share.</span><p>Listen, download, and share \u2014 always free. Ministry should be freely given, never charged for. If this blesses you and you want to help, a gift covers the tools to make more.</p><p class="donate-fine">Personal gift by Interac e-Transfer \u00b7 no tax receipt</p>';}
+var h=document.querySelector('.donate .etransfer h3');if(h)h.textContent='Donate \u2014 Interac e-Transfer';
+var b=document.getElementById('copyEmail');if(b)b.textContent='Donate \u2014 copy e-Transfer email';
+}
+run();setTimeout(run,700);document.addEventListener('click',function(){setTimeout(run,200);},true);
+})();</script>
 </html>

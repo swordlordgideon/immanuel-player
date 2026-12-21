@@ -7974,4 +7974,36 @@ if(audio)audio.addEventListener('loadstart',function(){setTimeout(dedupe,200);})
 window.__immanuelTaskmaster={sideLocked:function(){return locked;},dedupe:dedupe,version:'dec21'};
 })();
 </script>
+<style id="v39-screenshot-audit-dec21">
+/* Gideon screenshots 12:30-12:33: deck interior was still teal, Listen buttons huge x3, mini clipped, status overflow. Force chosen A/A/C/A. */
+body.scroll-mode .deckbody,body.scroll-mode .bwin,body.scroll-mode .blabel{background:linear-gradient(180deg,#FBF3DE,#F3E3BA)!important;color:#0C4A54!important}
+body.scroll-mode .bwin{border:3px solid #B99B62!important;border-radius:14px!important}
+body.scroll-mode .tapeband{background:#0C4A54!important}
+body.scroll-mode .nkey,body.scroll-mode .deck .key{background:linear-gradient(180deg,#FFF9E8,#F1E2C4)!important;color:#0C4A54!important;border:2px solid #B99B62!important}
+body.scroll-mode #btnPlay{background:radial-gradient(circle at 35% 30%,#17616E,#0C4A54 70%)!important;color:#FFF7E6!important}
+body.scroll-mode .counter-strip,body.scroll-mode .tapepath{max-width:100%!important;overflow:hidden!important;flex-wrap:wrap!important}
+#stateLabel{white-space:normal!important;overflow-wrap:anywhere!important}
+#miniPlayer{max-width:calc(100vw - 16px)!important;right:8px!important;left:auto!important;box-sizing:border-box!important}
+dialog .v47-scripture-listen,dialog .scripture-listen,dialog .v39-scr-listen,dialog #lukeScripturePlayBtn,dialog .luke-scripture-play,.scripture-dialog button[class*="listen" i]{width:auto!important;max-width:100%!important;min-height:36px!important;padding:5px 13px!important;font:700 13.5px Georgia,serif!important;border-radius:999px!important;display:inline-flex!important}
+body.scroll-mode .share-panel .share-btn,body.scroll-mode .podShareBtn{min-height:48px!important}
+@media(max-width:480px){body.scroll-mode .deck{border-width:4px!important}body.scroll-mode .blabel h2{font-size:clamp(26px,9vw,40px)!important}}
+</style>
+<script id="v39-screenshot-audit-dec21-js">
+(function(){"use strict";
+function fix(){
+ var b=document.getElementById('previewBanner'); if(b)b.textContent='PREVIEW — not live';
+ /* one Listen per passage label inside any dialog */
+ document.querySelectorAll('dialog').forEach(function(d){var seen={};
+  d.querySelectorAll('button').forEach(function(btn){var t=(btn.textContent||'').trim().replace(/^[\u25B6\u23F8\s]+/,'');
+   if(/^(Listen|Pause)\s*\u00B7/.test(t)){var k=t.replace(/^(Listen|Pause)/,''); if(seen[k])btn.remove(); else seen[k]=btn;}});
+ });
+}
+var audio=document.getElementById('audio');
+function sync(){var el=document.getElementById('stateLabel'); if(!el||!audio)return;
+ el.textContent=audio.ended?'ENDED':(!audio.paused?'PLAYING':(audio.currentTime>0?'PAUSED':'READY'));}
+if(audio){['play','pause','ended','loadedmetadata'].forEach(function(ev){audio.addEventListener(ev,function(){setTimeout(sync,50);});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[class*="scripture"],#btnScripture'))setTimeout(fix,400);},true);
+})();
+</script>
 </html>

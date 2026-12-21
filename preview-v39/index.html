@@ -7753,4 +7753,15 @@ new MutationObserver(function(){if(pending)return;pending=true;setTimeout(functi
 document.addEventListener('click',function(){setTimeout(run,150);},true);
 })();
 </script>
+<style id="v39-sideb-consistent-tape-dec21">
+/* Side B tape: ONE constant speed. Kill fast-then-slow: click burst (.7s),
+   FF speedup, left/right duration mismatch (2.8s/2s), and JS playbackRate
+   driver fighting CSS. CSS animation overrides the inline JS transform;
+   pause freezes in place, resume continues at the same 2.4s/rev linear. */
+body.scroll-mode .native-b .reel.l .spin,body.scroll-mode .native-b .reel.r .spin{animation:v29ReelSpin 2.4s linear infinite!important;animation-play-state:paused!important;transition:none!important}
+body.scroll-mode.v29-playing .native-b .reel .spin,body.scroll-mode.b-audio-playing .native-b .reel .spin{animation-play-state:running!important}
+body.scroll-mode.v29-ff .native-b .reel .spin,body.scroll-mode.v29-burst .native-b .reel .spin{animation-duration:2.4s!important;animation-timing-function:linear!important}
+body.scroll-mode #miniPlayer .mini-reel{animation-duration:2.4s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+@media(prefers-reduced-motion:reduce){body.scroll-mode .native-b .reel .spin{animation:none!important}}
+</style>
 </html>

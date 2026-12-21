@@ -5785,7 +5785,7 @@ update();
 function curSide(){return document.body.classList.contains('scroll-mode')?'b':'a';}
 function sideURL(){var u=new URL(location.href);u.searchParams.set('side',curSide());return u.toString();}
 var want=new URLSearchParams(location.search).get('side');
-if(want==='b'){var tries=0;var iv=setInterval(function(){tries++;if(curSide()==='b'||tries>20){clearInterval(iv);return;}var f=document.getElementById('btnFlip');if(f)f.click();},500);}
+if(want==='b'||want==='a'){var goSide=function(){if(curSide()===want)return;var f=document.getElementById('btnFlip');if(f&&!f.disabled)f.click();};goSide();setTimeout(goSide,350);setTimeout(goSide,1000);setTimeout(goSide,2000);}
 document.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('a[href]');
  if(a&&/immanuel-player/.test(a.href)&&/(share|whatsapp|facebook|twitter|x\.com|mailto|telegram|pass)/i.test(a.href+' '+a.textContent)){
@@ -7303,7 +7303,7 @@ function scriptureAudio(){
   h.after(btn);
  });
 }
-function run(){killIPS();counterC();rollers();scriptureAudio();}
+function run(){killIPS();counterC();rollers();/* scriptureAudio disabled Dec21: v47 is the one Listen injector */}
 run();
 new MutationObserver(function(){run();}).observe(document.body,{childList:true,subtree:true});
 })();
@@ -7394,9 +7394,9 @@ function fixVersion(){
   if(e.children.length===0&&/preview-v42|Preview v42|v42/i.test(e.textContent||'')&&e.textContent.length<80)e.textContent=e.textContent.replace(/v42/g,'v44').replace(/V42/g,'V43');
  });
 }
-function run(){scriptureButtons();fixDownloads();fixMiniAndTape();}
+function run(){/* scriptureButtons disabled Dec21: v47 is the one Listen injector */fixDownloads();fixMiniAndTape();}
 run();fixVersion();setInterval(run,800);
-new MutationObserver(function(){scriptureButtons();}).observe(document.body,{childList:true,subtree:true});
+/* v44 scripture observer disabled Dec21 (duplicate Listen) */
 })();
 </script>
 <style id="v47-css">
@@ -7493,11 +7493,11 @@ function makeBtn(match,textFn){
 }
 function scriptureButtons(){
  /* no scripture listen buttons outside a scripture dialog */
- document.querySelectorAll('#lukeScripturePlayBtn,.luke-scripture-play,.scripture-listen').forEach(function(b){
+ document.querySelectorAll('#lukeScripturePlayBtn,.luke-scripture-play,.scripture-listen,.v39-scr-listen').forEach(function(b){
    if(!b.closest('dialog'))b.remove();
  });
  /* replace legacy in-dialog buttons with matched v46 ones */
- document.querySelectorAll('dialog .luke-scripture-play,dialog .scripture-listen').forEach(function(b){b.remove();});
+ document.querySelectorAll('dialog .luke-scripture-play,dialog .scripture-listen,dialog .v39-scr-listen').forEach(function(b){b.remove();});
  /* Side B / episode scripture dialog: one button inside, after each passage heading */
  document.querySelectorAll('#v39Scripture .body h4').forEach(function(h){
    var m=lookup(h.textContent); if(!m)return;
@@ -7920,13 +7920,27 @@ var audio=document.getElementById('audio');
 /* --- Side lock: auto-flip (side-link interval / resume cue) may fire ONCE on load.
    After that, or after any real tap on flip/play/track, programmatic flips are blocked.
    Fixes: Side A play jumping to Side B (?side=b interval re-clicking Flip, perf-clamped to 4s). --- */
-var locked=false,autoUsed=false;
-function isFlip(el){return el&&el.closest&&el.closest('#btnFlip,.flip-sticker');}
+var locked=false,autoUsed=false,allowProgUntil=0;
+var wantSide=null;try{wantSide=new URLSearchParams(location.search).get('side');}catch(err){}
+function curSideTM(){return document.body.classList.contains('scroll-mode')?'b':'a';}
+function isFlip(el){return el&&el.closest&&el.closest('#btnFlip,.flip-sticker,.nflip');}
 document.addEventListener('click',function(e){
   var flip=isFlip(e.target);
   if(flip){
-    if(e.isTrusted){locked=true;return;}
-    if(locked||autoUsed){e.preventDefault();e.stopImmediatePropagation();return;}
+    if(e.isTrusted){locked=true;
+      /* Side B .nflip handler clicks #btnFlip programmatically (untrusted):
+         allow that one synchronous follow-up click, or flip B->A is dead. */
+      if(flip.classList&&flip.classList.contains('nflip'))allowProgUntil=Date.now()+1000;
+      return;}
+    if(Date.now()<allowProgUntil){allowProgUntil=0;return;}
+    if(locked){e.preventDefault();e.stopImmediatePropagation();return;}
+    /* initial ?side= landing: retries allowed only toward the wanted side,
+       only until reached, and never after a real user tap (locked above) */
+    if(wantSide==='a'||wantSide==='b'){
+      if(curSideTM()!==wantSide)return;
+      e.preventDefault();e.stopImmediatePropagation();return;
+    }
+    if(autoUsed){e.preventDefault();e.stopImmediatePropagation();return;}
     autoUsed=true;return;
   }
   if(e.isTrusted&&e.target.closest&&e.target.closest('#btnPlay,#btnPlayAllA,.track-btn,#miniPlay'))locked=true;
@@ -7971,7 +7985,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('[class*="scripture"],#btnScripture,.track-btn,#btnFlip'))setTimeout(dedupe,350);
 },true);
 if(audio)audio.addEventListener('loadstart',function(){setTimeout(dedupe,200);});
-window.__immanuelTaskmaster={sideLocked:function(){return locked;},dedupe:dedupe,version:'dec21'};
+window.__immanuelTaskmaster={sideLocked:function(){return locked;},side:curSideTM,dedupe:dedupe,version:'dec21'};
 })();
 </script>
 <style id="v39-screenshot-audit-dec21">
@@ -8004,6 +8018,48 @@ function sync(){var el=document.getElementById('stateLabel'); if(!el||!audio)ret
 if(audio){['play','pause','ended','loadedmetadata'].forEach(function(ev){audio.addEventListener(ev,function(){setTimeout(sync,50);});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[class*="scripture"],#btnScripture'))setTimeout(fix,400);},true);
+})();
+</script>
+<style id="v39-flip-listen-fix-dec21-css">
+/* exactly one slim Listen pill per passage; legacy injectors hidden even if re-added */
+.v39-scr-listen{display:none!important}
+dialog .v47-scripture-listen{width:auto!important;max-width:100%!important;min-height:36px!important;padding:5px 13px!important;font:700 13.5px Georgia,serif!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:6px}
+</style>
+<script id="v39-flip-listen-fix-dec21">
+(function(){"use strict";
+/* Dedupe guard: one Listen/Pause pill per passage per dialog, every state.
+   Prefer the playing one (don't orphan its audio), else the v47 matched-clip pill. */
+function refOf(b){
+  var t=(b.textContent||'').replace(/\s+/g,' ').trim();
+  var m=t.match(/^(?:\u25B6|\u23F8|\u275A\u275A)?\s*(?:Listen|Pause)\s*\u00B7\s*(.+)$/);
+  return m?m[1].trim().toLowerCase():null;
+}
+function dedupeListen(){
+  document.querySelectorAll('dialog').forEach(function(d){
+    var groups={};
+    d.querySelectorAll('button').forEach(function(b){
+      var r=refOf(b); if(!r)return;
+      (groups[r]=groups[r]||[]).push(b);
+    });
+    Object.keys(groups).forEach(function(r){
+      var list=groups[r]; if(list.length<2)return;
+      var keep=list.filter(function(b){return b.classList.contains('playing')||/Pause/.test(b.textContent||'');})[0]
+        ||list.filter(function(b){return b.classList.contains('v47-scripture-listen');})[0]
+        ||list[0];
+      list.forEach(function(b){if(b!==keep)b.remove();});
+    });
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dedupeListen);else dedupeListen();
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('[class*="scripture"],#btnScripture,.track-btn')){
+    setTimeout(dedupeListen,0);setTimeout(dedupeListen,200);setTimeout(dedupeListen,700);
+  }
+},true);
+if(window.MutationObserver&&document.body){
+  new MutationObserver(function(){dedupeListen();}).observe(document.body,{childList:true,subtree:true});
+}
+window.__immanuelListenDedupe=dedupeListen;
 })();
 </script>
 </html>

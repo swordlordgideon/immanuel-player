@@ -7899,4 +7899,79 @@ body.scroll-mode *{scroll-behavior:auto!important}
 body.scroll-mode img{animation:none!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="v39-taskmaster-dec21-css">
+/* Gideon Dec21: scrub restored (v37 hid #seek), big touch target, both sides */
+.tapepath .seekwrap{display:flex!important;align-items:center;gap:8px;flex:1 1 220px;min-width:180px}
+.tapepath .seekbox{display:block!important;flex:1;position:relative}
+#seek{display:block!important;width:100%!important;height:30px!important;min-height:30px;pointer-events:auto!important;touch-action:pan-x;cursor:pointer;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#E07A5F var(--fill,0%),rgba(247,239,219,.30) var(--fill,0%))!important;border-radius:99px;outline-offset:3px}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#F7EED6;border:3px solid #0C4A54;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+#seek::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#F7EED6;border:3px solid #0C4A54}
+#miniSeek{height:24px!important;pointer-events:auto!important;touch-action:pan-x}
+/* optimize/flicker: no will-change storms, lazy below-fold rendering */
+*{will-change:auto!important}
+.art-sec,.advanced,.share-panel,.donate,.tearoff{content-visibility:auto;contain-intrinsic-size:auto 520px}
+img{decoding:async}
+</style>
+<script id="v39-taskmaster-dec21">
+(function(){
+"use strict";
+var audio=document.getElementById('audio');
+/* --- Side lock: auto-flip (side-link interval / resume cue) may fire ONCE on load.
+   After that, or after any real tap on flip/play/track, programmatic flips are blocked.
+   Fixes: Side A play jumping to Side B (?side=b interval re-clicking Flip, perf-clamped to 4s). --- */
+var locked=false,autoUsed=false;
+function isFlip(el){return el&&el.closest&&el.closest('#btnFlip,.flip-sticker');}
+document.addEventListener('click',function(e){
+  var flip=isFlip(e.target);
+  if(flip){
+    if(e.isTrusted){locked=true;return;}
+    if(locked||autoUsed){e.preventDefault();e.stopImmediatePropagation();return;}
+    autoUsed=true;return;
+  }
+  if(e.isTrusted&&e.target.closest&&e.target.closest('#btnPlay,#btnPlayAllA,.track-btn,#miniPlay'))locked=true;
+},true);
+/* --- Scrub: responsive seek on main + mini, debounced for remote podcast files --- */
+function wireSeek(el){
+  if(!el||!audio||el.dataset.tmSeek)return;el.dataset.tmSeek='1';
+  var timer=null;
+  function apply(){
+    if(!isFinite(audio.duration)||audio.duration<=0)return;
+    var t=audio.duration*(+el.value)/1000;
+    try{audio.currentTime=Math.min(t,Math.max(0,audio.duration-0.05));}catch(err){}
+    el.style.setProperty('--fill',((+el.value)/10)+'%');
+  }
+  el.addEventListener('input',function(){el.style.setProperty('--fill',((+el.value)/10)+'%');clearTimeout(timer);timer=setTimeout(apply,120);});
+  el.addEventListener('change',function(){clearTimeout(timer);apply();});
+  el.addEventListener('pointerup',function(){clearTimeout(timer);apply();});
+}
+wireSeek(document.getElementById('seek'));wireSeek(document.getElementById('miniSeek'));
+/* --- Dedupe: one Listen per passage (screenshots showed 3x Genesis 1), one sleeve art on --- */
+function dedupe(){
+  document.querySelectorAll('dialog,.scripture-box,#scriptureBox').forEach(function(box){
+    var seen={};
+    box.querySelectorAll('button').forEach(function(b){
+      var t=(b.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+      if(t.indexOf('listen')!==0)return;
+      if(seen[t]){b.remove();}else seen[t]=1;
+    });
+  });
+  document.querySelectorAll('.sleeve .art').forEach(function(art){
+    var seen={},on=null;
+    art.querySelectorAll('img').forEach(function(img){
+      var key=img.getAttribute('src')||'';
+      if(key&&seen[key]){img.remove();return;}
+      seen[key]=1;
+      if(img.classList.contains('on')){if(on)img.classList.remove('on');else on=img;}
+    });
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dedupe);else dedupe();
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('[class*="scripture"],#btnScripture,.track-btn,#btnFlip'))setTimeout(dedupe,350);
+},true);
+if(audio)audio.addEventListener('loadstart',function(){setTimeout(dedupe,200);});
+window.__immanuelTaskmaster={sideLocked:function(){return locked;},dedupe:dedupe,version:'dec21'};
+})();
+</script>
 </html>

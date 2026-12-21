@@ -2,7 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script id="v39-phone-slim-dec20">(function(){var o=window.setInterval;window.setInterval=function(f,d){return o(f,Math.max(d||0,1000));};document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img').forEach(function(i){i.loading='lazy';i.decoding='async';});document.querySelectorAll('audio,video').forEach(function(a){a.preload='none';});});})();</script>
+<script id="v39-phone-slim-dec20">/* perf guard: coalesce observer/poll/timeupdate storms that froze phones */
+(function(){
+var _si=window.setInterval;
+window.setInterval=function(f,d){return _si(f,Math.max(d||0,4000));};
+var MO=window.MutationObserver;
+if(MO){window.MutationObserver=function(cb){var last=0,timer=null,pending=null;
+function run(recs,obs){last=Date.now();pending=null;try{cb(recs,obs);}catch(e){}}
+var wrapped=function(recs,obs){var now=Date.now(),wait=1500-(now-last);
+if(wait<=0){run(recs,obs);}else{pending=[recs,obs];if(!timer){timer=setTimeout(function(){timer=null;if(pending)run(pending[0],pending[1]);},wait);}}};
+return new MO(wrapped);};}
+var raf=window.requestAnimationFrame.bind(window),lastFrame=0;
+window.requestAnimationFrame=function(cb){return raf(function(t){if(t-lastFrame<66){setTimeout(function(){raf(cb);},66-(t-lastFrame));}else{lastFrame=t;cb(t);}});};
+var ael=EventTarget.prototype.addEventListener;
+EventTarget.prototype.addEventListener=function(type,fn,opt){
+if((type==='timeupdate'||type==='scroll')&&typeof fn==='function'){
+var last=0,timer=null,self=this,orig=fn;
+fn=function(ev){var now=Date.now();if(now-last>=500){last=now;return orig.call(self,ev);}
+if(!timer){timer=setTimeout(function(){timer=null;last=Date.now();orig.call(self,ev);},500-(now-last));}};}
+return ael.call(this,type,fn,opt);};
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('img').forEach(function(i){i.loading='lazy';i.decoding='async';});
+document.querySelectorAll('audio,video').forEach(function(a){a.preload='none';});});
+})();
+</script><style id="v39-perf-css">*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (max-width:820px){*{animation-duration:0.01s!important;animation-iteration-count:1!important;transition-duration:0.05s!important}}</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">

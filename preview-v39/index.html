@@ -7819,4 +7819,32 @@ var b=document.getElementById('copyEmail');if(b)b.textContent='Donate \u2014 cop
 }
 run();setTimeout(run,700);document.addEventListener('click',function(){setTimeout(run,200);},true);
 })();</script>
+<style id="v39-donate-a-scroll-dec21">
+/* Gideon Dec21: donation Option A chosen, Side B theme = ancient scroll.
+   Cream parchment, teal ink, orange button, rolled scroll edges. Side B only. */
+body.scroll-mode .donate{position:relative!important;overflow:visible!important;background:linear-gradient(180deg,#FBF3DE 0%,#F7EED6 55%,#EFE0C2 100%)!important;border:2px solid #0C4A54!important;outline:1px solid rgba(12,74,84,.55)!important;outline-offset:-7px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(43,29,20,.22),inset 0 0 38px rgba(198,164,94,.28)!important;color:#0C4A54!important;padding:30px 22px 28px!important;margin-top:18px!important;margin-bottom:18px!important}
+body.scroll-mode .donate::before,body.scroll-mode .donate::after{content:"";position:absolute;left:14px;right:14px;height:15px;border-radius:999px;background:linear-gradient(180deg,#14616E 0%,#0C4A54 45%,#07333C 100%);box-shadow:0 2px 5px rgba(7,51,60,.35),inset 0 2px 2px rgba(247,239,219,.35);z-index:2}
+body.scroll-mode .donate::before{top:-9px}
+body.scroll-mode .donate::after{bottom:-9px}
+body.scroll-mode .donate .v47-donate-art{display:none!important}
+body.scroll-mode .donate-copy{color:#0C4A54!important}
+body.scroll-mode .donate-copy .donate-head{color:#0C4A54!important;font:700 clamp(26px,7vw,34px)/1.12 Georgia,serif!important;letter-spacing:.01em!important;margin:2px 0 8px!important;padding-bottom:10px!important;background:linear-gradient(90deg,transparent,#E85A17,transparent) bottom center/72% 2px no-repeat!important}
+body.scroll-mode .donate-copy p{color:#174A52!important;font:400 15.5px/1.55 Georgia,serif!important;max-width:34em!important;margin:0 auto 8px!important}
+body.scroll-mode .donate-copy .donate-fine{color:#6B5433!important;font-size:12.5px!important;margin-top:2px!important}
+body.scroll-mode .donate-icons{display:flex!important;justify-content:center!important;gap:34px!important;margin:12px 0 10px!important}
+body.scroll-mode .donate-icons span{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1.5px solid #0C4A54!important;border-radius:50%!important;color:#0C4A54!important;font:700 19px Georgia,serif!important;background:rgba(251,243,222,.65)!important}
+body.scroll-mode .donate .etransfer{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 2px 2px!important;margin-top:8px!important}
+body.scroll-mode .donate .etransfer h3{color:#0C4A54!important;font:700 15px Georgia,serif!important;letter-spacing:.04em!important;text-transform:uppercase!important;margin:0 0 10px!important}
+body.scroll-mode .donate .copy-email{background:linear-gradient(180deg,#EE6A22,#D9530F)!important;color:#FFF7E6!important;border:1px solid #B5440B!important;border-radius:10px!important;box-shadow:0 4px 10px rgba(201,74,16,.35)!important;font:700 16px/1.25 Georgia,serif!important}
+body.scroll-mode .donate .etransfer-email{background:transparent!important;color:#0C4A54!important;font:600 15px Georgia,serif!important;padding:4px!important}
+body.scroll-mode .donate .note-line,body.scroll-mode .donate .send-label,body.scroll-mode .donate .copy-status{color:#6B5433!important}
+@media(max-width:420px){body.scroll-mode .donate{padding:28px 16px 26px!important}body.scroll-mode .donate-icons{gap:22px!important}}
+</style>
+<script id="v39-donate-a-scroll-dec21-js">(function(){
+function run(){if(!document.body.classList.contains('scroll-mode'))return;
+var c=document.querySelector('.donate-copy');
+if(c&&!c.querySelector('.donate-icons')){var d=document.createElement('div');d.className='donate-icons';d.setAttribute('aria-hidden','true');d.innerHTML='<span>\u266A</span><span>\u2193</span><span>\u2934</span>';var h=c.querySelector('.donate-head');if(h&&h.nextSibling)c.insertBefore(d,h.nextSibling);else c.appendChild(d);}
+}
+run();setTimeout(run,800);document.addEventListener('click',function(){setTimeout(run,250);},true);
+})();</script>
 </html>

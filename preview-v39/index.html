@@ -6094,9 +6094,6 @@ function run(){
 run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 document.addEventListener('click',function(){setTimeout(run,120);setTimeout(run,600);},true);
 })();</script>
-</body>');w.document.close();}},true);
-})();
-</script>
 <style id="v29-css">
 /* v29: restore loved Side A donate (parchment original); v28 teal/Georgia was global and leaked onto Side A.
    Side B (scroll-mode) keeps cream-on-teal readable. Nothing else on Side A touched. */
@@ -7891,5 +7888,15 @@ body.scroll-mode .advanced summary{font-family:Georgia,serif!important;color:#3A
 body.scroll-mode .advanced li,body.scroll-mode .advanced .dl-row{background:repeating-linear-gradient(93deg,#B07A3F 0 16px,#9A6530 16px 26px,#A9713A 26px 42px)!important;color:#FFF7E6!important;border:1px solid #7A4E22!important;border-radius:10px!important}
 body.scroll-mode .advanced li a,body.scroll-mode .advanced li button{color:#FFF7E6!important}
 body.scroll-mode .advanced li[aria-disabled="true"],body.scroll-mode .advanced .locked,body.scroll-mode .advanced .is-locked{background:#EFE0C2!important;color:#B99B62!important;opacity:.55!important;filter:grayscale(.4)!important}
+</style>
+<style id="v39-anti-flicker-dec21">
+/* Gideon Dec21: flickering/bouncing. Kill ambient infinite animations that move/flicker panels; keep only steady reel spin. Side B focus, harmless Side A. */
+html{overflow-anchor:none!important;scrollbar-gutter:stable}
+body.scroll-mode .sheet,body.scroll-mode .stage,body.scroll-mode .podcast-panel,body.scroll-mode .tracks,body.scroll-mode .lyrics-panel,body.scroll-mode .story-map,body.scroll-mode .tearoff,body.scroll-mode .take,body.scroll-mode .advanced,body.scroll-mode .donate,body.scroll-mode .share-panel{animation:none!important;transform:none!important;transition:none!important;will-change:auto!important}
+#candleGlow,#fireEdge,#dustMotes,#emberField,#smokeWisps,#mapHalo{display:none!important;animation:none!important}
+.tapewiggle,.flip-nudge,.flip-bar.prompt .flip-btn,.big-btn .doodle,.lamp.on,.rec-dot{animation:none!important}
+body.scroll-mode *{scroll-behavior:auto!important}
+body.scroll-mode img{animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </html>

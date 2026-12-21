@@ -7232,14 +7232,14 @@ document.addEventListener('click',function(){setTimeout(ensure,80);},true);
 <style id="v39-gideon-dec20-css">
 /* Counter C: square tape-counter windows */
 [data-faith-tally]{display:flex!important;gap:10px;justify-content:center;align-items:stretch;background:transparent!important;border:0!important;box-shadow:none!important}
-.v39-counter-c{display:flex;gap:14px;justify-content:center;align-items:flex-start;background:transparent}
-.v39-counter-c .win{background:#F7EFDB;color:#174A52;border:2px solid #2A6B74;border-radius:8px;width:92px;padding:14px 6px 10px;text-align:center;box-shadow:inset 0 0 0 4px #EFE3C8,inset 0 2px 6px rgba(23,74,82,.25)}
-.v39-counter-c .num{display:block;font:400 52px/1 Georgia,serif;color:#E8641C}
-.v39-counter-c .lab{display:block;margin-top:10px;font:400 13px Georgia,serif;letter-spacing:.02em;color:#174A52;text-transform:none}
+.v39-counter-c{display:flex;gap:10px;justify-content:center;align-items:flex-start;background:transparent}
+.v39-counter-c .win{background:#F7EFDB;color:#174A52;border:2px solid #2A6B74;border-radius:8px;width:72px;padding:10px 4px 8px;text-align:center;box-shadow:inset 0 0 0 4px #EFE3C8,inset 0 2px 6px rgba(23,74,82,.25)}
+.v39-counter-c .num{display:block;font:400 40px/1 Georgia,serif;color:#E8641C}
+.v39-counter-c .lab{display:block;margin-top:7px;font:400 11px Georgia,serif;letter-spacing:.02em;color:#174A52;text-transform:none}
 /* Remove jump/previous-next buttons on Side B; scroll rollers do it */
 body.scroll-mode .skip{display:none!important}
 .v39-scroll-rollers{display:none}
-body.scroll-mode .v39-scroll-rollers{display:flex;justify-content:space-between;gap:12px;margin:10px 0}
+body.scroll-mode .v39-scroll-rollers{display:none!important} /* Gideon Dec21: scroll strip removed */
 .v39-roller{flex:1;cursor:pointer;border:3px solid #7a3b12;border-radius:999px;padding:12px 8px;background:linear-gradient(90deg,#7a3b12,#D4A94E 18%,#F6EEDD 50%,#D4A94E 82%,#7a3b12);color:#102A33;font-weight:800;letter-spacing:.04em}
 .v39-roller small{display:block;font-weight:600;font-size:11px}
 /* Scripture Listen inside the reader only */
@@ -7268,7 +7268,7 @@ function counterC(){
  });
 }
 /* 3) Scroll rollers replace jump/previous */
-function rollers(){
+function rollers(){ return; /* Gideon Dec21: Side B scroll strip removed */
  if(document.querySelector('.v39-scroll-rollers')) return;
  var panel=document.getElementById('podcastPanel'); if(!panel) return;
  var wrap=document.createElement('div'); wrap.className='v39-scroll-rollers';

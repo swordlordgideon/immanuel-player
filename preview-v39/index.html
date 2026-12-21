@@ -5825,18 +5825,28 @@ function fix(){
 fix();setInterval(fix,800);
 })();
 </script>
-<style id="v38e">#btnPlayAllA{display:block;margin:10px auto 0;padding:12px 26px;border-radius:999px;border:2px solid #D4A94E;background:linear-gradient(180deg,#174A52,#102A33);color:#F1E3C2;font-weight:700;font-size:16px;cursor:pointer}body.scroll-mode #btnPlayAllA{display:none!important}</style>
+<style id="v38e">#btnPlayAllA{display:block;margin:10px auto 0;padding:12px 26px;border-radius:999px;border:2px solid #D4A94E;background:linear-gradient(180deg,#174A52,#102A33);color:#F1E3C2;font-weight:700;font-size:16px;cursor:pointer}body.scroll-mode #btnPlayAllA{display:none!important}body.playall-a .spin,body.playall-a .reel,body.playall-a .mini-reel{animation-play-state:paused!important}</style>
 <script id="v38e-js">
 (function(){
+/* Play all 8 songs on a DEDICATED lightweight audio element.
+   Using the main #audio froze Gideon's phone: play/timeupdate fired dozens of
+   sync handlers + MutationObservers that rescan the whole page. */
 var files=['immanuel-04-root-of-jesse.mp3','immanuel-08-shadow-of-rome.mp3','immanuel-11-gabriels-announcement.mp3','immanuel-19-shepherds-beneath-the-stars.mp3','immanuel-22-star-of-the-east.mp3','immanuel-25-flight-into-egypt.mp3','immanuel-27-out-of-egypt.mp3','immanuel-28-nazareth.mp3'];
-var audio=document.getElementById('audio');if(!audio)return;
-var btn=document.createElement('button');btn.id='btnPlayAllA';btn.type='button';btn.textContent='▶ Play all · 8 songs';
+var main=document.getElementById('audio');
+var btn=document.createElement('button');btn.id='btnPlayAllA';btn.type='button';btn.textContent='\u25B6 Play all \u00B7 8 songs';
 var tp=document.querySelector('.tapepath');if(tp&&tp.parentNode)tp.parentNode.insertBefore(btn,tp.nextSibling);
+var player=new Audio();player.preload='none';
 var idx=-1,active=false;
-function play(i){idx=i;audio.src='https://swordlordgideon.github.io/immanuel/media/'+files[i];var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}
-btn.addEventListener('click',function(){active=true;play(0);});
-audio.addEventListener('ended',function(e){if(active&&idx>=0&&idx<7){e.stopImmediatePropagation();play(idx+1);}else if(active){active=false;}},true);
-window.__playAllA=function(){return{active:active,idx:idx}};
+function label(){btn.textContent=active?('\u23F8 Song '+(idx+1)+' of 8 \u00B7 tap to stop'):'\u25B6 Play all \u00B7 8 songs';}
+function play(i){idx=i;player.src='https://swordlordgideon.github.io/immanuel/media/'+files[i];label();var pr=player.play();if(pr&&pr.catch)pr.catch(function(){active=false;label();});}
+function stop(){active=false;idx=-1;player.pause();player.removeAttribute('src');player.load();document.body.classList.remove('playall-a');label();}
+btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(active){stop();return;}
+ if(main&&!main.paused)main.pause();
+ active=true;document.body.classList.add('playall-a');play(0);},true);
+player.addEventListener('ended',function(){if(!active)return;if(idx<7)play(idx+1);else stop();});
+player.addEventListener('error',function(){if(active&&idx<7)play(idx+1);else if(active)stop();});
+window.__playAllA=function(){return{active:active,idx:idx,src:player.src,paused:player.paused}};
 })();
 </script>
 

@@ -1824,6 +1824,27 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 .faith-share-status{margin-top:12px;font-size:12.5px;letter-spacing:.05em;
   text-transform:uppercase;min-height:18px}
 .faith-share-status b{color:var(--orange-deep)}
+/* Alpha: one simple next step, taped under "connect" */
+.faith-step p.faith-alpha{margin-top:14px;max-width:none;display:flex;flex-wrap:wrap;
+  align-items:center;gap:10px 16px;padding:13px 16px;transform:rotate(.3deg);
+  background-color:#fdf6e3;background-image:var(--grain),var(--fiber);
+  border:2px dashed rgba(147,54,10,.55);border-radius:var(--wobble-sm);
+  box-shadow:3px 4px 0 rgba(12,74,84,.13)}
+.faith-alpha span{flex:1 1 220px}
+.faith-alpha-btn{display:inline-flex;align-items:center;min-height:44px;flex:none;
+  font-family:"Caveat",cursive;font-weight:700;font-size:22px;line-height:1;
+  color:var(--teal-deep);text-decoration:none;padding:9px 16px 10px;transform:rotate(-.7deg);
+  background:repeating-linear-gradient(97deg,rgba(247,239,219,.28) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(115deg,rgba(232,90,23,.18) 0 2px,transparent 2px 7px),
+    linear-gradient(rgba(240,178,96,.58),rgba(236,166,84,.52));
+  border:2px solid rgba(147,54,10,.55);border-radius:var(--wobble-sm);
+  box-shadow:2px 3px 0 rgba(12,74,84,.20);
+  transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.faith-alpha-btn:hover{transform:rotate(0) translateY(-2px);
+  box-shadow:4px 6px 0 rgba(12,74,84,.22)}
+.faith-alpha-btn:active{transform:rotate(.4deg) translateY(1px)}
+.faith-alpha-btn:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.faith-alpha-btn{transition:none}}
 /* ---- listen & pray along: one slim bar, ~64px, fully readable ---- */
 .faith-listen{position:relative;flex:none;margin-top:8px;padding:5px 10px 8px;transform:rotate(-.3deg);
   background-color:rgba(20,97,110,.10);
@@ -2679,6 +2700,7 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
                 <blockquote>“Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another: and so much the more, as ye see the day approaching.”</blockquote>
                 <cite>Hebrews 10:25 · King James Version</cite>
               </div>
+              <p class="faith-alpha"><span>New or curious? <b>Alpha</b> walks through the basics of Christianity, with room for your questions.</span><a class="faith-alpha-btn" href="https://www.alphacanada.org/attend" target="_blank" rel="noopener" aria-label="Find an Alpha course near you at Alpha Canada (opens in a new tab)">Find an Alpha near you ↗</a></p>
             </div>
           </div>
 

@@ -1,0 +1,166 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sword Lord Gideon//IMMANUEL Side B//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IMMANUEL — Side B holiday listen dates
+BEGIN:VEVENT
+UID:immanuel-b01-20261201@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B01 — Chapter 01 · In the Beginning
+  — A Prologue to Advent
+DESCRIPTION:Listen to B01: Chapter 01 · In the Beginning — A Prologue 
+ to Advent — IMMANUEL radio theatre\, Side B.\nhttps://swordlordgideon.
+ github.io/immanuel-player/?track=9\n\nJust the music (Side A): https://s
+ wordlordgideon.github.io/immanuel-player/?side=a\nStraight to the radio 
+ theatre (Side B): https://swordlordgideon.github.io/immanuel-player/?sid
+ e=b\n\nFreely you have received\, freely give. Rooted in Scripture. Made
+  for the road. — Sword Lord Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=9
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B01 — Chapter 01 · In th
+ e Beginning — A Prologue to Advent
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immanuel-b02-20261215@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B02 — Chapter 02 · The Light of Ded
+ ication
+DESCRIPTION:Listen to B02: Chapter 02 · The Light of Dedication — IMMA
+ NUEL radio theatre\, Side B.\nhttps://swordlordgideon.github.io/immanuel
+ -player/?track=10\n\nJust the music (Side A): https://swordlordgideon.gi
+ thub.io/immanuel-player/?side=a\nStraight to the radio theatre (Side B):
+  https://swordlordgideon.github.io/immanuel-player/?side=b\n\nFreely you
+  have received\, freely give. Rooted in Scripture. Made for the road. 
+ — Sword Lord Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=10
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B02 — Chapter 02 · The L
+ ight of Dedication
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immanuel-b03-20261221@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B03 — Chapter 03 · The Annunciation
+DESCRIPTION:Listen to B03: Chapter 03 · The Annunciation — IMMANUEL ra
+ dio theatre\, Side B.\nhttps://swordlordgideon.github.io/immanuel-player
+ /?track=11\n\nJust the music (Side A): https://swordlordgideon.github.io
+ /immanuel-player/?side=a\nStraight to the radio theatre (Side B): https:
+ //swordlordgideon.github.io/immanuel-player/?side=b\n\nFreely you have r
+ eceived\, freely give. Rooted in Scripture. Made for the road. — Sword
+  Lord Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=11
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B03 — Chapter 03 · The A
+ nnunciation
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immanuel-b04-20261225@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B04 — Chapter 04 · The Birth of Yes
+ hua
+DESCRIPTION:Listen to B04: Chapter 04 · The Birth of Yeshua — IMMANUEL
+  radio theatre\, Side B.\nhttps://swordlordgideon.github.io/immanuel-pla
+ yer/?track=12\n\nJust the music (Side A): https://swordlordgideon.github
+ .io/immanuel-player/?side=a\nStraight to the radio theatre (Side B): htt
+ ps://swordlordgideon.github.io/immanuel-player/?side=b\n\nFreely you hav
+ e received\, freely give. Rooted in Scripture. Made for the road. — Sw
+ ord Lord Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=12
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B04 — Chapter 04 · The B
+ irth of Yeshua
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immanuel-b05-20270106@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B05 — Chapter 05 · The Journey of t
+ he Magi
+DESCRIPTION:Listen to B05: Chapter 05 · The Journey of the Magi — IMMA
+ NUEL radio theatre\, Side B.\nhttps://swordlordgideon.github.io/immanuel
+ -player/?track=13\n\nJust the music (Side A): https://swordlordgideon.gi
+ thub.io/immanuel-player/?side=a\nStraight to the radio theatre (Side B):
+  https://swordlordgideon.github.io/immanuel-player/?side=b\n\nFreely you
+  have received\, freely give. Rooted in Scripture. Made for the road. 
+ — Sword Lord Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=13
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B05 — Chapter 05 · The J
+ ourney of the Magi
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immanuel-b06-20270113@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B06 — Chapter 06 · Flight and Retur
+ n
+DESCRIPTION:Listen to B06: Chapter 06 · Flight and Return — IMMANUEL r
+ adio theatre\, Side B.\nhttps://swordlordgideon.github.io/immanuel-playe
+ r/?track=14\n\nJust the music (Side A): https://swordlordgideon.github.i
+ o/immanuel-player/?side=a\nStraight to the radio theatre (Side B): https
+ ://swordlordgideon.github.io/immanuel-player/?side=b\n\nFreely you have 
+ received\, freely give. Rooted in Scripture. Made for the road. — Swor
+ d Lord Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=14
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B06 — Chapter 06 · Fligh
+ t and Return
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immanuel-b07-20270120@swordlordgideon.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ IMMANUEL Side B · B07 — Chapter 07 · God With Us
+DESCRIPTION:Listen to B07: Chapter 07 · God With Us — IMMANUEL radio t
+ heatre\, Side B.\nhttps://swordlordgideon.github.io/immanuel-player/?tra
+ ck=15\n\nJust the music (Side A): https://swordlordgideon.github.io/imma
+ nuel-player/?side=a\nStraight to the radio theatre (Side B): https://swo
+ rdlordgideon.github.io/immanuel-player/?side=b\n\nFreely you have receiv
+ ed\, freely give. Rooted in Scripture. Made for the road. — Sword Lord
+  Gideon / CHANOKH
+URL:https://swordlordgideon.github.io/immanuel-player/?track=15
+BEGIN:VALARM
+TRIGGER:-PT9H
+ACTION:DISPLAY
+DESCRIPTION:Today: 🎙️ IMMANUEL Side B · B07 — Chapter 07 · God W
+ ith Us
+END:VALARM
+END:VEVENT
+END:VCALENDAR

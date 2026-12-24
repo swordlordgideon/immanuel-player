@@ -558,6 +558,7 @@ footer{border-top:2.5px dashed rgba(12,74,84,.55)}
 .advanced li{display:flex;align-items:center;gap:12px;padding:9px 4px;
   border-bottom:1.5px dashed rgba(12,74,84,.28);font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}
 .advanced li:last-child{border-bottom:0}
+.advanced li[hidden]{display:none!important}
 .advanced .no{font-weight:600;color:var(--orange-deep);width:36px;flex:none;white-space:nowrap}
 .advanced .dur{opacity:.8}
 .advanced a.dl{margin-left:auto;flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
@@ -1641,12 +1642,41 @@ button.ref:focus-visible{outline:2.5px dashed var(--orange-deep);outline-offset:
 /* ---- poster viewer: browse full-size posters, tape keeps playing ---- */
 .poster-dialog{width:min(760px,calc(100vw - 20px))}
 .poster-card{padding:22px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.poster-full{display:block;width:100%;height:auto;min-height:0;max-height:calc(100dvh - 230px);
+.poster-full{display:block;width:100%;height:auto;min-height:0;max-height:calc(100dvh - 335px);
   object-fit:contain;margin-top:12px;border-radius:4px;
   box-shadow:0 14px 30px rgba(36,28,16,.35)}
 .poster-cap{font-family:"Caveat",cursive;font-weight:700;font-size:25px;line-height:1.15;
   color:var(--teal-deep);text-align:center;margin-top:13px}
+.poster-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  flex-wrap:wrap;margin-top:12px}
+.poster-qr{display:flex;align-items:center;gap:10px;min-width:0}
+.poster-qr img{width:62px;height:62px;flex:none;background:#fff;padding:4px;
+  border:2px solid rgba(12,74,84,.75);border-radius:6px;box-sizing:border-box}
+.poster-qr span{font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1.45;
+  color:var(--teal-deep);max-width:190px}
+.poster-print{flex:1 1 210px;min-height:54px;font-size:23px;
+  background-color:var(--orange);color:#fff8ea;border-color:#93360a;
+  text-shadow:1.5px 1.5px 0 rgba(90,32,4,.45)}
+.poster-print:hover:not(:disabled){background-color:var(--orange-deep);color:#fff8ea}
+.poster-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;
+  text-decoration:none;box-sizing:border-box}
 .poster-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+/* ---- print one poster, full A4 page, QR and all ---- */
+.poster-print-sheet{display:none}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  body>*:not(.poster-print-sheet){display:none!important}
+  body{background:#fff!important}
+  .poster-print-sheet{display:block;color:#12333a;font-family:Georgia,serif}
+  .poster-print-sheet img.poster-print-img{display:block;width:100%;height:auto;
+    max-height:232mm;object-fit:contain;margin:0 auto}
+  .poster-print-foot{display:flex;align-items:center;gap:6mm;margin-top:6mm}
+  .poster-print-foot img{width:32mm;height:32mm;flex:none}
+  .poster-print-foot .pp-title{font-size:16pt;font-weight:bold;line-height:1.2}
+  .poster-print-foot .pp-scan{font-size:12pt;margin-top:2mm}
+  .poster-print-foot .pp-url{font-size:10pt;margin-top:1.5mm;word-break:break-all}
+  .poster-print-foot .pp-free{font-size:10pt;font-style:italic;margin-top:1.5mm}
+}
 .poster-count{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
   letter-spacing:.14em;color:var(--teal-mid)}
 .poster-nav .sd-voice-btn{min-height:48px}
@@ -2240,7 +2270,7 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
       <a class="big-btn download top-download" id="btnDownloadAlbum" href="https://swordlordgideon.github.io/immanuel-player/IMMANUEL-album.zip" download="IMMANUEL-album.zip" aria-label="Download album here — all 8 songs in one ZIP, one click"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M19.5 3.5 C20.2 9,19.4 14.5,20 20.5"/><path d="M12 14.5 L20 22.5 L28.5 14"/><path d="M5.5 27.5 L34.5 26.5 L34 36.5 L6 37.5 Z"/><circle cx="13.5" cy="32" r="2.7"/><circle cx="26.5" cy="31.8" r="2.7"/><path d="M16.2 32 L23.8 31.9"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE A</span><span class="tb-text"><span class="tb-label ink-hand">One-click ZIP</span><small>8 songs · 19:37</small></span><span class="lbl-corner br" aria-hidden="true">001</span></a>
 <button class="big-btn download top-download" id="btnDownloadSideB" type="button" hidden aria-label="Download Side B podcasts here — all released episodes in one ZIP, one click"><svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M19.5 3.5 C20.2 9,19.4 14.5,20 20.5"/><path d="M12 14.5 L20 22.5 L28.5 14"/><path d="M5.5 27.5 L34.5 26.5 L34 36.5 L6 37.5 Z"/><circle cx="13.5" cy="32" r="2.7"/><circle cx="26.5" cy="31.8" r="2.7"/><path d="M16.2 32 L23.8 31.9"/></svg><span class="lbl-corner tl" aria-hidden="true">SIDE B</span><span class="tb-text"><span class="tb-label ink-hand">One-click ZIP</span><small id="sideBdlSmall">episodes out now</small></span><span class="lbl-corner br" aria-hidden="true">002</span></button>
       <details class="advanced top-advanced" id="advancedDownloadsTop">
-        <summary>Advanced — individual songs & episodes (free)</summary>
+        <summary>Advanced — individual songs (free)</summary>
         <ul id="dlListTop"></ul>
       </details>
       <p class="dl-status top-status" id="dlStatusTop" role="status" aria-live="polite"></p>
@@ -2527,6 +2557,16 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
       <p class="sd-kicker"><span class="sq" aria-hidden="true"></span>Poster · full size</p>
       <img class="poster-full" id="posterImg" alt="">
       <p class="poster-cap" id="posterCap"></p>
+      <div class="poster-actions">
+        <div class="poster-qr">
+          <img id="posterQr" alt="">
+          <span id="posterQrLabel"></span>
+        </div>
+        <button class="sd-voice-btn poster-print" id="posterPrint" type="button"
+          aria-label="Print this poster full page on A4, with its QR code">Print A4 · full poster</button>
+        <a class="sd-voice-btn poster-pdf" id="posterPdf" href="#" target="_blank" rel="noopener"
+          aria-label="Open this poster as a full A4 PDF, with its QR code">A4 PDF</a>
+      </div>
       <div class="poster-nav">
         <button class="sd-voice-btn" id="posterPrev" type="button" aria-label="Previous poster">◀ Prev</button>
         <span class="poster-count" id="posterCount" role="status"></span>
@@ -2705,7 +2745,7 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
     </div>
     <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     <details class="advanced" id="advancedDownloads">
-      <summary>Advanced downloads — individual songs & episodes (free)</summary>
+      <summary>Advanced downloads — individual songs (free)</summary>
       <ul id="dlList"></ul>
     </details>
     <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
@@ -2842,7 +2882,9 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
       <p class="poster-tools-note"><b>Your chosen posters</b> — Side A
         keeps none. Side B keeps <b>The Messenger</b> (the main poster),
         God With Us, the B06 square edition, and B01, B02, B03 and B05.
-        Flip the tape to see the other side.
+        Every poster carries a <b>real QR code</b> that opens its own
+        play file — tap a poster full size to scan it or
+        <b>print it full A4</b>. Flip the tape to see the other side.
         <span class="poster-counts" id="posterCounts" role="status"></span></p>
       <div class="poster-tools-btns">
         <button class="poster-tool-btn" id="btnMarketingZip" type="button"
@@ -2862,34 +2904,34 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
 <p class="poster-tools-note" style="margin-top:18px">No Side A posters chosen — flip the tape for the Side B posters.</p>
 </div>
 <div data-poster-side="B" hidden>
-<a class="plate static angel-poster" href="assets/poster-angel-messenger.webp" target="_blank" rel="noopener" title="Open the full-size IMMANUEL Radio Theatre angel poster" aria-label="Open the full-size IMMANUEL Radio Theatre poster — the messenger angel over the rooftops — in a new tab">
+<a class="plate static angel-poster" href="assets/poster-angel-messenger.webp" data-qr="assets/qr-side-b.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?side=b" data-play-label="Scan to listen — Side B radio theatre" data-pdf="assets/IMMANUEL-Poster-A4-The-Messenger.pdf" target="_blank" rel="noopener" title="Open the full-size IMMANUEL Radio Theatre angel poster" aria-label="Open the full-size IMMANUEL Radio Theatre poster — the messenger angel over the rooftops — in a new tab">
 <img src="assets/poster-angel-messenger.webp" alt="IMMANUEL Radio Theatre poster — the messenger angel with a scroll flying over the rooftops of a town beneath a gold sun, by Swordlord Gideon and CHANOKH" loading="lazy" decoding="async">
 <span class="cap"><span class="no">Poster</span><span>The Messenger — IMMANUEL Radio Theatre</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
-<a class="plate static angel-poster square-poster" href="assets/poster-god-with-us.webp" target="_blank" rel="noopener" title="Open the full-size God With Us poster" aria-label="Open the full-size IMMANUEL God With Us poster — the child over Nazareth at dawn, radio, scroll and candle — in a new tab">
+<a class="plate static angel-poster square-poster" href="assets/poster-god-with-us.webp" data-qr="assets/qr-b07.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?track=15" data-play-label="Scan to play B07 · God With Us" data-pdf="assets/IMMANUEL-Poster-A4-God-With-Us.pdf" target="_blank" rel="noopener" title="Open the full-size God With Us poster" aria-label="Open the full-size IMMANUEL God With Us poster — the child over Nazareth at dawn, radio, scroll and candle — in a new tab">
 <img src="assets/poster-god-with-us.webp" alt="IMMANUEL God With Us poster — a child looking over Nazareth at dawn beneath a gold sun, a vintage radio, scroll and candle in the foreground" loading="lazy" decoding="async">
 <span class="cap"><span class="no">Poster</span><span>God With Us — IMMANUEL</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
-<a class="plate static angel-poster square-poster" href="assets/poster-b06-flight-square.webp" target="_blank" rel="noopener" title="Open the full-size B06 Flight and Return square poster" aria-label="Open the full-size B06 Flight and Return square poster — the family on a donkey above Egypt and the pyramids — in a new tab">
+<a class="plate static angel-poster square-poster" href="assets/poster-b06-flight-square.webp" data-qr="assets/qr-b06.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?track=14" data-play-label="Scan to play B06 · Flight and Return" data-pdf="assets/IMMANUEL-Poster-A4-B06-Flight-and-Return.pdf" target="_blank" rel="noopener" title="Open the full-size B06 Flight and Return square poster" aria-label="Open the full-size B06 Flight and Return square poster — the family on a donkey above Egypt and the pyramids — in a new tab">
 <img src="assets/poster-b06-flight-square.webp" alt="B06 Flight and Return square poster — the family travelling by donkey above Egypt, the river and pyramids beneath a gold sun, IMMANUEL" loading="lazy" decoding="async">
 <span class="cap"><span class="no">Poster</span><span>B06 Flight and Return — square edition</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
 <div class="plates3">
-<a class="plate static" href="assets/sideb-b01-approved.webp" target="_blank" rel="noopener" title="Open the full-size B01 episode artwork" aria-label="Open the full-size Side B B01 In the Beginning episode artwork in a new tab">
+<a class="plate static" href="assets/sideb-b01-approved.webp" data-qr="assets/qr-b01.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?track=9" data-play-label="Scan to play B01 · In the Beginning" data-pdf="assets/IMMANUEL-Poster-A4-B01-In-the-Beginning.pdf" target="_blank" rel="noopener" title="Open the full-size B01 episode artwork" aria-label="Open the full-size Side B B01 In the Beginning episode artwork in a new tab">
 <img src="assets/sideb-b01-approved.webp" alt="B01 · In the Beginning episode artwork — a vintage teal radio with an unrolling scroll, the tree in the garden, a rising sun and a star" loading="lazy" decoding="async">
 <span class="cap"><span class="no">B01</span><span>Radio Theatre — In the Beginning</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
-<a class="plate static poster" href="assets/sideb-b02-approved.webp" target="_blank" rel="noopener" title="Open the full-size B02 episode artwork" aria-label="Open the full-size Side B B02 Hanukkah episode artwork in a new tab">
+<a class="plate static poster" href="assets/sideb-b02-approved.webp" data-qr="assets/qr-b02.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?track=10" data-play-label="Scan to play B02 · The Light of Dedication" data-pdf="assets/IMMANUEL-Poster-A4-B02-Hanukkah.pdf" target="_blank" rel="noopener" title="Open the full-size B02 episode artwork" aria-label="Open the full-size Side B B02 Hanukkah episode artwork in a new tab">
 <img src="assets/sideb-b02-approved.webp" alt="B02 · Hanukkah episode artwork — a golden menorah in a great sun over the village, beside the vintage teal radio and scroll" loading="lazy" decoding="async">
 <span class="cap"><span class="no">B02</span><span>Poster — Hanukkah</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
-<a class="plate static" href="assets/sideb-b03-approved.webp" target="_blank" rel="noopener" title="Open the full-size B03 episode artwork" aria-label="Open the full-size Side B B03 The Annunciation episode artwork in a new tab">
+<a class="plate static" href="assets/sideb-b03-approved.webp" data-qr="assets/qr-b03.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?track=11" data-play-label="Scan to play B03 · The Annunciation" data-pdf="assets/IMMANUEL-Poster-A4-B03-The-Annunciation.pdf" target="_blank" rel="noopener" title="Open the full-size B03 episode artwork" aria-label="Open the full-size Side B B03 The Annunciation episode artwork in a new tab">
 <img src="assets/sideb-b03-approved.webp" alt="B03 · The Annunciation episode artwork — a shaft of golden light and angel wing descending to Miriam, beside the vintage teal radio and scroll" loading="lazy" decoding="async">
 <span class="cap"><span class="no">B03</span><span>Radio Theatre — The Annunciation</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
 </div>
 <div class="plates3">
-<a class="plate static poster" href="assets/sideb-b05-approved.webp" target="_blank" rel="noopener" title="Open the full-size B05 episode artwork" aria-label="Open the full-size Side B B05 The Journey of the Magi episode artwork in a new tab">
+<a class="plate static poster" href="assets/sideb-b05-approved.webp" data-qr="assets/qr-b05.png" data-play-url="https://swordlordgideon.github.io/immanuel-player/?track=13" data-play-label="Scan to play B05 · The Journey of the Magi" data-pdf="assets/IMMANUEL-Poster-A4-B05-Journey-of-the-Magi.pdf" target="_blank" rel="noopener" title="Open the full-size B05 episode artwork" aria-label="Open the full-size Side B B05 The Journey of the Magi episode artwork in a new tab">
 <img src="assets/sideb-b05-approved.webp" alt="B05 · The Journey of the Magi episode artwork — three magi on camels crossing the hills toward Bethlehem under the star, beside the vintage teal radio and scroll" loading="lazy" decoding="async">
 <span class="cap"><span class="no">B05</span><span>Poster — The Journey of the Magi · Epiphany · 6 Jan 2027</span><span class="zoom" aria-hidden="true">⤢ Full size</span></span>
 </a>
@@ -2907,6 +2949,20 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
     <button class="cross-btn" type="button" data-open-faith aria-haspopup="dialog" aria-controls="faithDialog" aria-label="Meet Jesus — open a quiet invitation to accept Jesus as Lord and Saviour"><span class="cross" aria-hidden="true">✝</span>Meet Jesus</button>
   </div>
   <p class="faith-tally bottom" data-faith-tally hidden></p>
+</div>
+
+<!-- Print sheet: filled from the poster viewer, printed full A4. -->
+<div class="poster-print-sheet" id="posterPrintSheet" aria-hidden="true">
+  <img class="poster-print-img" id="posterPrintImg" alt="">
+  <div class="poster-print-foot">
+    <img id="posterPrintQr" alt="">
+    <div>
+      <div class="pp-title" id="posterPrintTitle"></div>
+      <div class="pp-scan" id="posterPrintScan"></div>
+      <div class="pp-url" id="posterPrintUrl"></div>
+      <div class="pp-free">Free for churches — print &amp; share · IMMANUEL Radio Theatre</div>
+    </div>
+  </div>
 </div>
 
 <audio id="audio" preload="metadata" playsinline></audio>
@@ -4693,7 +4749,10 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
         count=document.getElementById("posterCount"),
         prev=document.getElementById("posterPrev"),
         next=document.getElementById("posterNext"),
-        close=document.getElementById("posterClose");
+        close=document.getElementById("posterClose"),
+        qrImg=document.getElementById("posterQr"),
+        qrLabel=document.getElementById("posterQrLabel"),
+        printBtn=document.getElementById("posterPrint");
     var list=[], at=0;
     function show(i){
       if(!list.length) return;
@@ -4702,6 +4761,28 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
       img.alt=list[at].alt;
       cap.textContent=list[at].cap;
       count.textContent=(at+1)+" / "+list.length;
+      /* Every poster's QR opens its own play file: the Messenger
+         opens Side B, each episode poster cues that episode. The
+         same code rides under the poster here and on the A4 print. */
+      if(qrImg){ qrImg.src=list[at].qr||"";
+        qrImg.alt=list[at].playLabel?("QR code — "+list[at].playLabel):""; }
+      if(qrLabel) qrLabel.textContent=list[at].playLabel||"";
+      var ppImg=document.getElementById("posterPrintImg"),
+          ppQr=document.getElementById("posterPrintQr"),
+          ppTitle=document.getElementById("posterPrintTitle"),
+          ppScan=document.getElementById("posterPrintScan"),
+          ppUrl=document.getElementById("posterPrintUrl");
+      if(ppImg){ ppImg.src=list[at].href; ppImg.alt=list[at].alt; }
+      if(ppQr) ppQr.src=list[at].qr||"";
+      if(ppTitle) ppTitle.textContent=list[at].cap;
+      if(ppScan) ppScan.textContent=list[at].playLabel||"";
+      if(ppUrl) ppUrl.textContent=(list[at].playUrl||"").replace(/^https:\/\//,"");
+      if(printBtn) printBtn.setAttribute("aria-label",
+        "Print "+list[at].cap+" full page on A4, with its QR code");
+      var pdfLink=document.getElementById("posterPdf");
+      if(pdfLink){ pdfLink.href=list[at].pdf||"#";
+        pdfLink.setAttribute("aria-label",
+          "Open "+list[at].cap+" as a full A4 PDF, with its QR code"); }
       prev.disabled=next.disabled=list.length<2;
       /* warm the neighbours so browsing feels instant */
       [at-1,at+1].forEach(function(j){
@@ -4732,7 +4813,11 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
               }
               capText=parts.join(" — ")||"Poster";
             }
-            return {href:p.getAttribute("href"),alt:im?im.alt:"",cap:capText};
+            return {href:p.getAttribute("href"),alt:im?im.alt:"",cap:capText,
+              qr:p.getAttribute("data-qr")||"",
+              playUrl:p.getAttribute("data-play-url")||"",
+              playLabel:p.getAttribute("data-play-label")||"",
+              pdf:p.getAttribute("data-pdf")||""};
           });
           show(Array.prototype.indexOf.call(plates,plate));
           if(typeof dialog.showModal==="function"){
@@ -4743,6 +4828,11 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
       });
     prev.addEventListener("click",function(){ show(at-1); });
     next.addEventListener("click",function(){ show(at+1); });
+    if(printBtn) printBtn.addEventListener("click",function(){
+      /* Straight to the print dialog: the print stylesheet swaps
+         the whole page for this one poster, full A4, QR included. */
+      window.print();
+    });
     close.addEventListener("click",function(){ dialog.close(); });
     dialog.addEventListener("click",function(e){
       if(e.target===dialog) dialog.close();
@@ -4803,13 +4893,17 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
       el.appendChild(document.createTextNode(after));
     });
   }
-  /* the same 8 individual MP3s, in the top card's advanced
-     dropdown and again in the lower tear-off card */
+  /* Every track's individual MP3, in the top card's advanced
+     dropdown and again in the lower tear-off card. Each row is
+     tagged with its side; paintDownloadCard shows only the side
+     that is up — Side A its 8 songs, Side B its podcast episodes,
+     never the other side's downloads. */
   function buildDlList(list){
     if(!list) return;
     TRACKS.forEach(function(t,i){
       var li=document.createElement("li");
       li.dataset.i=i;
+      li.dataset.side=(i<8?"A":"B");
       li.innerHTML='<span class="no">'+trackNo(i)+'</span><span class="nm"><span class="tname"></span><span class="release-badge"></span></span>'+
         '<span class="dur">'+t.d+'</span><button type="button" class="dl" data-i="'+i+'">\u2B07 MP3</button>';
       li.querySelector(".tname").textContent=t.n;
@@ -5077,6 +5171,21 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
     btnDownloadSideB.hidden=!sideB;
     if(dlCard) dlCard.classList.toggle("is-side-b",sideB);
     if(dlTitleWord) dlTitleWord.textContent=sideB?"podcasts":"album";
+    /* Advanced lists flip with the tape: Side A offers the 8 songs
+       one at a time, Side B the podcast episodes (locked ones stay
+       listed but disabled until their holiday) — never Side A's
+       music under Side B, or the episodes under Side A. */
+    document.querySelectorAll(".advanced li[data-side]").forEach(function(li){
+      li.hidden=(li.dataset.side!==(sideB?"B":"A"));
+    });
+    var advTop=document.querySelector("#advancedDownloadsTop summary");
+    if(advTop) advTop.textContent=sideB
+      ? "Advanced \u2014 individual podcast episodes (free)"
+      : "Advanced \u2014 individual songs (free)";
+    var advLow=document.querySelector("#advancedDownloads summary");
+    if(advLow) advLow.textContent=sideB
+      ? "Advanced downloads \u2014 individual podcast episodes (free)"
+      : "Advanced downloads \u2014 individual songs (free)";
     if(dlMeta) dlMeta.textContent=sideB
       ? "No. 002 · Radio Theatre · Given freely"
       : "No. 001 · Format: Tape · Given freely";
@@ -6395,7 +6504,9 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
         "This is the <b>Side B</b> pack \u2014 the radio theatre. The main poster is "+
         "<b>The Messenger</b>, the angel over the rooftops, with a real <b>QR code</b> in its "+
         "painted box: anyone can scan it and listen to Side B free. "+
-        "The full print pack also carries a <b>\u201CPlay this episode\u201D QR code</b> for each "+
+        "Every poster\u2019s QR code opens its own play file \u2014 God With Us and the "+
+        "B06 square carry theirs in the painted box too, and the full print pack "+
+        "carries a <b>\u201CPlay this episode\u201D QR code</b> for each "+
         "episode B01\u2013B07 \u2014 print a favourite, and scanning its code opens the tape cued "+
         "straight to that episode, this holiday season or beyond. Share it with your "+
         "congregation, your choir, your neighbours \u2014 the radio theatre is given freely. "+

@@ -2091,7 +2091,7 @@ li.is-locked .track-btn .dots{opacity:.3}
 }
 /* ---- platform links: solid one-colour logos filling each circle ---- */
 .platform-row{flex-direction:column;gap:7px}
-.platform-group{flex-wrap:nowrap;gap:12px}
+.platform-group{flex-wrap:wrap;gap:12px}
 .platform-chip{width:52px;height:52px;min-height:52px;border-radius:50%;padding:0;
   justify-content:center;font-size:0;flex:none;background:transparent;border:0;
   box-shadow:none;color:var(--teal)}
@@ -2492,8 +2492,11 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
         </span>
         <span class="platform-group" data-platform-side="B" hidden>
         <a class="platform-chip" href="https://podcasts.apple.com/us/podcast/immanuel-radio-theatre-podcast/id6849380887" target="_blank" rel="noopener" title="Apple Podcasts" aria-label="IMMANUEL Radio Theatre on Apple Podcasts (opens in a new tab)"><img src="assets/platform-apple.webp" alt="" width="52" height="52" loading="lazy" decoding="async">Apple Podcasts</a>
-        <span class="platform-chip pending" role="img" title="YouTube Podcasts — link pending" aria-label="YouTube Podcasts — link pending"><img src="assets/platform-youtube.webp" alt="" width="52" height="52" loading="lazy" decoding="async">YouTube Podcasts <small>link pending</small></span>
-        <span class="platform-chip pending" role="img" title="Spotify — link pending" aria-label="Spotify — link pending"><img src="assets/platform-spotify.webp" alt="" width="52" height="52" loading="lazy" decoding="async">Spotify <small>link pending</small></span>
+        <a class="platform-chip" href="https://www.youtube.com/playlist?list=PLBdtGXBGTWpA" target="_blank" rel="noopener" title="YouTube Podcasts" aria-label="IMMANUEL Radio Theatre on YouTube Podcasts (opens in a new tab)"><img src="assets/platform-youtube.webp" alt="" width="52" height="52" loading="lazy" decoding="async">YouTube Podcasts</a>
+        <a class="platform-chip" href="https://open.spotify.com/show/0iWGkpkL76dU3QlBTWWLzN" target="_blank" rel="noopener" title="Spotify" aria-label="IMMANUEL Radio Theatre on Spotify (opens in a new tab)"><img src="assets/platform-spotify.webp" alt="" width="52" height="52" loading="lazy" decoding="async">Spotify</a>
+        <a class="platform-chip" href="https://www.iheart.com/podcast/1333-immanuel-radio-theatre-po-352628607/" target="_blank" rel="noopener" title="iHeartRadio" aria-label="IMMANUEL Radio Theatre on iHeartRadio (opens in a new tab)"><span style="font-size:11px;font-weight:700;text-transform:none">iHeart</span></a>
+        <span class="platform-chip pending" role="img" title="Amazon Music &amp; Audible — accepted, awaiting public listing" aria-label="Amazon Music and Audible accepted, awaiting public listing"><img src="assets/platform-amazon.webp" alt="" width="52" height="52" loading="lazy" decoding="async">Amazon Music <small>awaiting listing</small></span>
+        <a class="platform-chip" href="https://feeds.redcircle.com/d4bf64c5-fc9b-4c47-98b4-7f30a50f993a" target="_blank" rel="noopener" title="Podcast RSS" aria-label="IMMANUEL Radio Theatre podcast RSS feed (opens in a new tab)"><span style="font-size:12px;font-weight:700">RSS</span></a>
         </span>
       </div>
       <div class="tap-play" id="tapPlay" hidden>
@@ -2774,7 +2777,8 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
     <div class="donate">
       <div class="donate-copy">
         <p>The music is <b>given freely</b> — download it, share it, sing it. If it blesses you and you would like to help carry the work, donations support <b>Sword Lord Gideon Ministries</b> and the next songs.</p>
-        <p class="donate-fine">Donations are not tax-deductible and no charitable receipt is issued.</p>
+        <p class="donate-fine">Donations are not tax-deductible and no charitable receipt is issued. Listening, downloading, and sharing do not require a donation.</p>
+        <p class="donate-fine" id="immanuel-license">To God be the glory. IMMANUEL by Sword Lord Gideon Ministries / CHANOKH. The original creative material in this release, insofar as Sword Lord Gideon Ministries holds or controls the rights to license it, is licensed under <a rel="license noopener" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">Creative Commons Attribution–NonCommercial 4.0 International (CC BY-NC 4.0)</a>. Share and adapt noncommercially; credit the ministry and CHANOKH, link to the license, and indicate changes. Public-domain scripture remains public domain; third-party materials, trademarks, logos, and website code are excluded unless specifically marked otherwise.</p>
       </div>
       <div class="etransfer">
         <h3><span class="star" aria-hidden="true">✦</span> Donate — Interac e-Transfer</h3>
@@ -2962,7 +2966,7 @@ a.platform-chip:hover{background:transparent;color:var(--orange-deep)}
   </section>
 
   <footer>
-    <span>© Immanuel — Chanokh</span>
+    <span>IMMANUEL · CHANOKH · <a href="#immanuel-license">CC BY-NC 4.0 · rights-cleared creative material</a></span>
     <span>Hand-cut paper / No gloss / Cream stock</span>
     <span>Sides A + B — Play loud — Rewind always<span class="sq"></span></span>
   </footer>
